@@ -23,6 +23,13 @@ type AnalyticsApplication = Pick<JobApplication,
   "source" | "salary_range" | "company_tier"
 >;
 
+// Application dates are calendar dates, not UTC timestamps. Match the local
+// boundaries used by the reporting periods and weekday metrics below.
+function applicationDate(value: string): Date {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
 export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnalytics>> {
   try {
     const supabase = await createClient();
@@ -68,10 +75,10 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
     // Calculate basic stats
     const totalApplications = applications?.length || 0;
     const thisWeek = applications?.filter(
-      (app) => new Date(app.applied_date) >= startOfWeek
+      (app) => applicationDate(app.applied_date) >= startOfWeek
     ).length || 0;
     const thisMonth = applications?.filter(
-      (app) => new Date(app.applied_date) >= startOfMonth
+      (app) => applicationDate(app.applied_date) >= startOfMonth
     ).length || 0;
 
     // Status distribution
@@ -158,7 +165,7 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
     for (let i = 29; i >= 0; i--) {
       const day = new Date(now);
       day.setDate(now.getDate() - i);
-      const dayStr = day.toISOString().split("T")[0]; // "YYYY-MM-DD"
+      const dayStr = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
       const count = applications?.filter((app) => app.applied_date === dayStr).length || 0;
       dailyTrends.push({
         date: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
@@ -178,7 +185,7 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
       weekEnd.setHours(23, 59, 59, 999);
 
       const count = applications?.filter((app) => {
-        const appDate = new Date(app.applied_date);
+        const appDate = applicationDate(app.applied_date);
         return appDate >= weekStart && appDate <= weekEnd;
       }).length || 0;
 
@@ -191,7 +198,7 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
     // Monthly trends — full account history (from first application, up to 36 months)
     const monthlyTrends: MonthlyTrend[] = [];
     const firstApp = applications?.reduce((earliest, app) => {
-      const d = new Date(app.applied_date);
+      const d = applicationDate(app.applied_date);
       return !earliest || d < earliest ? d : earliest;
     }, null as Date | null);
 
@@ -207,7 +214,7 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
       const monthEnd = new Date(now.getFullYear(), now.getMonth() - i + 1, 0, 23, 59, 59, 999);
 
       const monthApps = applications?.filter((app) => {
-        const appDate = new Date(app.applied_date);
+        const appDate = applicationDate(app.applied_date);
         return appDate >= monthStart && appDate <= monthEnd;
       }) || [];
 

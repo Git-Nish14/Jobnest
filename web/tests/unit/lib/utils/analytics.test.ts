@@ -9,7 +9,7 @@
  * Each test controls the application fixture set and asserts only the metric
  * under test; other fields from the service are accepted as-is.
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
 
@@ -110,6 +110,41 @@ function makeSupabaseClient(apps: AppRow[], pageLimit = 1000, failAt?: number) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+});
+
+describe("getDashboardAnalytics calendar boundaries", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
+
+  it.each([
+    ["America/New_York", "2026-12-01", 2],
+    ["UTC", "2026-12-01", 2],
+    ["Asia/Tokyo", "2026-12-01", 2],
+    ["America/New_York", "2026-11-01", 1],
+    ["UTC", "2026-11-01", 1],
+    ["Asia/Tokyo", "2026-11-01", 1],
+  ])("counts %s calendar dates at %s", async (timezone, today, weekCount) => {
+    vi.stubEnv("TZ", timezone);
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(`${today}T23:30:00`));
+    const previousDay = today === "2026-12-01" ? "2026-11-30" : "2026-10-31";
+    mockCreate.mockResolvedValue(makeSupabaseClient([
+      makeApp({ status: "Applied", applied_date: today }),
+      makeApp({ status: "Applied", applied_date: previousDay }),
+    ]) as never);
+
+    const { data, error } = await getDashboardAnalytics();
+
+    expect(error).toBeNull();
+    expect(data?.thisMonth).toBe(1);
+    expect(data?.thisWeek).toBe(weekCount);
+    expect(data?.monthlyTrends.slice(-2).map((month) => month.count)).toEqual([1, 1]);
+    expect(data?.weeklyTrends.at(-1)?.count).toBe(weekCount);
+    expect(data?.dailyTrends.at(-1)?.count).toBe(1);
+    expect(data?.dailyTrends.at(-2)?.count).toBe(1);
+  });
 });
 
 describe("getDashboardAnalytics — accounts beyond the response row limit", () => {
