@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -33,27 +34,27 @@ export function LandingFooter() {
         {/* Product */}
         <div>
           <h4 className="font-bold text-sm mb-6 uppercase tracking-widest">
-            Product
+            <T>Product</T>
           </h4>
           <ul className="space-y-4 text-sm landing-footer-links">
-            <li><Link href="/"               className="landing-footer-nav-link">Overview</Link></li>
-            <li><Link href="/#features"      className="landing-footer-nav-link">Features</Link></li>
-            <li><Link href="/#testimonials"  className="landing-footer-nav-link">Testimonials</Link></li>
-            <li><Link href="/pricing"        className="landing-footer-nav-link">Pricing</Link></li>
+            <li><Link href="/"               className="landing-footer-nav-link"><T>Overview</T></Link></li>
+            <li><Link href="/#features"      className="landing-footer-nav-link"><T>Features</T></Link></li>
+            <li><Link href="/#testimonials"  className="landing-footer-nav-link"><T>Testimonials</T></Link></li>
+            <li><Link href="/pricing"        className="landing-footer-nav-link"><T>Pricing</T></Link></li>
           </ul>
         </div>
 
         {/* Legal */}
         <div>
           <h4 className="font-bold text-sm mb-6 uppercase tracking-widest">
-            Legal
+            <T>Legal</T>
           </h4>
           <ul className="space-y-4 text-sm">
-            <li><Link href="/privacy"          className="landing-footer-nav-link">Privacy</Link></li>
-            <li><Link href="/terms"            className="landing-footer-nav-link">Terms</Link></li>
-            <li><Link href="/contact"          className="landing-footer-nav-link">Contact</Link></li>
-            <li><Link href="/privacy#do-not-sell" className="landing-footer-nav-link">Do Not Sell My Info</Link></li>
-            <li><Link href="/cookies"          className="landing-footer-nav-link">Cookie Policy</Link></li>
+            <li><Link href="/privacy"          className="landing-footer-nav-link"><T>Privacy</T></Link></li>
+            <li><Link href="/terms"            className="landing-footer-nav-link"><T>Terms</T></Link></li>
+            <li><Link href="/contact"          className="landing-footer-nav-link"><T>Contact</T></Link></li>
+            <li><Link href="/privacy#do-not-sell" className="landing-footer-nav-link"><T>Do Not Sell My Info</T></Link></li>
+            <li><Link href="/cookies"          className="landing-footer-nav-link"><T>Cookie Policy</T></Link></li>
           </ul>
         </div>
 
@@ -89,9 +90,9 @@ export function LandingFooter() {
           product. All rights reserved.
         </p>
         <div className="flex gap-6 text-xs">
-          <Link href="/privacy" className="landing-footer-nav-link">Privacy</Link>
-          <Link href="/terms"   className="landing-footer-nav-link">Terms</Link>
-          <Link href="/contact" className="landing-footer-nav-link">Contact</Link>
+          <Link href="/privacy" className="landing-footer-nav-link"><T>Privacy</T></Link>
+          <Link href="/terms"   className="landing-footer-nav-link"><T>Terms</T></Link>
+          <Link href="/contact" className="landing-footer-nav-link"><T>Contact</T></Link>
         </div>
       </div>
     </footer>

@@ -1,5 +1,7 @@
 "use client";
 
+import { preferredLocale } from "@/lib/i18n";
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
@@ -226,11 +228,11 @@ function ResumePicker({
           <div className="rounded-xl border-2 border-dashed border-border/50 p-8 text-center space-y-3">
             <Upload className="h-8 w-8 text-muted-foreground/40 mx-auto" />
             <div>
-              <p className="text-sm font-medium text-foreground">No documents found</p>
+              <p className="text-sm font-medium text-foreground"><T>No documents found</T></p>
               <p className="text-xs text-muted-foreground mt-1">
                 Upload your resume in the{" "}
                 <a href="/documents" className="text-[#99462a] dark:text-[#ccff00] hover:underline font-medium">
-                  Document Library
+                  <T>Document Library</T>
                 </a>
                 {" "}or from any application page.
               </p>
@@ -273,7 +275,7 @@ function ResumePicker({
           </div>
           <div>
             <h2 className="text-sm font-semibold text-foreground">
-              Job description {!jdRequired && <span className="font-normal text-muted-foreground">(optional)</span>}
+              <T>Job description</T> {!jdRequired && <span className="font-normal text-muted-foreground"><T>(optional)</T></span>}
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5">
               {jdRequired ? "Required for keyword scoring" : "Improves analysis accuracy significantly"}
@@ -282,7 +284,7 @@ function ResumePicker({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="jd-shared">Job description</Label>
+          <Label htmlFor="jd-shared"><T>Job description</T></Label>
           <Textarea
             id="jd-shared"
             placeholder="Paste the full job description here…"
@@ -299,12 +301,12 @@ function ResumePicker({
             )}>
               {jobDescription.trim().length === 0
                 ? "Optional — leave blank to audit resume format & content alone"
-                : `${jobDescription.trim().length.toLocaleString()} characters`}
+                : `${jobDescription.trim().length.toLocaleString(preferredLocale())} characters`}
             </p>
             {jobDescription.length > 0 && (
               <button type="button" onClick={() => onJdChange("")}
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                Clear
+                <T>Clear</T>
               </button>
             )}
           </div>
@@ -679,7 +681,7 @@ export function ATSScanner({ initialDocs, configuredProviders }: Props) {
             sessionStorage.setItem("nestai_pending_message", msg);
             router.push("/nestai");
           }}>
-            <Sparkles className="h-3.5 w-3.5" /> Ask NESTAi
+            <Sparkles className="h-3.5 w-3.5" /> <T>Ask NESTAi</T>
           </Button>
         </div>
       </div>
@@ -793,7 +795,7 @@ export function ATSScanner({ initialDocs, configuredProviders }: Props) {
             sessionStorage.setItem("nestai_pending_message", msg);
             router.push("/nestai");
           }}>
-            <Sparkles className="h-3.5 w-3.5" /> Ask NESTAi
+            <Sparkles className="h-3.5 w-3.5" /> <T>Ask NESTAi</T>
           </Button>
         </div>
       </div>

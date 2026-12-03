@@ -107,11 +107,13 @@ export async function POST(request: NextRequest) {
 
     const admin = createAdminClient();
 
-    // Atomic increment — ignore errors (unknown code = no-op, never leaks)
-    // @ts-expect-error — increment_referral_clicks is a custom RPC not in generated types
-    await admin.rpc("increment_referral_clicks", { p_code: code }).catch(() => {});
-
-    return NextResponse.json({ ok: true });
+    const result = await admin.rpc("increment_referral_clicks", { p_code: code });
+    if (result.error) throw ApiError.internal("Could not record referral visit.");
+    const response = NextResponse.json({ ok: true });
+    if (!request.cookies.get("jn_referral")) response.cookies.set("jn_referral", code, {
+      secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 86400,
+    });
+    return response;
   } catch (err) {
     return errorResponse(err);
   }

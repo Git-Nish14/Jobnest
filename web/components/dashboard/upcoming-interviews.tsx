@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { Calendar, Video, MapPin, Clock } from "lucide-react";
 import { formatFullDate, formatTime } from "@/lib/utils/date";
@@ -22,14 +23,14 @@ export function UpcomingInterviews({ interviews }: UpcomingInterviewsProps) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Calendar className="h-5 w-5 text-primary" />
-          Upcoming Interviews
+          <T>Upcoming Interviews</T>
         </CardTitle>
         <CardDescription>Your scheduled interviews</CardDescription>
       </CardHeader>
       <CardContent>
         {interviews.length === 0 ? (
           <p className="text-sm text-muted-foreground text-center py-4">
-            No upcoming interviews scheduled
+            <T>No upcoming interviews scheduled</T>
           </p>
         ) : (
           <div className="space-y-4">

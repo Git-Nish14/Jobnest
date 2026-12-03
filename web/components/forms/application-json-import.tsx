@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useCallback, useMemo } from "react";
 import { Braces, ClipboardPaste, X, Copy, Check, Loader2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui";
@@ -97,7 +98,7 @@ export function ApplicationJsonImport({ onImport }: ApplicationJsonImportProps) 
         title="Use any AI to generate a JSON payload, then paste it here to auto-fill all application fields"
       >
         <Braces className="h-3.5 w-3.5" />
-        AI JSON autofill
+        <T>AI JSON autofill</T>
       </Button>
 
       {open && (
@@ -113,7 +114,7 @@ export function ApplicationJsonImport({ onImport }: ApplicationJsonImportProps) 
             <div className="flex items-center justify-between px-5 py-4 border-b shrink-0">
               <div className="flex items-center gap-2">
                 <Braces className="h-4 w-4 text-[#99462a]" />
-                <span className="font-semibold text-sm">AI JSON autofill</span>
+                <span className="font-semibold text-sm"><T>AI JSON autofill</T></span>
               </div>
               <button
                 type="button"
@@ -217,7 +218,7 @@ export function ApplicationJsonImport({ onImport }: ApplicationJsonImportProps) 
                       ))}
                       <div className="flex justify-end pt-1">
                         <Button type="button" size="sm" onClick={handleClose}>
-                          Close
+                          <T>Close</T>
                         </Button>
                       </div>
                     </div>
@@ -232,7 +233,7 @@ export function ApplicationJsonImport({ onImport }: ApplicationJsonImportProps) 
                   {warnings.length === 0 && (
                     <div className="flex justify-end gap-2 pt-1">
                       <Button type="button" variant="outline" size="sm" onClick={handleClose}>
-                        Cancel
+                        <T>Cancel</T>
                       </Button>
                       <Button
                         type="button"
@@ -243,7 +244,7 @@ export function ApplicationJsonImport({ onImport }: ApplicationJsonImportProps) 
                         {importing ? (
                           <><Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />Importing…</>
                         ) : (
-                          <><Braces className="mr-1.5 h-3.5 w-3.5" />Import fields</>
+                          <><Braces className="mr-1.5 h-3.5 w-3.5" /><T>Import fields</T></>
                         )}
                       </Button>
                     </div>

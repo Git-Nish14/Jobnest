@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect } from "react";
 import {
   Download, ExternalLink, File, FileText, FileImage, Lock, Loader2, StickyNote, X,
@@ -202,7 +203,7 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
                 className="inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-muted text-muted-foreground hover:text-[#99462a] transition-colors"
               >
                 <StickyNote className="h-4 w-4" />
-                <span className="sr-only">Annotate</span>
+                <span className="sr-only"><T>Annotate</T></span>
               </button>
             )}
             <a
@@ -212,7 +213,7 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
               className="inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
             >
               <Download className="h-4 w-4" />
-              <span className="sr-only">Download</span>
+              <span className="sr-only"><T>Download</T></span>
             </a>
             <a
               href={fileUrl}
@@ -222,7 +223,7 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
               className="inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
             >
               <ExternalLink className="h-4 w-4" />
-              <span className="sr-only">Open in new tab</span>
+              <span className="sr-only"><T>Open in new tab</T></span>
             </a>
             <button
               type="button"
@@ -231,7 +232,7 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
               title="Close"
             >
               <X className="h-4 w-4" />
-              <span className="sr-only">Close</span>
+              <span className="sr-only"><T>Close</T></span>
             </button>
           </div>
         </DialogHeader>
@@ -291,7 +292,7 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
                     </a>
                     <a href={fileUrl} download={doc.original_name ?? doc.label ?? "document"} className="flex-1">
                       <Button variant="outline" className="w-full gap-2">
-                        <Download className="h-4 w-4" /> Download
+                        <Download className="h-4 w-4" /> <T>Download</T>
                       </Button>
                     </a>
                   </div>
@@ -317,7 +318,7 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
                   </div>
                   <a href={fileUrl} target="_blank" rel="noopener noreferrer">
                     <Button variant="outline" size="sm" className="gap-2">
-                      <ExternalLink className="h-3.5 w-3.5" /> Open in browser
+                      <ExternalLink className="h-3.5 w-3.5" /> <T>Open in browser</T>
                     </Button>
                   </a>
                 </div>
@@ -345,12 +346,12 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
                 <div className="flex gap-3">
                   <a href={fileUrl} target="_blank" rel="noopener noreferrer">
                     <Button variant="outline" size="sm" className="gap-2">
-                      <ExternalLink className="h-3.5 w-3.5" /> Open in browser
+                      <ExternalLink className="h-3.5 w-3.5" /> <T>Open in browser</T>
                     </Button>
                   </a>
                   <a href={fileUrl} download={doc.original_name ?? doc.label ?? "document"}>
                     <Button variant="outline" size="sm" className="gap-2">
-                      <Download className="h-3.5 w-3.5" /> Download
+                      <Download className="h-3.5 w-3.5" /> <T>Download</T>
                     </Button>
                   </a>
                 </div>
@@ -374,12 +375,12 @@ export function DocPreviewDialog({ doc, onClose, onAnnotate }: DocPreviewDialogP
               <div className="flex gap-3">
                 <a href={fileUrl} target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" size="sm" className="gap-2">
-                    <ExternalLink className="h-3.5 w-3.5" /> Open in browser
+                    <ExternalLink className="h-3.5 w-3.5" /> <T>Open in browser</T>
                   </Button>
                 </a>
                 <a href={fileUrl} download={doc.original_name ?? doc.label ?? "document"}>
                   <Button variant="outline" size="sm" className="gap-2">
-                    <Download className="h-3.5 w-3.5" /> Download
+                    <Download className="h-3.5 w-3.5" /> <T>Download</T>
                   </Button>
                 </a>
               </div>

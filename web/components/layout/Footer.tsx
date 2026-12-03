@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -54,13 +55,13 @@ export function Footer({ variant = "simple" }: FooterProps) {
                 >
                   Nish Patel
                 </a>{" "}
-                Product
+                <T>Product</T>
               </p>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-semibold text-sm">Product</h4>
+              <h4 className="font-semibold text-sm"><T>Product</T></h4>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {isAuthenticated ? (
                   <>
@@ -69,7 +70,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
                         href="/dashboard"
                         className="transition-colors hover:text-foreground"
                       >
-                        Dashboard
+                        <T>Dashboard</T>
                       </Link>
                     </li>
                     <li>
@@ -77,7 +78,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
                         href="/applications"
                         className="transition-colors hover:text-foreground"
                       >
-                        Applications
+                        <T>Applications</T>
                       </Link>
                     </li>
                   </>
@@ -88,7 +89,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
                         href="/signup"
                         className="transition-colors hover:text-foreground"
                       >
-                        Get Started
+                        <T>Get Started</T>
                       </Link>
                     </li>
                     <li>
@@ -96,7 +97,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
                         href="/login"
                         className="transition-colors hover:text-foreground"
                       >
-                        Sign In
+                        <T>Sign In</T>
                       </Link>
                     </li>
                   </>
@@ -106,7 +107,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
                     href="/contact"
                     className="transition-colors hover:text-foreground"
                   >
-                    Contact
+                    <T>Contact</T>
                   </Link>
                 </li>
               </ul>
@@ -114,14 +115,14 @@ export function Footer({ variant = "simple" }: FooterProps) {
 
             {/* Legal */}
             <div>
-              <h4 className="font-semibold text-sm">Legal</h4>
+              <h4 className="font-semibold text-sm"><T>Legal</T></h4>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <Link
                     href="/privacy"
                     className="transition-colors hover:text-foreground"
                   >
-                    Privacy Policy
+                    <T>Privacy Policy</T>
                   </Link>
                 </li>
                 <li>
@@ -129,7 +130,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
                     href="/terms"
                     className="transition-colors hover:text-foreground"
                   >
-                    Terms of Use
+                    <T>Terms of Use</T>
                   </Link>
                 </li>
                 <li>
@@ -137,7 +138,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
                     href="/cookies"
                     className="transition-colors hover:text-foreground"
                   >
-                    Cookie Policy
+                    <T>Cookie Policy</T>
                   </Link>
                 </li>
               </ul>
@@ -145,7 +146,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
 
             {/* Company & Support */}
             <div>
-              <h4 className="font-semibold text-sm">Support</h4>
+              <h4 className="font-semibold text-sm"><T>Support</T></h4>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <a
@@ -221,7 +222,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
               >
                 Nish Patel
               </a>{" "}
-              Product
+              <T>Product</T>
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
@@ -229,19 +230,19 @@ export function Footer({ variant = "simple" }: FooterProps) {
               href="/contact"
               className="transition-colors hover:text-foreground"
             >
-              Contact
+              <T>Contact</T>
             </Link>
             <Link
               href="/privacy"
               className="transition-colors hover:text-foreground"
             >
-              Privacy
+              <T>Privacy</T>
             </Link>
             <Link
               href="/terms"
               className="transition-colors hover:text-foreground"
             >
-              Terms
+              <T>Terms</T>
             </Link>
             <Link
               href="/cookies"
@@ -253,7 +254,7 @@ export function Footer({ variant = "simple" }: FooterProps) {
               href="/privacy#do-not-sell"
               className="transition-colors hover:text-foreground"
             >
-              Do Not Sell My Info
+              <T>Do Not Sell My Info</T>
             </Link>
             <a
               href="https://github.com/Git-Nish14/Jobnest"

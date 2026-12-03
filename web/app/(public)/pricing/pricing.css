@@ -47,7 +47,7 @@
   font-weight: 600;
   border: none;
   cursor: pointer;
-  color: rgba(85, 67, 61, 0.7);
+  color: #55433d;
   background: transparent;
   transition: background-color 0.2s, color 0.2s;
 }
@@ -67,7 +67,7 @@
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #d97757;
+  background: #99462a;
   color: #ffffff;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -342,7 +342,7 @@
   background: #1a1a1a;
   border-color: rgba(255,255,255,0.08);
 }
-.dark .pricing-toggle-btn         { color: rgba(255,255,255,0.45); }
+.dark .pricing-toggle-btn         { color: rgba(255,255,255,0.75); }
 .dark .pricing-toggle-btn:hover   { color: rgba(255,255,255,0.75); }
 .dark .pricing-toggle-btn-active  { background: #ccff00; color: #000000; }
 .dark .pricing-toggle-btn-active:hover { color: #000000; }

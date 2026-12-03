@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -67,11 +68,11 @@ function BrandHeader({ step, email }: { step: LoginStep; email: string }) {
         <Image src="/dark_logo.png" alt="Jobnest" width={52} height={52} priority className="logo-dark" />
       </div>
       <h1 className="atelier-headline text-4xl text-center mb-2 leading-tight">
-        {step === "otp" ? "Check your email" : "Welcome back"}
+        <T>{step === "otp" ? "Check your email" : "Welcome back"}</T>
       </h1>
       <p className="atelier-subtext text-center">
         {step === "otp" ? (
-          <>We sent a code to <strong>{email}</strong></>
+          <><T>We sent a code to</T> <strong>{email}</strong></>
         ) : (
           "Track every application. Nail every interview."
         )}
@@ -242,7 +243,7 @@ export default function LoginPage() {
             className="atelier-back-btn"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            Back
+            <T>Back</T>
           </button>
           {error && <p className="atelier-error" role="alert">{error}</p>}
           <div className="flex justify-center gap-2 mb-8">
@@ -271,10 +272,10 @@ export default function LoginPage() {
             className="atelier-btn-primary"
           >
             {isVerifying && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
-            Verify Code
+            <T>Verify Code</T>
           </button>
           <p className="atelier-resend-text">
-            Didn&apos;t receive it?{" "}
+            <T>Didn&apos;t receive it?</T>{" "}
             <button
               type="button"
               onClick={handleResendOtp}
@@ -323,7 +324,7 @@ export default function LoginPage() {
             <div className="w-full atelier-divider-line" />
           </div>
           <div className="relative flex justify-center">
-            <span className="atelier-divider-label">or continue with email</span>
+            <span className="atelier-divider-label"><T>or continue with email</T></span>
           </div>
         </div>
 
@@ -331,7 +332,7 @@ export default function LoginPage() {
         <form onSubmit={(event) => void handleSubmit(onSubmitCredentials)(event)} className="space-y-6" noValidate>
           {/* Email */}
           <div>
-            <label htmlFor="email" className="atelier-label">Email address</label>
+            <label htmlFor="email" className="atelier-label"><T>Email address</T></label>
             <input
               id="email"
               type="email"
@@ -346,8 +347,8 @@ export default function LoginPage() {
           {/* Password */}
           <div>
             <div className="flex justify-between items-end mb-2">
-              <label htmlFor="password" className="atelier-label atelier-label-inline">Password</label>
-              <Link href="/forgot-password" className="atelier-forgot-link">Forgot?</Link>
+              <label htmlFor="password" className="atelier-label atelier-label-inline"><T>Password</T></label>
+              <Link href="/forgot-password" className="atelier-forgot-link"><T>Forgot?</T></Link>
             </div>
             <div className="atelier-input-wrap">
               <input
@@ -384,7 +385,7 @@ export default function LoginPage() {
             <div className={`atelier-checkbox-box ${rememberMe ? "atelier-checkbox-box-on" : "atelier-checkbox-box-off"}`}>
               {rememberMe && <Check className="w-3 h-3 text-white" strokeWidth={3} aria-hidden="true" />}
             </div>
-            <span className="atelier-checkbox-label">Stay signed in for 30 days</span>
+            <span className="atelier-checkbox-label"><T>Stay signed in for 30 days</T></span>
           </label>
 
           {/* Submit */}
@@ -402,13 +403,13 @@ export default function LoginPage() {
       {/* Footer */}
       <div className="mt-8 text-center">
         <p className="atelier-footer-text">
-          Don&apos;t have an account?{" "}
-          <Link href="/signup" className="atelier-link-primary ml-1">Sign Up</Link>
+          <T>Don&apos;t have an account?</T>{" "}
+          <Link href="/signup" className="atelier-link-primary ml-1"><T>Sign Up</T></Link>
         </p>
         <div className="mt-10 flex justify-center gap-6">
-          <Link href="/privacy" className="atelier-footer-link">Privacy Policy</Link>
-          <Link href="/terms" className="atelier-footer-link">Terms of Service</Link>
-          <Link href="/contact" className="atelier-footer-link">Support</Link>
+          <Link href="/privacy" className="atelier-footer-link"><T>Privacy Policy</T></Link>
+          <Link href="/terms" className="atelier-footer-link"><T>Terms of Service</T></Link>
+          <Link href="/contact" className="atelier-footer-link"><T>Support</T></Link>
         </div>
       </div>
     </Shell>

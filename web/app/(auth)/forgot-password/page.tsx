@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -197,12 +198,12 @@ export default function ForgotPasswordPage() {
           <div className="atelier-success-icon">
             <CheckCircle2 className="w-7 h-7 text-emerald-700" aria-hidden="true" />
           </div>
-          <h1 className="atelier-headline text-4xl mb-3">Password reset!</h1>
+          <h1 className="atelier-headline text-4xl mb-3"><T>Password reset!</T></h1>
           <p className="atelier-subtext mb-8">
-            Your password has been updated. You can now sign in with your new password.
+            <T>Your password has been updated. You can now sign in with your new password.</T>
           </p>
           <Link href="/login" className="atelier-btn-primary block no-underline">
-            Back to Sign In
+            <T>Back to Sign In</T>
           </Link>
         </div>
       </Shell>
@@ -215,8 +216,8 @@ export default function ForgotPasswordPage() {
       <Shell>
         <Logo />
         <div className="text-center mb-8">
-          <h1 className="atelier-headline text-4xl mb-2">Set new password</h1>
-          <p className="atelier-subtext">Create a strong password for <strong>{email}</strong></p>
+          <h1 className="atelier-headline text-4xl mb-2"><T>Set new password</T></h1>
+          <p className="atelier-subtext"><T>Create a strong password for</T> <strong>{email}</strong></p>
         </div>
 
         <div className="atelier-card">
@@ -224,7 +225,7 @@ export default function ForgotPasswordPage() {
 
           <form onSubmit={(event) => void resetForm.handleSubmit(onSubmitReset)(event)} className="space-y-5" noValidate>
             <div>
-              <label htmlFor="new-password" className="atelier-label">New password</label>
+              <label htmlFor="new-password" className="atelier-label"><T>New password</T></label>
               <div className="atelier-input-wrap">
                 <input
                   id="new-password"
@@ -251,12 +252,12 @@ export default function ForgotPasswordPage() {
                 </p>
               )}
               <p className="atelier-strength-hint mt-1">
-                8+ characters, uppercase, lowercase & number
+                <T>8+ characters, uppercase, lowercase & number</T>
               </p>
             </div>
 
             <div>
-              <label htmlFor="confirm-password" className="atelier-label">Confirm new password</label>
+              <label htmlFor="confirm-password" className="atelier-label"><T>Confirm new password</T></label>
               <div className="atelier-input-wrap">
                 <input
                   id="confirm-password"
@@ -293,7 +294,7 @@ export default function ForgotPasswordPage() {
                 {resetForm.formState.isSubmitting && (
                   <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                 )}
-                Reset Password
+                <T>Reset Password</T>
               </button>
             </div>
           </form>
@@ -310,9 +311,9 @@ export default function ForgotPasswordPage() {
           <div className="mb-5">
             <Image src="/new_logo_1.png" alt="Jobnest" width={52} height={52} priority />
           </div>
-          <h1 className="atelier-headline text-4xl text-center mb-2">Verify your email</h1>
+          <h1 className="atelier-headline text-4xl text-center mb-2"><T>Verify your email</T></h1>
           <p className="atelier-subtext text-center">
-            We sent a 6-digit code to <strong>{email}</strong>
+            <T>We sent a 6-digit code to</T> <strong>{email}</strong>
           </p>
         </div>
 
@@ -324,7 +325,7 @@ export default function ForgotPasswordPage() {
             className="atelier-back-btn"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            Back
+            <T>Back</T>
           </button>
 
           {error && <p className="atelier-error" role="alert">{error}</p>}
@@ -356,11 +357,11 @@ export default function ForgotPasswordPage() {
             className="atelier-btn-primary"
           >
             {isVerifying && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
-            Verify Code
+            <T>Verify Code</T>
           </button>
 
           <p className="atelier-resend-text">
-            Didn&apos;t receive it?{" "}
+            <T>Didn&apos;t receive it?</T>{" "}
             <button
               type="button"
               onClick={handleResendOtp}
@@ -382,9 +383,9 @@ export default function ForgotPasswordPage() {
         <div className="mb-5">
           <Image src="/new_logo_1.png" alt="Jobnest" width={52} height={52} priority />
         </div>
-        <h1 className="atelier-headline text-4xl text-center mb-2">Forgot password?</h1>
+        <h1 className="atelier-headline text-4xl text-center mb-2"><T>Forgot password?</T></h1>
         <p className="atelier-subtext text-center">
-          Enter your email and we&apos;ll send you a verification code.
+          <T>Enter your email and we&apos;ll send you a verification code.</T>
         </p>
       </div>
 
@@ -393,7 +394,7 @@ export default function ForgotPasswordPage() {
 
         <form onSubmit={(event) => void emailForm.handleSubmit(onSubmitEmail)(event)} className="space-y-6" noValidate>
           <div>
-            <label htmlFor="fp-email" className="atelier-label">Email address</label>
+            <label htmlFor="fp-email" className="atelier-label"><T>Email address</T></label>
             <input
               id="fp-email"
               type="email"
@@ -423,8 +424,8 @@ export default function ForgotPasswordPage() {
       </div>
 
       <p className="atelier-footer-text text-center mt-8">
-        Remember your password?{" "}
-        <Link href="/login" className="atelier-link-primary ml-1">Sign In</Link>
+        <T>Remember your password?</T>{" "}
+        <Link href="/login" className="atelier-link-primary ml-1"><T>Sign In</T></Link>
       </p>
     </Shell>
   );

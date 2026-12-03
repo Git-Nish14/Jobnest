@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import type { StatusCount } from "@/types";
 
@@ -41,11 +42,11 @@ export function AtelierStatusChart({ data, total }: AtelierStatusChartProps) {
   if (total === 0 || active.length === 0) {
     return (
       <div className="db-panel h-full flex flex-col">
-        <h2 className="db-panel-title mb-1">Application Pipeline</h2>
-        <p className="text-xs text-muted-foreground mb-6">Track your progress through each stage</p>
+        <h2 className="db-panel-title mb-1"><T>Application Pipeline</T></h2>
+        <p className="text-xs text-muted-foreground mb-6"><T>Track your progress through each stage</T></p>
         <div className="flex-1 flex flex-col items-center justify-center gap-3 text-center">
-          <p className="text-muted-foreground text-sm">No applications yet.</p>
-          <Link href="/applications/new" className="db-btn-primary">Add first application</Link>
+          <p className="text-muted-foreground text-sm"><T>No applications yet.</T></p>
+          <Link href="/applications/new" className="db-btn-primary"><T>Add first application</T></Link>
         </div>
       </div>
     );
@@ -67,8 +68,8 @@ export function AtelierStatusChart({ data, total }: AtelierStatusChartProps) {
     <div className="db-panel h-full flex flex-col gap-5">
       <div className="flex items-start justify-between">
         <div>
-          <h2 className="db-panel-title">Application Pipeline</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">Your progress through each hiring stage</p>
+          <h2 className="db-panel-title"><T>Application Pipeline</T></h2>
+          <p className="text-xs text-muted-foreground mt-0.5"><T>Your progress through each hiring stage</T></p>
         </div>
       </div>
 
@@ -95,7 +96,7 @@ export function AtelierStatusChart({ data, total }: AtelierStatusChartProps) {
           {/* Funnel KPIs */}
           <div className="flex-1 space-y-2.5 min-w-0">
             <div className="flex justify-between items-center">
-              <span className="text-xs text-muted-foreground">Response rate</span>
+              <span className="text-xs text-muted-foreground"><T>Response rate</T></span>
               <span className="text-xs font-bold text-[#99462a] dark:text-[#ccff00]">{responseRate}%</span>
             </div>
             <div className="h-1.5 w-full rounded-full bg-[#e9e8e6] dark:bg-[#1a1a1a] overflow-hidden">
@@ -108,7 +109,7 @@ export function AtelierStatusChart({ data, total }: AtelierStatusChartProps) {
               </div>
               <div className="text-center">
                 <p className="text-base font-bold text-[#34d399]">{offers}</p>
-                <p className="text-[10px] text-muted-foreground">Offer{offers !== 1 ? "s" : ""}</p>
+                <p className="text-[10px] text-muted-foreground"><T>Offer</T>{offers !== 1 ? "s" : ""}</p>
               </div>
             </div>
           </div>

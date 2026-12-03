@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { NetworkingHub } from "@/components/networking/networking-hub";
@@ -66,7 +67,7 @@ export default async function NetworkingPage() {
     <div>
       <div className="db-page-header">
         <div>
-          <h1 className="db-page-title">Networking</h1>
+          <h1 className="db-page-title"><T>Networking</T></h1>
           <p className="db-page-subtitle">
             Track outreach, referrals, and coffee chats to build relationships that accelerate your job search.
           </p>

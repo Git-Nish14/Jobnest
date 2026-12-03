@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useId, useState, useTransition } from "react";
 import { Plus, ExternalLink, Trash2, CheckCircle2, RefreshCw, Clock, Tag, Code2 } from "lucide-react";
 import type { CodingProblem, ProblemDifficulty, ProblemStatus } from "@/types/prep";
@@ -176,7 +177,7 @@ export function CodingProblemsTracker({ problems, onChange, onActivity }: Props)
             className="db-btn-page-primary flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
-            Add
+            <T>Add</T>
           </button>
         </div>
       </div>
@@ -188,7 +189,7 @@ export function CodingProblemsTracker({ problems, onChange, onActivity }: Props)
           {error && <p role="alert" className="text-sm text-[#ba1a1a] bg-[#ba1a1a]/8 rounded-lg px-3 py-2">{error}</p>}
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label htmlFor={`${formId}-title`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Title *</label>
+              <label htmlFor={`${formId}-title`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Title *</T></label>
               <input
                 id={`${formId}-title`}
                 required
@@ -199,7 +200,7 @@ export function CodingProblemsTracker({ problems, onChange, onActivity }: Props)
               />
             </div>
             <div>
-              <label htmlFor={`${formId}-difficulty`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Difficulty</label>
+              <label htmlFor={`${formId}-difficulty`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Difficulty</T></label>
               <select
                 id={`${formId}-difficulty`}
                 value={form.difficulty}
@@ -221,7 +222,7 @@ export function CodingProblemsTracker({ problems, onChange, onActivity }: Props)
               </select>
             </div>
             <div>
-              <label htmlFor={`${formId}-status`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Status</label>
+              <label htmlFor={`${formId}-status`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Status</T></label>
               <select
                 id={`${formId}-status`}
                 value={form.status}
@@ -253,7 +254,7 @@ export function CodingProblemsTracker({ problems, onChange, onActivity }: Props)
               />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor={`${formId}-notes`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Notes</label>
+              <label htmlFor={`${formId}-notes`} className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Notes</T></label>
               <textarea
                 id={`${formId}-notes`}
                 value={form.notes}
@@ -269,7 +270,7 @@ export function CodingProblemsTracker({ problems, onChange, onActivity }: Props)
               {isPending ? "Adding…" : "Add Problem"}
             </button>
             <button onClick={() => { setShowAdd(false); setError(null); setForm(defaultForm); }} className="db-btn-page-secondary">
-              Cancel
+              <T>Cancel</T>
             </button>
           </div>
         </div>

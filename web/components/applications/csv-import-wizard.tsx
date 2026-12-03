@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Papa from "papaparse";
@@ -270,22 +271,22 @@ export function CSVImportWizard({ open, onOpenChange }: Props) {
 
         <DialogFooter className="gap-2 pt-2 border-t mt-2">
           {step === "upload" && (
-            <Button variant="ghost" onClick={handleClose}>Cancel</Button>
+            <Button variant="ghost" onClick={handleClose}><T>Cancel</T></Button>
           )}
           {step === "map" && (
             <>
-              <Button variant="ghost" onClick={() => setStep("upload")}>Back</Button>
+              <Button variant="ghost" onClick={() => setStep("upload")}><T>Back</T></Button>
               <Button onClick={handlePreview}>
-                <FileText className="h-4 w-4 mr-1.5" /> Preview
+                <FileText className="h-4 w-4 mr-1.5" /> <T>Preview</T>
               </Button>
             </>
           )}
           {step === "preview" && (
             <>
-              <Button variant="ghost" onClick={() => setStep("map")}>Back</Button>
+              <Button variant="ghost" onClick={() => setStep("map")}><T>Back</T></Button>
               <Button onClick={handleImport} disabled={importing}>
                 {importing ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Upload className="h-4 w-4 mr-1.5" />}
-                Import {rawRows.length} rows
+                <T>Import</T> {rawRows.length} rows
               </Button>
             </>
           )}
@@ -293,7 +294,7 @@ export function CSVImportWizard({ open, onOpenChange }: Props) {
             <>
               <Button variant="ghost" onClick={reset}>Import another</Button>
               <Button onClick={handleClose}>
-                <X className="h-4 w-4 mr-1.5" /> Close
+                <X className="h-4 w-4 mr-1.5" /> <T>Close</T>
               </Button>
             </>
           )}

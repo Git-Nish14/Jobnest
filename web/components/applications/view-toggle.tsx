@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { List, Columns3 } from "lucide-react";
 
@@ -31,7 +32,7 @@ export function ViewToggle() {
         }`}
       >
         <List className="h-3.5 w-3.5" />
-        <span className="md:hidden">List</span>
+        <span className="md:hidden"><T>List</T></span>
       </button>
       <button
         type="button"
@@ -46,7 +47,7 @@ export function ViewToggle() {
         }`}
       >
         <Columns3 className="h-3.5 w-3.5" />
-        <span className="md:hidden">Board</span>
+        <span className="md:hidden"><T>Board</T></span>
       </button>
     </div>
   );

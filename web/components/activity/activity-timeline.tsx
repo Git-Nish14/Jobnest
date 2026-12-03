@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import {
   Activity, PlusCircle, RefreshCw, Calendar, CheckCircle,
   FileText, Upload, Bell, UserPlus, Edit,
@@ -45,7 +46,7 @@ export function ActivityTimeline({ activities }: ActivityTimelineProps) {
     <section className="db-content-card">
       <h2 className="db-headline text-xl font-semibold text-[#1a1c1b] flex items-center gap-2 mb-5">
         <Activity className="h-5 w-5 text-[#99462a]" />
-        Activity
+        <T>Activity</T>
       </h2>
 
       {activities.length === 0 ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { T, LanguageSelector } from "@/components/locale-provider";
 import { useState, useEffect, useTransition, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -229,7 +230,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                                 : "atelier-nav-link-inactive hover:bg-[#d97757]/10 dark:hover:bg-[#ccff00]/8"
                             )}
                           >
-                            Applications
+                            <T>Applications</T>
                           </Link>
                         );
                       })()}
@@ -266,7 +267,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                                 : "atelier-nav-link-inactive hover:bg-[#d97757]/10 dark:hover:bg-[#ccff00]/8"
                             )}
                           >
-                            {group.label}
+                            <T>{group.label}</T>
                             <ChevronDown className={cn(
                               "h-3.5 w-3.5 transition-transform duration-150",
                               isOpen && "rotate-180"
@@ -297,10 +298,10 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                                       <Icon className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
                                       <div>
                                         <p className={cn("font-medium leading-tight", isActive && "font-semibold")}>
-                                          {link.label}
+                                          <T>{link.label}</T>
                                         </p>
                                         <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
-                                          {link.desc}
+                                          <T>{link.desc}</T>
                                         </p>
                                       </div>
                                     </Link>
@@ -340,7 +341,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
 
               {/* ── Right cluster ── */}
               <div className="flex items-center gap-2">
-                <ThemeToggle />
+                <div className="hidden lg:block"><LanguageSelector /></div><ThemeToggle />
                 <NotificationBell />
                 {mounted && (
                   <DropdownMenu modal={false}>
@@ -369,7 +370,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                           </Avatar>
                           <div className="min-w-0">
                             <p className="text-sm font-medium text-foreground break-all leading-tight">{userEmail}</p>
-                            <p className="text-xs text-muted-foreground mt-0.5">Free Plan</p>
+                            <p className="text-xs text-muted-foreground mt-0.5"><T>Free Plan</T></p>
                           </div>
                         </div>
                       </div>
@@ -377,7 +378,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                         <DropdownMenuItem asChild>
                           <Link href="/profile" className="flex items-center gap-2 cursor-pointer">
                             <UserCircle className="h-4 w-4" />
-                            Profile
+                            <T>Profile</T>
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
@@ -429,6 +430,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
               <div className="flex flex-col h-full">
                 <div className="flex shrink-0 items-center justify-between px-4 h-14 sm:h-16 border-b atelier-dropdown-header">
                   <span className="text-xl atelier-nav-logo">Jobnest</span>
+                  <LanguageSelector />
                   <button
                     type="button"
                     className="min-h-11 min-w-11 flex items-center justify-center -mr-2 rounded-md hover:bg-[#dbc1b9]/20 dark:hover:bg-[#ccff00]/8 transition-colors"
@@ -447,7 +449,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                     return (
                       <div key={group.key} className="mb-4">
                         <p className="px-6 pb-2 text-[10px] font-semibold uppercase tracking-widest atelier-nav-link-inactive opacity-50">
-                          {group.label}
+                          <T>{group.label}</T>
                         </p>
                         <ul className="space-y-1 px-3">
                           {visibleLinks.map(link => {
@@ -467,7 +469,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                                   )}
                                 >
                                   <Icon className="h-5 w-5" />
-                                  {link.label}
+                                  <T>{link.label}</T>
                                   {isActive && <ChevronRight className="h-4 w-4 ml-auto" />}
                                 </Link>
                               </li>
@@ -489,7 +491,7 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                     </Avatar>
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-foreground break-all leading-tight">{userEmail}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">Free Plan</p>
+                      <p className="text-xs text-muted-foreground mt-0.5"><T>Free Plan</T></p>
                     </div>
                   </div>
                   <Button
@@ -513,9 +515,9 @@ export function Navbar({ user: initialUser }: NavbarProps) {
         <Dialog open={logoutOpen} onOpenChange={setLogoutOpen}>
           <DialogContent className="max-w-sm">
             <DialogHeader>
-              <DialogTitle>Sign out</DialogTitle>
+              <DialogTitle><T>Sign out</T></DialogTitle>
               <DialogDescription>
-                Sign out of this device only, or end all active sessions across every device.
+                <T>Sign out of this device only, or end all active sessions across every device.</T>
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="flex-col gap-2 sm:flex-col">
@@ -526,13 +528,13 @@ export function Navbar({ user: initialUser }: NavbarProps) {
                 disabled={isPending}
               >
                 {isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <LogOut className="h-4 w-4 mr-2" />}
-                Sign out of all devices
+                <T>Sign out of all devices</T>
               </Button>
               <Button variant="outline" className="w-full" onClick={() => handleSignOut("local")} disabled={isPending}>
-                This device only
+                <T>This device only</T>
               </Button>
               <Button variant="ghost" className="w-full" onClick={() => setLogoutOpen(false)} disabled={isPending}>
-                Cancel
+                <T>Cancel</T>
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -551,11 +553,11 @@ export function Navbar({ user: initialUser }: NavbarProps) {
         </Link>
 
         <div className="hidden sm:flex items-center gap-3">
-          <ThemeToggle />
+          <LanguageSelector /><ThemeToggle />
           {isAuthenticated ? (
             <>
               <Link href="/dashboard">
-                <Button variant="ghost" size="sm" disabled={isPending}>Dashboard</Button>
+                <Button variant="ghost" size="sm" disabled={isPending}><T>Dashboard</T></Button>
               </Link>
               <Button
                 variant="outline"
@@ -571,10 +573,10 @@ export function Navbar({ user: initialUser }: NavbarProps) {
           ) : (
             <>
               <Link href="/login">
-                <Button variant="ghost" size="sm">Log in</Button>
+                <Button variant="ghost" size="sm"><T>Log in</T></Button>
               </Link>
               <Link href="/signup">
-                <Button size="sm" className="shadow-sm">Get Started</Button>
+                <Button size="sm" className="shadow-sm"><T>Get Started</T></Button>
               </Link>
             </>
           )}
@@ -595,10 +597,11 @@ export function Navbar({ user: initialUser }: NavbarProps) {
 
       {mobileMenuOpen && (
         <div className="sm:hidden border-t border-border/20 bg-background dark:bg-black px-4 py-4 space-y-2">
+          <LanguageSelector />
           {isAuthenticated ? (
             <>
               <Link href="/dashboard" className="block">
-                <Button variant="ghost" className="w-full justify-start" disabled={isPending}>Dashboard</Button>
+                <Button variant="ghost" className="w-full justify-start" disabled={isPending}><T>Dashboard</T></Button>
               </Link>
               <Button
                 variant="outline"
@@ -613,10 +616,10 @@ export function Navbar({ user: initialUser }: NavbarProps) {
           ) : (
             <>
               <Link href="/login" className="block">
-                <Button variant="ghost" className="w-full justify-start">Log in</Button>
+                <Button variant="ghost" className="w-full justify-start"><T>Log in</T></Button>
               </Link>
               <Link href="/signup" className="block">
-                <Button className="w-full">Get Started</Button>
+                <Button className="w-full"><T>Get Started</T></Button>
               </Link>
             </>
           )}
@@ -627,9 +630,9 @@ export function Navbar({ user: initialUser }: NavbarProps) {
       <Dialog open={logoutOpen} onOpenChange={setLogoutOpen}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>Sign out</DialogTitle>
+            <DialogTitle><T>Sign out</T></DialogTitle>
             <DialogDescription>
-              Sign out of this device only, or end all active sessions across every device.
+              <T>Sign out of this device only, or end all active sessions across every device.</T>
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-col">
@@ -640,13 +643,13 @@ export function Navbar({ user: initialUser }: NavbarProps) {
               disabled={isPending}
             >
               {isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <LogOut className="h-4 w-4 mr-2" />}
-              Sign out of all devices
+              <T>Sign out of all devices</T>
             </Button>
             <Button variant="outline" className="w-full" onClick={() => handleSignOut("local")} disabled={isPending}>
-              This device only
+              <T>This device only</T>
             </Button>
             <Button variant="ghost" className="w-full" onClick={() => setLogoutOpen(false)} disabled={isPending}>
-              Cancel
+              <T>Cancel</T>
             </Button>
           </DialogFooter>
         </DialogContent>

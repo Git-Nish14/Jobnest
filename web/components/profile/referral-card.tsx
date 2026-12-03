@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect } from "react";
 import { Gift, Copy, CheckCheck, Users, TrendingUp, ExternalLink, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -42,9 +43,9 @@ export function ReferralCard() {
           <Gift className="h-5 w-5 text-violet-600 dark:text-violet-400" />
         </div>
         <div>
-          <h2 className="db-headline text-lg">Refer a friend</h2>
+          <h2 className="db-headline text-lg"><T>Refer a friend</T></h2>
           <p className="text-sm text-muted-foreground">
-            Share Jobnest &mdash; when a friend upgrades to Pro, you both get 1 free month.
+            Share Jobnest &mdash; when a friend upgrades to Pro, you both get one month of Pro as credit toward a future invoice.
           </p>
         </div>
       </div>
@@ -101,7 +102,7 @@ export function ReferralCard() {
             <ol className="space-y-1 text-sm text-violet-800 dark:text-violet-300">
               <li>1. Share your unique link with a friend who&apos;s job hunting.</li>
               <li>2. They sign up — no credit card needed.</li>
-              <li>3. When they upgrade to Pro, you both get 1 free month added automatically.</li>
+              <li>3. When they upgrade to Pro, you both receive one month of Pro credit after their first paid invoice. Credit applies to future invoices, including annual plans.</li>
             </ol>
           </div>
 

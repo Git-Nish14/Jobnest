@@ -1,5 +1,6 @@
 "use client";
 
+import { preferredLocale } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import type { IndexStatus } from "@/lib/features/index-status";
@@ -58,16 +59,16 @@ export function UsageSummary() {
         </button>
       </div>
       {error ? <p role="status" className="text-muted-foreground">Could not refresh usage. Try again.</p> : !data ? <p role="status" className="text-muted-foreground">Loading usage…</p> : <>
-        <p className="mb-2 tabular-nums text-muted-foreground">{data.cap.used.toLocaleString()} / {data.cap.daily.toLocaleString()} tokens</p>
+        <p className="mb-2 tabular-nums text-muted-foreground">{data.cap.used.toLocaleString(preferredLocale())} / {data.cap.daily.toLocaleString(preferredLocale())} tokens</p>
         <div role="progressbar" aria-label="Daily token allowance used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} className="h-1.5 overflow-hidden rounded-full bg-muted">
           <div className={`h-full rounded-full ${percent >= 90 ? "bg-destructive" : "bg-primary"}`} style={{ width: `${percent}%` }} />
         </div>
         <p className="mt-1.5 text-muted-foreground">Resets at midnight UTC.</p>
         {data.plan === "pro" && index && <div className="mt-3 rounded-xl border border-border bg-muted/30 p-3">
           <h3 className="font-semibold text-foreground">Search index</h3>
-          <p className="mt-1 tabular-nums text-foreground">{index.embeddingCount === null ? "Embedding count unavailable" : `${index.embeddingCount.toLocaleString()} indexed items`}</p>
+          <p className="mt-1 tabular-nums text-foreground">{index.embeddingCount === null ? "Embedding count unavailable" : `${index.embeddingCount.toLocaleString(preferredLocale())} indexed items`}</p>
           <p className="mt-1 text-muted-foreground">{status[index.status]}</p>
-          {index.lastUpdatedAt && <p className="mt-1 text-muted-foreground">Latest update: <time dateTime={index.lastUpdatedAt}>{new Date(index.lastUpdatedAt).toLocaleString()}</time></p>}
+          {index.lastUpdatedAt && <p className="mt-1 text-muted-foreground">Latest update: <time dateTime={index.lastUpdatedAt}>{new Date(index.lastUpdatedAt).toLocaleString(preferredLocale())}</time></p>}
           {index.status === "empty" && <p className="mt-2 text-muted-foreground">Your job search data is indexed when you chat and during scheduled updates.</p>}
         </div>}
       </>}

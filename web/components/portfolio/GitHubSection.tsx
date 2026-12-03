@@ -1,5 +1,7 @@
 "use client";
 
+import { preferredLocale } from "@/lib/i18n";
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useCallback } from "react";
 import {
   Star, GitFork, RefreshCw, Loader2, Trash2, ExternalLink,
@@ -180,7 +182,7 @@ export function GitHubSection() {
   if (conn === undefined) {
     return (
       <div className="db-content-card flex items-center gap-2 text-xs text-muted-foreground py-2">
-        <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading GitHub…
+        <Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading GitHub…</T>
       </div>
     );
   }
@@ -250,7 +252,7 @@ export function GitHubSection() {
             className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-border text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50"
           >
             {disconnecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
-            Disconnect
+            <T>Disconnect</T>
           </button>
         </div>
       </div>
@@ -300,17 +302,17 @@ export function GitHubSection() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
-                <Globe className="h-3 w-3" /> Website
+                <Globe className="h-3 w-3" /> <T>Website</T>
               </a>
             )}
           </div>
           <div className="flex gap-4 mt-2">
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <Users className="h-3 w-3" />
-              <strong className="text-foreground">{conn.github_followers.toLocaleString()}</strong> followers
+              <strong className="text-foreground">{conn.github_followers.toLocaleString(preferredLocale())}</strong> followers
             </span>
             <span className="text-xs text-muted-foreground">
-              <strong className="text-foreground">{conn.github_following.toLocaleString()}</strong> following
+              <strong className="text-foreground">{conn.github_following.toLocaleString(preferredLocale())}</strong> following
             </span>
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <BookOpen className="h-3 w-3" />

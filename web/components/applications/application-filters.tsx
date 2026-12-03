@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import {
@@ -168,7 +169,7 @@ export function ApplicationFilters({ statusCounts }: ApplicationFiltersProps) {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
             <DropdownMenuLabel className="text-[10px] text-[#55433d]/50 dark:text-white/30 uppercase tracking-widest font-semibold">
-              Sort by
+              <T>Sort by</T>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             {SORT_OPTIONS.map((opt) => {
@@ -204,7 +205,7 @@ export function ApplicationFilters({ statusCounts }: ApplicationFiltersProps) {
               )}
             >
               <CalendarDays className="h-3.5 w-3.5" />
-              <span className="md:hidden">Date</span><span className="hidden md:inline">{currentDateOption.label}</span>
+              <span className="md:hidden"><T>Date</T></span><span className="hidden md:inline">{currentDateOption.label}</span>
               <ChevronDown className="h-3 w-3 opacity-50" />
             </button>
           </DropdownMenuTrigger>
@@ -243,7 +244,7 @@ export function ApplicationFilters({ statusCounts }: ApplicationFiltersProps) {
               )}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span className="md:hidden">Filters</span>
+              <span className="md:hidden"><T>Filters</T></span>
               {advancedCount > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 h-4 min-w-4 rounded-full bg-[#99462a] dark:bg-[#ccff00] text-white dark:text-black text-[9px] font-bold flex items-center justify-center px-0.5 leading-none">
                   {advancedCount}
@@ -263,13 +264,13 @@ export function ApplicationFilters({ statusCounts }: ApplicationFiltersProps) {
               className={cn("flex items-center gap-2.5", sponsorshipOnly && "font-semibold text-[#99462a] dark:text-[#ccff00]")}
             >
               <Stamp className="h-3.5 w-3.5 opacity-60" />
-              Needs Sponsorship
+              <T>Needs Sponsorship</T>
               {sponsorshipOnly && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#99462a] dark:bg-[#ccff00]" />}
             </DropdownMenuItem>
 
             <DropdownMenuSeparator />
             <DropdownMenuLabel className="text-[10px] text-[#55433d]/50 dark:text-white/30 uppercase tracking-widest font-semibold">
-              Company tier
+              <T>Company tier</T>
             </DropdownMenuLabel>
             <DropdownMenuItem
               onClick={() => push(createQS({ tier: "" }))}
@@ -298,7 +299,7 @@ export function ApplicationFilters({ statusCounts }: ApplicationFiltersProps) {
                   className="text-muted-foreground hover:text-foreground"
                 >
                   <X className="mr-2 h-3.5 w-3.5" />
-                  Clear filters
+                  <T>Clear filters</T>
                 </DropdownMenuItem>
               </>
             )}
@@ -359,7 +360,7 @@ export function ApplicationFilters({ statusCounts }: ApplicationFiltersProps) {
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#99462a]/10 dark:bg-[#ccff00]/10 text-[#99462a] dark:text-[#ccff00] border border-[#99462a]/20 dark:border-[#ccff00]/20 hover:bg-[#99462a]/20 transition-colors"
             >
               <Stamp className="h-2.5 w-2.5" />
-              Needs Sponsorship
+              <T>Needs Sponsorship</T>
               <X className="h-2.5 w-2.5" />
             </button>
           )}
@@ -380,7 +381,7 @@ export function ApplicationFilters({ statusCounts }: ApplicationFiltersProps) {
               onClick={clearAdvanced}
               className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-2 transition-colors"
             >
-              Clear all
+              <T>Clear all</T>
             </button>
           )}
         </div>

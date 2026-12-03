@@ -1,5 +1,9 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { LocaleProvider } from "@/components/locale-provider";
+import { preferredLocale } from "@/lib/i18n";
+import { RemainingWorkFixture } from "./remaining-work-fixture";
+import NestAiPage from "@/app/(dashboard)/nestai/page";
 import { RoadmapFixture } from "./roadmap-fixture";
 import { AtelierStatsCard } from "@/components/dashboard/atelier-stats-card";
 import { AtelierStatusChart } from "@/components/dashboard/atelier-status-chart";
@@ -89,6 +93,8 @@ function DocxFixture() {
 function App() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  if (pathname === "/remaining-work-fixture") return <RemainingWorkFixture />;
+  if (pathname === "/nestai-fixture") return <main id="main-content"><NestAiPage /></main>;
   if (pathname === "/dashboard-charts-fixture") return <main className="db-root space-y-4 p-4">
     <AtelierStatsCard label="Applications" value="12" icon={null} bgClass="" footer="This month" />
     <AtelierStatusChart data={[{ status: "Applied", count: 10 }, { status: "Offer", count: 2 }]} total={12} />
@@ -140,4 +146,4 @@ function App() {
   </div>;
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<LocaleProvider initialLocale={preferredLocale()}><App /></LocaleProvider>);

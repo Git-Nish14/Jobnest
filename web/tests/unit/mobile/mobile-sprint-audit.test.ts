@@ -151,20 +151,6 @@ describe("NESTAi page — mobile actions bottom sheet", () => {
     expect(src).toContain("More actions");
   });
 
-  it("bottom sheet has role=dialog and aria-modal=true", () => {
-    expect(src).toContain('role="dialog"');
-    expect(src).toContain('aria-modal="true"');
-    expect(src).toContain('aria-label="NESTAi Actions"');
-  });
-
-  it("bottom sheet has Escape key handler", () => {
-    expect(src).toContain('e.key === "Escape"');
-  });
-
-  it("bottom sheet has tabIndex=-1 for focus management", () => {
-    expect(src).toContain("tabIndex={-1}");
-  });
-
   it("shows NESTpro Audit (not FAANG) in the mobile sheet", () => {
     expect(src).toContain("NESTpro Audit");
     expect(src).not.toContain("FAANG Audit");

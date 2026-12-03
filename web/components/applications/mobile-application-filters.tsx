@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X, Loader2 } from "lucide-react";
@@ -86,10 +87,10 @@ export function MobileApplicationFilters({ search, onSearchChange, onSearchSubmi
           {search && <button type="button" className={styles.clearSearch} aria-label="Clear search" onClick={onClearSearch}><X size={16} /></button>}
         </form>
         <button ref={triggerRef} type="button" className={styles.filterButton} aria-label={count ? `Filters, ${count} active` : "Filters"} onClick={() => { setDraft(readFilters()); setOpen(true); }}>
-          <SlidersHorizontal size={16} aria-hidden="true" />Filters{count > 0 && <span className={styles.filterCount}>{count}</span>}
+          <SlidersHorizontal size={16} aria-hidden="true" /><T>Filters</T>{count > 0 && <span className={styles.filterCount}>{count}</span>}
         </button>
       </div>
-      {summary && <div className={styles.filterSummary}><p>{summary}</p>{(count > 0 || current.sort !== "date_desc") && <button type="button" className={styles.resetLink} onClick={() => apply({ ...DEFAULTS, view: current.view })}>Clear</button>}</div>}
+      {summary && <div className={styles.filterSummary}><p>{summary}</p>{(count > 0 || current.sort !== "date_desc") && <button type="button" className={styles.resetLink} onClick={() => apply({ ...DEFAULTS, view: current.view })}><T>Clear</T></button>}</div>}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent placement="bottom" className={styles.sheet} showClose={false} data-mobile-sheet="application-filters"
@@ -101,13 +102,13 @@ export function MobileApplicationFilters({ search, onSearchChange, onSearchSubmi
           </div>
           <form onSubmit={(event) => { event.preventDefault(); apply(draft); }}>
             <div className={styles.fields}>
-              <label className={styles.field} htmlFor={`${id}-status`}>Status<select id={`${id}-status`} value={draft.status} onChange={(event) => setDraft({ ...draft, status: event.target.value })}><option value="all">All statuses</option>{APPLICATION_STATUSES.map((status) => <option key={status}>{status}</option>)}</select></label>
-              <label className={styles.field} htmlFor={`${id}-date`}>Applied date<select id={`${id}-date`} value={draft.dateRange} onChange={(event) => setDraft({ ...draft, dateRange: event.target.value })}>{DATES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-              <label className={styles.field} htmlFor={`${id}-sort`}>Sort by<select id={`${id}-sort`} value={draft.sort} onChange={(event) => setDraft({ ...draft, sort: event.target.value })}>{SORTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-              <label className={styles.field} htmlFor={`${id}-location`}>Location<input id={`${id}-location`} placeholder="City or remote" value={draft.location} onChange={(event) => setDraft({ ...draft, location: event.target.value })} /></label>
-              <label className={styles.field} htmlFor={`${id}-tier`}>Company tier<select id={`${id}-tier`} value={draft.tier} onChange={(event) => setDraft({ ...draft, tier: event.target.value })}><option value="all">All companies</option>{COMPANY_TIERS.map((tier) => <option key={tier}>{tier}</option>)}</select></label>
+              <label className={styles.field} htmlFor={`${id}-status`}><T>Status</T><select id={`${id}-status`} value={draft.status} onChange={(event) => setDraft({ ...draft, status: event.target.value })}><option value="all">All statuses</option>{APPLICATION_STATUSES.map((status) => <option key={status}>{status}</option>)}</select></label>
+              <label className={styles.field} htmlFor={`${id}-date`}><T>Applied date</T><select id={`${id}-date`} value={draft.dateRange} onChange={(event) => setDraft({ ...draft, dateRange: event.target.value })}>{DATES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+              <label className={styles.field} htmlFor={`${id}-sort`}><T>Sort by</T><select id={`${id}-sort`} value={draft.sort} onChange={(event) => setDraft({ ...draft, sort: event.target.value })}>{SORTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+              <label className={styles.field} htmlFor={`${id}-location`}><T>Location</T><input id={`${id}-location`} placeholder="City or remote" value={draft.location} onChange={(event) => setDraft({ ...draft, location: event.target.value })} /></label>
+              <label className={styles.field} htmlFor={`${id}-tier`}><T>Company tier</T><select id={`${id}-tier`} value={draft.tier} onChange={(event) => setDraft({ ...draft, tier: event.target.value })}><option value="all">All companies</option>{COMPANY_TIERS.map((tier) => <option key={tier}>{tier}</option>)}</select></label>
               <label className={styles.checkboxField}><input type="checkbox" checked={draft.sponsorship} onChange={(event) => setDraft({ ...draft, sponsorship: event.target.checked })} />Show roles marked as needing sponsorship</label>
-              <label className={styles.field} htmlFor={`${id}-view`}>Display<select id={`${id}-view`} value={draft.view} onChange={(event) => setDraft({ ...draft, view: event.target.value })}><option value="list">List</option><option value="kanban">Board</option></select></label>
+              <label className={styles.field} htmlFor={`${id}-view`}>Display<select id={`${id}-view`} value={draft.view} onChange={(event) => setDraft({ ...draft, view: event.target.value })}><option value="list"><T>List</T></option><option value="kanban"><T>Board</T></option></select></label>
             </div>
             <div className={styles.sheetActions}>
               <button type="button" className={styles.secondary} onClick={() => setDraft({ ...DEFAULTS, view: draft.view })}>Reset</button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useWatch, useForm } from "react-hook-form";
@@ -157,7 +158,7 @@ export function ReminderForm({ applicationId, reminder, onSuccess }: ReminderFor
         </DialogHeader>
         <form onSubmit={(event) => void handleSubmit(onSubmit)(event)} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="title">Title *</Label>
+            <Label htmlFor="title"><T>Title *</T></Label>
             <Input
               id="title"
               placeholder="e.g., Follow up with recruiter"
@@ -171,7 +172,7 @@ export function ReminderForm({ applicationId, reminder, onSuccess }: ReminderFor
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="type">Type</Label>
+              <Label htmlFor="type"><T>Type</T></Label>
               <Select
                 value={currentType}
                 onValueChange={(value) => setValue("type", value as ReminderFormData["type"])}
@@ -207,7 +208,7 @@ export function ReminderForm({ applicationId, reminder, onSuccess }: ReminderFor
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description"><T>Description</T></Label>
             <Textarea
               id="description"
               placeholder="Additional details..."
@@ -222,7 +223,7 @@ export function ReminderForm({ applicationId, reminder, onSuccess }: ReminderFor
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

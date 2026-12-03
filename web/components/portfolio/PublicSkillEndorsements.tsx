@@ -1,5 +1,6 @@
 "use client";
 
+import { preferredLocale } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui";
@@ -60,7 +61,7 @@ export function PublicSkillEndorsements({ username, skills }: { username: string
           <Button type="button" variant="ghost" size="sm" className="min-h-11 min-w-11" disabled={!loaded || !count || busy || count.endorsed}
             aria-label={`${count?.endorsed ? "Endorsed" : "Endorse"} ${skill.name}${count ? `, ${count.endorsement_count} endorsements` : ""}`}
             onClick={() => void endorse(skill)}>{count?.endorsed ? <Check className="h-4 w-4" /> : <ThumbsUp className="h-4 w-4" />}
-            {count ? count.endorsement_count.toLocaleString() : "…"}</Button>
+            {count ? count.endorsement_count.toLocaleString(preferredLocale()) : "…"}</Button>
         </div>;
       })}</div>
     </div>)}

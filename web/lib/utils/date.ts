@@ -10,9 +10,11 @@
  * are not shown directly to the user as formatted strings.
  */
 
+import { preferredLocale } from "@/lib/i18n";
+
 function deviceLocale(): string {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().locale || "en";
+    return preferredLocale();
   } catch {
     return "en";
   }

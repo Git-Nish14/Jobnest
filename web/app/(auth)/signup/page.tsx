@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/locale-provider";
+import { getReferralCode } from "@/components/profile/referral-capture";
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -221,7 +223,9 @@ export default function SignupPage() {
       const { error: signupError } = await supabase.auth.signUp({
         email: data.email,
         password: data.password,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback`, data: { onboarding_completed: false } },
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback`, data: {
+          onboarding_completed: false, ...(getReferralCode() ? { referral_code: getReferralCode() } : {}),
+        } },
       });
       if (signupError) { setError(signupError.message); return; }
       setIsSendingOtp(true);
@@ -297,10 +301,10 @@ export default function SignupPage() {
           <div className="atelier-success-icon">
             <CheckCircle2 className="w-7 h-7 text-emerald-700" aria-hidden="true" />
           </div>
-          <h1 className="atelier-headline text-4xl mb-3">Account created!</h1>
-          <p className="atelier-subtext mb-8">Your email has been verified. You&apos;re ready to go.</p>
+          <h1 className="atelier-headline text-4xl mb-3"><T>Account created!</T></h1>
+          <p className="atelier-subtext mb-8"><T>Your email has been verified. You&apos;re ready to go.</T></p>
           <Link href="/login" className="atelier-btn-primary block no-underline">
-            Sign In to Jobnest
+            <T>Sign In to Jobnest</T>
           </Link>
         </div>
       </Shell>
@@ -320,7 +324,7 @@ export default function SignupPage() {
             className="atelier-back-btn"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            Back
+            <T>Back</T>
           </button>
           {error && <p className="atelier-error" role="alert">{error}</p>}
           <div className="flex justify-center gap-2 mb-8">
@@ -349,10 +353,10 @@ export default function SignupPage() {
             className="atelier-btn-primary"
           >
             {isVerifying && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
-            Verify Email
+            <T>Verify Email</T>
           </button>
           <p className="atelier-resend-text">
-            Didn&apos;t receive it?{" "}
+            <T>Didn&apos;t receive it?</T>{" "}
             <button
               type="button"
               onClick={handleResendOtp}
@@ -393,7 +397,7 @@ export default function SignupPage() {
                 : provider === "google" ? <GoogleIcon />
                 : provider === "github" ? <GitHubIcon />
                 : <LinkedInIcon />}
-              Continue with {OAUTH_LABELS[provider]}
+              <T>Continue with</T> {OAUTH_LABELS[provider]}
             </button>
           ))}
         </div>
@@ -404,7 +408,7 @@ export default function SignupPage() {
             <div className="w-full atelier-divider-line" />
           </div>
           <div className="relative flex justify-center">
-            <span className="atelier-divider-label">or email</span>
+            <span className="atelier-divider-label"><T>or email</T></span>
           </div>
         </div>
 
@@ -412,7 +416,7 @@ export default function SignupPage() {
         <form onSubmit={(event) => void handleSubmit(onSubmit)(event)} className="space-y-5" noValidate>
           {/* Email */}
           <div>
-            <label htmlFor="signup-email" className="atelier-label">Email address</label>
+            <label htmlFor="signup-email" className="atelier-label"><T>Email address</T></label>
             <input
               id="signup-email"
               type="email"
@@ -426,7 +430,7 @@ export default function SignupPage() {
 
           {/* Password + strength */}
           <div>
-            <label htmlFor="signup-password" className="atelier-label">Password</label>
+            <label htmlFor="signup-password" className="atelier-label"><T>Password</T></label>
             <div className="atelier-input-wrap">
               <input
                 id="signup-password"
@@ -453,7 +457,7 @@ export default function SignupPage() {
 
           {/* Confirm password */}
           <div>
-            <label htmlFor="signup-confirm" className="atelier-label">Confirm password</label>
+            <label htmlFor="signup-confirm" className="atelier-label"><T>Confirm password</T></label>
             <div className="atelier-input-wrap">
               <input
                 id="signup-confirm"
@@ -492,7 +496,7 @@ export default function SignupPage() {
                 {watchedAgeConfirmed && <Check className="w-3 h-3 text-white" strokeWidth={3} aria-hidden="true" />}
               </div>
               <span className="atelier-checkbox-label">
-                I am <strong>18 years of age or older</strong>
+                <T>I am</T> <strong><T>18 years of age or older</T></strong>
               </span>
             </label>
             {errors.ageConfirmed && (
@@ -513,13 +517,13 @@ export default function SignupPage() {
                 {watchedTermsAccepted && <Check className="w-3 h-3 text-white" strokeWidth={3} aria-hidden="true" />}
               </div>
               <span className="atelier-checkbox-label">
-                I accept the{" "}
+                <T>I accept the</T>{" "}
                 <Link href="/terms" className="atelier-link-primary" onClick={(e) => e.stopPropagation()}>
-                  Terms of Service
+                  <T>Terms of Service</T>
                 </Link>{" "}
                 and{" "}
                 <Link href="/privacy" className="atelier-link-primary" onClick={(e) => e.stopPropagation()}>
-                  Privacy Policy
+                  <T>Privacy Policy</T>
                 </Link>
               </span>
             </label>
@@ -545,8 +549,8 @@ export default function SignupPage() {
       <div className="mt-8 text-center space-y-6">
         <div className="w-12 h-px bg-[#dbc1b933] mx-auto" />
         <p className="atelier-footer-text">
-          Already have an account?{" "}
-          <Link href="/login" className="atelier-link-primary ml-1">Sign In</Link>
+          <T>Already have an account?</T>{" "}
+          <Link href="/login" className="atelier-link-primary ml-1"><T>Sign In</T></Link>
         </p>
       </div>
     </Shell>

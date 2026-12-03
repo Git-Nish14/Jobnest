@@ -17,7 +17,7 @@
  *  5. GET /api/feature-flags — all known flags are present in the response;
  *     rag_semantic_search is disabled; Cache-Control is no-store.
  *
- *  6. Pricing page A/B test — the _jn_ab_pricing cookie is set to 'a' or 'b'
+ *  6. Pricing page A/B test — consent gates a signed first-party assignment cookie
  *     on first visit and stays stable across reloads.
  *
  * Authenticated tests require E2E_TEST_EMAIL + E2E_TEST_PASSWORD and a live
@@ -282,31 +282,19 @@ test.describe("GET /api/feature-flags — authenticated", () => {
 // ── 6. Pricing page A/B test ──────────────────────────────────────────────────
 
 test.describe("Pricing page A/B test", () => {
-  test("_jn_ab_pricing cookie is set on first visit with value 'a' or 'b'", async ({ page }) => {
+  test("pricing measurement stays off before consent", async ({ page }) => {
     await page.goto("/pricing");
-    await page.waitForLoadState("networkidle");
-
-    const cookies = await page.context().cookies();
-    const abCookie = cookies.find((c) => c.name === "_jn_ab_pricing");
-
-    expect(abCookie).toBeDefined();
-    expect(["a", "b"]).toContain(abCookie?.value);
+    expect((await page.context().cookies()).find(cookie => cookie.name === "jn_pricing_cta_v1")).toBeUndefined();
   });
 
-  test("cookie value is stable across reloads (same variant served)", async ({ page }) => {
+  test("signed pricing assignment remains stable after consent and reload", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("jobnest_cookie_consent", "all"));
     await page.goto("/pricing");
-    await page.waitForLoadState("networkidle");
-
-    const cookies1 = await page.context().cookies();
-    const v1 = cookies1.find((c) => c.name === "_jn_ab_pricing")?.value;
-
+    await expect.poll(async () => (await page.context().cookies()).find(cookie => cookie.name === "jn_pricing_cta_v1")?.value).toMatch(/^[a-f0-9-]{36}\.[ab]\.[a-f0-9]{64}$/);
+    const initial = (await page.context().cookies()).find(cookie => cookie.name === "jn_pricing_cta_v1")!;
+    expect(initial.httpOnly).toBe(true);
     await page.reload();
-    await page.waitForLoadState("networkidle");
-
-    const cookies2 = await page.context().cookies();
-    const v2 = cookies2.find((c) => c.name === "_jn_ab_pricing")?.value;
-
-    expect(v1).toBe(v2);
+    await expect.poll(async () => (await page.context().cookies()).find(cookie => cookie.name === "jn_pricing_cta_v1")?.value).toBe(initial.value);
   });
 
   test("pricing hero section renders a subheading", async ({ page }) => {

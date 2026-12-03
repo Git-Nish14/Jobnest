@@ -1,4 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
+import { cookies } from "next/headers";
+import { resolveLocale, LOCALE_COOKIE } from "@/lib/i18n";
 import { parseSalary } from "@/lib/utils/salary-parse";
 import type {
   ApiResponse,
@@ -33,6 +35,7 @@ function applicationDate(value: string): Date {
 export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnalytics>> {
   try {
     const supabase = await createClient();
+    const locale = resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value);
 
     // Fetch only the columns needed for analytics — avoids pulling notes/job_description
     // (which can be many KB each) for every row, cutting transfer size significantly.
@@ -168,7 +171,7 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
       const dayStr = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
       const count = applications?.filter((app) => app.applied_date === dayStr).length || 0;
       dailyTrends.push({
-        date: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+        date: day.toLocaleDateString(locale, { month: "short", day: "numeric" }),
         count,
       });
     }
@@ -190,7 +193,7 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
       }).length || 0;
 
       weeklyTrends.push({
-        week: weekStart.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+        week: weekStart.toLocaleDateString(locale, { month: "short", day: "numeric" }),
         count,
       });
     }
@@ -222,7 +225,7 @@ export async function getDashboardAnalytics(): Promise<ApiResponse<DashboardAnal
       const rejections = monthApps.filter((app) => app.status === "Rejected").length;
 
       monthlyTrends.push({
-        month: monthStart.toLocaleDateString("en-US", { month: "short", year: "2-digit" }),
+        month: monthStart.toLocaleDateString(locale, { month: "short", year: "2-digit" }),
         count: monthApps.length,
         offers,
         rejections,

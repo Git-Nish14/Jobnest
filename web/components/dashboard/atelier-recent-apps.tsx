@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import type { JobApplication } from "@/types";
 import { formatDate } from "@/lib/utils/date";
@@ -31,7 +32,7 @@ export function AtelierRecentApps({ applications }: AtelierRecentAppsProps) {
       {/* Section header */}
       <div className="flex justify-between items-end mb-5">
         <div>
-          <h2 className="db-headline text-3xl text-foreground">Recent Applications</h2>
+          <h2 className="db-headline text-3xl text-foreground"><T>Recent Applications</T></h2>
           <p className="text-sm text-muted-foreground mt-1">Manage and track your active progress</p>
         </div>
         <Link href="/applications" className="db-link-primary">
@@ -43,7 +44,7 @@ export function AtelierRecentApps({ applications }: AtelierRecentAppsProps) {
         <div className="db-panel text-center py-10">
           <p className="text-muted-foreground text-sm mb-3">No applications tracked yet.</p>
           <Link href="/applications/new" className="db-btn-primary">
-            Add your first application
+            <T>Add your first application</T>
           </Link>
         </div>
       ) : (
@@ -68,7 +69,7 @@ export function AtelierRecentApps({ applications }: AtelierRecentAppsProps) {
                 {/* Right: date + badge */}
                 <div className="flex items-center gap-6 shrink-0 mt-3 md:mt-0">
                   <div className="text-right hidden md:block">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Applied</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground"><T>Applied</T></p>
                     <p className="text-sm font-medium text-foreground">
                       {formatAppliedDate(app.applied_date)}
                     </p>

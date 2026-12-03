@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect } from "react";
 import {
   Plus, Trash2, Loader2, Pencil, X, Check, ExternalLink,
@@ -298,7 +299,7 @@ export function ProjectsSection() {
               onClick={cancelEdit}
               className="inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-lg border border-border hover:bg-muted/50 transition-colors"
             >
-              <X className="h-3.5 w-3.5" /> Cancel
+              <X className="h-3.5 w-3.5" /> <T>Cancel</T>
             </button>
           </div>
         </div>
@@ -307,7 +308,7 @@ export function ProjectsSection() {
       {/* List */}
       {loading ? (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
+          <Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading…</T>
         </div>
       ) : projects.length === 0 ? (
         <p className="text-xs text-muted-foreground">No projects yet. Add your first project above.</p>
@@ -360,7 +361,7 @@ export function ProjectsSection() {
                   <p className="text-sm font-semibold text-foreground">{p.title}</p>
                   {p.is_featured && (
                     <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#99462a]/10 dark:bg-[#ccff00]/10 text-[#99462a] dark:text-[#ccff00]">
-                      Featured
+                      <T>Featured</T>
                     </span>
                   )}
                 </div>
@@ -372,7 +373,7 @@ export function ProjectsSection() {
                   {p.demo_url && (
                     <a href={p.demo_url} target="_blank" rel="noopener noreferrer"
                       className="flex items-center gap-1 text-xs text-[#99462a] dark:text-[#ccff00] hover:underline">
-                      <ExternalLink className="h-3 w-3" /> Demo
+                      <ExternalLink className="h-3 w-3" /> <T>Demo</T>
                     </a>
                   )}
                   {p.repo_url && (

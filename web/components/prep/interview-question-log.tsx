@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useTransition } from "react";
 import { Plus, Trash2, MessageSquare } from "lucide-react";
 import type { InterviewQuestion, QuestionCategory, ProblemDifficulty } from "@/types/prep";
@@ -146,26 +147,26 @@ export function InterviewQuestionLog({ questions, interviews, onChange }: Props)
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b] placeholder:text-[#55433d]/50 resize-none" />
             </div>
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Category</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Category</T></label>
               <select
                 aria-label="Question category"
                 value={form.category}
                 onChange={e => setForm(f => ({...f, category: e.target.value as QuestionCategory | ""}))}
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b]"
               >
-                <option value="">Unknown</option>
+                <option value=""><T>Unknown</T></option>
                 {(["DSA", "Behavioral", "System Design", "Domain Knowledge", "Culture Fit", "Other"] as const).map(c => <option key={c}>{c}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Difficulty</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Difficulty</T></label>
               <select
                 aria-label="Question difficulty"
                 value={form.difficulty}
                 onChange={e => setForm(f => ({...f, difficulty: e.target.value as ProblemDifficulty | ""}))}
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b]"
               >
-                <option value="">Unknown</option>
+                <option value=""><T>Unknown</T></option>
                 {(["Easy", "Medium", "Hard"] as const).map(d => <option key={d}>{d}</option>)}
               </select>
             </div>
@@ -178,7 +179,7 @@ export function InterviewQuestionLog({ questions, interviews, onChange }: Props)
           </div>
           <div className="flex gap-3">
             <button type="button" onClick={handleAdd} disabled={isPending} className="db-btn-page-primary">{isPending ? "Logging…" : "Log Question"}</button>
-            <button type="button" onClick={() => { setShowAdd(false); setError(null); setForm(defaultForm); }} className="db-btn-page-secondary">Cancel</button>
+            <button type="button" onClick={() => { setShowAdd(false); setError(null); setForm(defaultForm); }} className="db-btn-page-secondary"><T>Cancel</T></button>
           </div>
         </div>
       )}

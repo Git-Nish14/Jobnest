@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useCallback } from "react";
 import { Plus, Tag as TagIcon, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -213,7 +214,7 @@ export function TagSelector({ applicationId, selectedTags, onTagsChange }: TagSe
             size="sm"
             onClick={() => setShowCreate(false)}
           >
-            Cancel
+            <T>Cancel</T>
           </Button>
         </form>
       ) : (

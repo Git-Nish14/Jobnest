@@ -9,7 +9,10 @@ export async function fixture(page: Page, path: string) {
     const url = new URL(request.url());
     if (url.pathname.startsWith("/api/")) {
       writes.push({ url: url.pathname, method: request.method(), body: request.postData() });
-      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true }) });
+      const result = url.pathname === "/api/nesta-ai/analytics"
+        ? { cap: { daily: 2000000, used: 0, remaining: 2000000 }, plan: "free" }
+        : { success: true };
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(result) });
     } else if (url.hostname !== "127.0.0.1") {
       await route.abort();
     } else {

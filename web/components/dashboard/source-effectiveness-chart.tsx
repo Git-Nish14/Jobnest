@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import type { SourceEffectiveness } from "@/types";
 
 interface Props {
@@ -10,7 +11,7 @@ export function SourceEffectivenessChart({ data }: Props) {
   if (data.length === 0) {
     return (
       <div className="db-panel h-full flex flex-col">
-        <h2 className="db-panel-title mb-4">Source Effectiveness</h2>
+        <h2 className="db-panel-title mb-4"><T>Source Effectiveness</T></h2>
         <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
           Apply from at least 2 sources to see response rates.
         </div>
@@ -21,8 +22,8 @@ export function SourceEffectivenessChart({ data }: Props) {
   return (
     <div className="db-panel h-full flex flex-col">
       <div className="flex justify-between items-start mb-5">
-        <h2 className="db-panel-title">Source Effectiveness</h2>
-        <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Response rate</span>
+        <h2 className="db-panel-title"><T>Source Effectiveness</T></h2>
+        <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold"><T>Response rate</T></span>
       </div>
 
       <div className="flex flex-col gap-3 flex-1">

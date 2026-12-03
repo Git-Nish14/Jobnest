@@ -1,10 +1,9 @@
 /**
  * Unit tests — GET /api/cron/weekly-digest
  *
- * Schedule: "0 21 * * 6" (Saturday 21:00 UTC, once per week).
- * The route sends to all opted-in users each Saturday. A per-user IANA timezone
- * gate (isSaturday9pmInTz) is implemented but commented out — it requires an
- * hourly cron schedule ("0 * * * 6,0") and a Vercel plan that supports it.
+ * Schedule: Monday at 14:00 and 15:00 UTC, compatible with Vercel Hobby.
+ * Only the invocation in New York's 10 AM hour sends; both DST offsets are covered.
+ * Durable database claims prevent concurrent and repeated weekly sends.
  *
  * Covers:
  *  - 401 when Authorization header is missing or wrong
@@ -37,9 +36,8 @@ const mockEmail = vi.mocked(sendWeeklyDigestEmail);
 
 const CRON_SECRET = "test-cron-secret";
 
-// Saturday September 19, 2026 21:00:00 UTC — matches the cron schedule.
-// getISOWeek(this date) = "2026-W38".
-const SAT_2100_UTC = Date.UTC(2026, 8, 19, 21, 0, 0);
+// Monday September 21, 2026 at 10 AM EDT reports September 14-20 (week 38).
+const MONDAY_1000_EDT = Date.UTC(2026, 8, 21, 14, 0, 0);
 const WEEK_38 = "2026-W38";
 
 function makeReq(authHeader?: string) {
@@ -54,8 +52,8 @@ function validReq() { return makeReq(`Bearer ${CRON_SECRET}`); }
 function makeChainWith(result: unknown) {
   const chain: Record<string, unknown> = {};
   const self = () => vi.fn().mockReturnValue(chain);
-  chain.select = self(); chain.eq  = self(); chain.gte = self();
-  chain.lte    = self(); chain.lt  = self(); chain.not = self();
+  chain.in = self(); chain.select = self(); chain.eq  = self(); chain.gte = self();
+  chain.neq    = self(); chain.lte = self(); chain.lt  = self(); chain.not = self();
   chain.order  = self(); chain.limit = self(); chain.is = self();
   chain.then = (resolve: (v: unknown) => unknown) =>
     Promise.resolve(result).then(resolve);
@@ -63,7 +61,7 @@ function makeChainWith(result: unknown) {
 }
 
 function countResult(n: number) {
-  return makeChainWith({ data: { count: n } as unknown, error: null });
+  return makeChainWith({ data: null, count: n, error: null });
 }
 function arrayResult(rows: unknown[] = []) {
   return makeChainWith({ data: rows, error: null });
@@ -95,8 +93,17 @@ function makeAdminClient(users: unknown[], emailResult = { success: true }) {
         updateUserById,
       },
     },
-    from: vi.fn().mockImplementation(() => fromResults[idx++ % fromResults.length]),
+    from: vi.fn().mockImplementation((table: string) => {
+      if (table === "weekly_digest_deliveries") {
+        const chain = makeChainWith({ data: [{ user_id: "uid-1" }], error: null });
+        chain.upsert = vi.fn().mockReturnValue(chain);
+        chain.update = vi.fn().mockReturnValue(chain);
+        return chain;
+      }
+      return fromResults[idx++ % fromResults.length];
+    }),
     _updateUserById: updateUserById,
+    _fromResults: fromResults,
   };
 }
 
@@ -118,7 +125,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   process.env.CRON_SECRET = CRON_SECRET;
   vi.useFakeTimers();
-  vi.setSystemTime(SAT_2100_UTC);
+  vi.setSystemTime(MONDAY_1000_EDT);
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -197,7 +204,7 @@ describe("GET /api/cron/weekly-digest — happy path", () => {
       expect.objectContaining({
         email:  "user@example.com",
         appUrl: expect.any(String),
-        stats:  expect.objectContaining({ applicationsThisWeek: expect.any(Number) }),
+        stats:  expect.objectContaining({ applicationsLastWeek: expect.any(Number) }),
       })
     );
   });
@@ -290,5 +297,49 @@ describe("GET /api/cron/weekly-digest — resilience", () => {
     const body = await res.json();
     expect(body.errors).toHaveLength(1);
     expect(body.errors[0]).toContain("listUsers");
+  });
+});
+
+
+describe("completed-week reporting", () => {
+  it("sends actual count fields and bounds the previous week on both sides", async () => {
+    const client = makeAdminClient([makeUser({ timezone: "America/New_York" })]);
+    mockAdmin.mockReturnValue(client as never);
+    await GET(validReq());
+    expect(mockEmail).toHaveBeenCalledWith(expect.objectContaining({
+      stats: { applicationsLastWeek: 3, totalActive: 5, interviewsLastWeek: 1, overdueReminders: 0 },
+      period: { startDate: "2026-09-14", endDate: "2026-09-21", timezone: "America/New_York" },
+    }));
+    expect(client._fromResults[0].gte).toHaveBeenCalledWith("applied_date", "2026-09-14");
+    expect(client._fromResults[0].lt).toHaveBeenCalledWith("applied_date", "2026-09-21");
+    expect(client._fromResults[1].in).toHaveBeenCalledWith("status", ["Applied", "Phone Screen", "Interview", "Offer"]);
+    expect(client._fromResults[2].gte).toHaveBeenCalledWith("scheduled_at", "2026-09-14T04:00:00.000Z");
+    expect(client._fromResults[2].lt).toHaveBeenCalledWith("scheduled_at", "2026-09-21T04:00:00.000Z");
+    expect(client._fromResults[4].lt).toHaveBeenCalledWith("applied_date", "2026-09-21");
+  });
+  it("does not fabricate zeros or claim a delivery when a count is missing", async () => {
+    const client = makeAdminClient([makeUser()]);
+    client._fromResults[0] = makeChainWith({ data: null, count: null, error: null });
+    mockAdmin.mockReturnValue(client as never);
+    const response = await (await GET(validReq())).json();
+    expect(response.sent).toBe(0);
+    expect(response.errors).toHaveLength(1);
+    expect(mockEmail).not.toHaveBeenCalled();
+    expect(client.from).not.toHaveBeenCalledWith("weekly_digest_deliveries");
+  });
+  it("does not send incomplete details when an application query fails", async () => {
+    const client = makeAdminClient([makeUser()]);
+    client._fromResults[4] = makeChainWith({ data: null, error: { message: "unavailable" } });
+    mockAdmin.mockReturnValue(client as never);
+    expect((await (await GET(validReq())).json()).errors).toHaveLength(1);
+    expect(mockEmail).not.toHaveBeenCalled();
+  });
+  it("skips the inactive standard-time job during daylight saving without reading users", async () => {
+    vi.setSystemTime(new Date("2026-09-21T15:00:00Z"));
+    const client = makeAdminClient([makeUser()]);
+    mockAdmin.mockReturnValue(client as never);
+    expect((await (await GET(validReq())).json()).sent).toBe(0);
+    expect(client.auth.admin.listUsers).not.toHaveBeenCalled();
+    expect(mockEmail).not.toHaveBeenCalled();
   });
 });

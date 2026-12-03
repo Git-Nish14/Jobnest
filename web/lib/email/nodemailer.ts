@@ -635,10 +635,11 @@ export interface WeeklyDigestData {
   email: string;
   displayName: string;
   appUrl: string;
+  period: { startDate: string; endDate: string; timezone: string };
   stats: {
-    applicationsThisWeek: number;
+    applicationsLastWeek: number;
     totalActive: number;
-    upcomingInterviews: number;
+    interviewsLastWeek: number;
     overdueReminders: number;
   };
   recentApplications: { company: string; position: string; status: string }[];
@@ -649,19 +650,22 @@ export async function sendWeeklyDigestEmail(
   data: WeeklyDigestData
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { email, displayName, appUrl, stats, recentApplications, upcomingInterviews } = data;
+    const { email, displayName, appUrl, stats, period, recentApplications, upcomingInterviews } = data;
     // Escape user-controlled display name before embedding in HTML
     const name = esc(displayName || "there");
 
     const fmtDate = (iso: string) =>
-      new Date(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      new Date(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: period.timezone });
+    const lastDay = new Date(`${period.endDate}T00:00:00Z`);
+    lastDay.setUTCDate(lastDay.getUTCDate() - 1);
+    const periodLabel = `${period.startDate} through ${lastDay.toISOString().slice(0, 10)} (${period.timezone})`;
 
     // Stats grid — use <table> for reliable multi-column layout in all email clients
     const statItems = [
-      { label: "Applied this week", value: stats.applicationsThisWeek, color: "#99462a" },
-      { label: "Active pipeline",   value: stats.totalActive,          color: "#1d4ed8" },
-      { label: "Upcoming interviews", value: stats.upcomingInterviews, color: "#059669" },
-      { label: "Overdue reminders", value: stats.overdueReminders,     color: stats.overdueReminders > 0 ? "#dc2626" : "#6b7280" },
+      { label: "Applied last week", value: stats.applicationsLastWeek, color: "#99462a" },
+      { label: "Active pipeline now",   value: stats.totalActive,          color: "#1d4ed8" },
+      { label: "Interviews last week", value: stats.interviewsLastWeek, color: "#059669" },
+      { label: "Overdue reminders now", value: stats.overdueReminders,     color: stats.overdueReminders > 0 ? "#dc2626" : "#6b7280" },
     ];
 
     const statsGrid = `
@@ -677,7 +681,7 @@ export async function sendWeeklyDigestEmail(
       </table>`;
 
     const recentAppsHtml = recentApplications.length > 0 ? `
-      <h2 style="margin:0 0 10px;font-size:15px;font-weight:700;color:#1a1c1b;">Recent applications</h2>
+      <h2 style="margin:0 0 10px;font-size:15px;font-weight:700;color:#1a1c1b;">Applications last week</h2>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;">
         ${recentApplications.map(a => `
           <tr>
@@ -694,7 +698,7 @@ export async function sendWeeklyDigestEmail(
     ` : "";
 
     const interviewsHtml = upcomingInterviews.length > 0 ? `
-      <h2 style="margin:0 0 10px;font-size:15px;font-weight:700;color:#1a1c1b;">Upcoming interviews</h2>
+      <h2 style="margin:0 0 10px;font-size:15px;font-weight:700;color:#1a1c1b;">Upcoming interviews (next 7 days)</h2>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;">
         ${upcomingInterviews.map(i => `
           <tr>
@@ -711,13 +715,14 @@ export async function sendWeeklyDigestEmail(
     ` : "";
 
     const html = emailHtml({
-      previewText: `Hi ${displayName || "there"} — ${stats.applicationsThisWeek} application${stats.applicationsThisWeek !== 1 ? "s" : ""} this week`,
+      previewText: `Hi ${displayName || "there"} — ${stats.applicationsLastWeek} application${stats.applicationsLastWeek !== 1 ? "s" : ""} last week`,
       headerBg: { solid: "#99462a", gradient: "linear-gradient(135deg,#99462a 0%,#7a3521 100%)" },
       headerContent: `
         <h1 style="margin:0;font-size:22px;font-weight:700;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">Your Weekly Digest</h1>
         <p style="margin:6px 0 0;color:rgba(255,255,255,0.75);font-size:14px;">Hi ${name}, here&apos;s how your job search is going</p>
       `,
       bodyContent: `
+        <p style="font-size:14px;color:#55433d;">Last week: ${esc(periodLabel)}. Application and interview totals cover that complete Monday-Sunday week. Pipeline and overdue reminders show your current position.</p>
         ${statsGrid}
         ${recentAppsHtml}
         ${interviewsHtml}
@@ -741,8 +746,8 @@ export async function sendWeeklyDigestEmail(
 
     await sendEmail({
       to: email,
-      subject: `Your weekly job search digest — ${stats.applicationsThisWeek} application${stats.applicationsThisWeek !== 1 ? "s" : ""} this week`,
-      text: `Hi ${displayName || "there"},\n\nHere's your Jobnest weekly digest:\n\nApplied this week: ${stats.applicationsThisWeek}\nActive pipeline: ${stats.totalActive}\nUpcoming interviews: ${stats.upcomingInterviews}\nOverdue reminders: ${stats.overdueReminders}\n\nLog in: ${appUrl}/dashboard\n\nThe Jobnest Team`,
+      subject: `Your weekly job search digest — ${stats.applicationsLastWeek} application${stats.applicationsLastWeek !== 1 ? "s" : ""} last week`,
+      text: `Hi ${displayName || "there"},\n\nHere's your Jobnest weekly digest for ${periodLabel}:\n\nApplied last week: ${stats.applicationsLastWeek}\nActive pipeline now: ${stats.totalActive}\nInterviews last week: ${stats.interviewsLastWeek}\nOverdue reminders now: ${stats.overdueReminders}\n\nLog in: ${appUrl}/dashboard\n\nThe Jobnest Team`,
       html,
     });
 
@@ -780,7 +785,7 @@ export async function sendApplicationMilestoneEmail(
 
     const statCells = [
       stats.responseRate  > 0 ? `<td class="stat-cell" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px 8px;text-align:center;vertical-align:top;"><div style="font-size:24px;font-weight:800;color:#99462a;line-height:1;">${stats.responseRate}%</div><div class="stat-label" style="font-size:11px;color:#6b7280;margin-top:4px;">Response rate</div></td>` : "",
-      stats.activePipeline > 0 ? `<td class="stat-cell" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px 8px;text-align:center;vertical-align:top;"><div style="font-size:24px;font-weight:800;color:#1d4ed8;line-height:1;">${stats.activePipeline}</div><div class="stat-label" style="font-size:11px;color:#6b7280;margin-top:4px;">Active pipeline</div></td>` : "",
+      stats.activePipeline > 0 ? `<td class="stat-cell" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px 8px;text-align:center;vertical-align:top;"><div style="font-size:24px;font-weight:800;color:#1d4ed8;line-height:1;">${stats.activePipeline}</div><div class="stat-label" style="font-size:11px;color:#6b7280;margin-top:4px;">Active pipeline now</div></td>` : "",
       stats.totalOffers   > 0 ? `<td class="stat-cell" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px 8px;text-align:center;vertical-align:top;"><div style="font-size:24px;font-weight:800;color:#16a34a;line-height:1;">${stats.totalOffers}</div><div class="stat-label" style="font-size:11px;color:#6b7280;margin-top:4px;">Offer${stats.totalOffers !== 1 ? "s" : ""} received</div></td>` : "",
     ].filter(Boolean);
 
@@ -967,7 +972,7 @@ const MOTIVATION_QUOTES = [
 
 function weeklyMotivationInsight(d: WeeklyMotivationData): string {
   if (d.totalOffers > 0 && d.appsThisWeek > 0)
-    return `You have ${d.totalOffers} offer${d.totalOffers !== 1 ? "s" : ""} in hand and added ${d.appsThisWeek} application${d.appsThisWeek !== 1 ? "s" : ""} this week, building real leverage.`;
+    return `You have ${d.totalOffers} offer${d.totalOffers !== 1 ? "s" : ""} in hand and added ${d.appsThisWeek} application${d.appsThisWeek !== 1 ? "s" : ""} last week, building real leverage.`;
   if (d.totalOffers > 0)
     return `With ${d.totalOffers} offer${d.totalOffers !== 1 ? "s" : ""} received, you have real options. You&rsquo;re not just searching. You&rsquo;re being chosen.`;
   if (d.activePipeline >= 5)
@@ -977,7 +982,7 @@ function weeklyMotivationInsight(d: WeeklyMotivationData): string {
   if (d.appsThisWeek >= 5)
     return `${d.appsThisWeek} applications this week. That&rsquo;s real momentum, the kind that creates breakthroughs.`;
   if (d.appsThisWeek >= 1)
-    return `You added ${d.appsThisWeek} application${d.appsThisWeek !== 1 ? "s" : ""} this week. Consistency is everything in a job search. You&rsquo;re building it.`;
+    return `You added ${d.appsThisWeek} application${d.appsThisWeek !== 1 ? "s" : ""} last week. Consistency is everything in a job search. You&rsquo;re building it.`;
   if (d.totalApps >= 50)
     return `${d.totalApps} total applications on Jobnest. Persistence like this always pays off eventually.`;
   return `Every application you send is a vote for the future you want. You&rsquo;re putting in the work. That&rsquo;s what counts.`;
@@ -1012,7 +1017,7 @@ export async function sendWeeklyMotivationEmail(
           </td>
           <td class="stat-cell" width="25%" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px 6px;text-align:center;vertical-align:top;">
             <div style="font-size:26px;font-weight:800;color:#059669;line-height:1;">${activePipeline}</div>
-            <div class="stat-label" style="font-size:10px;color:#6b7280;margin-top:4px;line-height:1.3;">Active pipeline</div>
+            <div class="stat-label" style="font-size:10px;color:#6b7280;margin-top:4px;line-height:1.3;">Active pipeline now</div>
           </td>
         </tr>
       </table>`;
@@ -1123,7 +1128,7 @@ export async function sendReEngagementEmail({
             <td width="50%" style="padding-left:8px;">
               <div style="background:#f4f3f1;border:1px solid #dbc1b9;border-radius:12px;padding:16px;text-align:center;">
                 <div style="font-size:28px;font-weight:800;color:#1d4ed8;">${activeApplications}</div>
-                <div style="font-size:12px;color:#55433d;margin-top:4px;">Active pipeline</div>
+                <div style="font-size:12px;color:#55433d;margin-top:4px;">Active pipeline now</div>
               </div>
             </td>
           </tr>

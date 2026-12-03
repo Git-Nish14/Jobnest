@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import React, { useState, useRef, useEffect, type MutableRefObject } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -679,9 +680,9 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
   return (
     <div className="mx-auto max-w-5xl space-y-6 [&_[id]]:scroll-mt-48">
       <header>
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Your workspace</p>
-        <h1 className="db-page-title">Profile & settings</h1>
-        <p className="mt-2 text-sm text-muted-foreground">A little about you. Everything that makes Jobnest yours.</p>
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary"><T>Your workspace</T></p>
+        <h1 className="db-page-title"><T>Profile & settings</T></h1>
+        <p className="mt-2 text-sm text-muted-foreground"><T>A little about you. Everything that makes Jobnest yours.</T></p>
       </header>
       <div className="flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-5 sm:gap-5 sm:p-6">
         <div className="relative shrink-0">
@@ -702,7 +703,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
           <p className="mt-0.5 break-all text-sm text-muted-foreground">{user.email}</p>
           {avatarError && <p role="alert" className="mt-1.5 text-xs text-destructive">{avatarError}</p>}
         </div>
-        <p className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex"><CalendarDays className="h-3.5 w-3.5" aria-hidden="true" /> Joined {formatDate(user.createdAt)}</p>
+        <p className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex"><CalendarDays className="h-3.5 w-3.5" aria-hidden="true" /> <T>Joined</T> {formatDate(user.createdAt)}</p>
       </div>
       <div className="sticky top-(--app-header-height) z-20 bg-background/95">
         <ProfileNavigation section={section} />
@@ -711,25 +712,25 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
         <Card className="overflow-hidden shadow-none">
           <CardContent className="p-5 sm:p-6">
             <div id="display-name" className="max-w-xl">
-              <Label htmlFor="displayName">Display name</Label>
-              <p className="mb-3 mt-1.5 text-xs text-muted-foreground">The name you use across Jobnest.</p>
+              <Label htmlFor="displayName"><T>Display name</T></Label>
+              <p className="mb-3 mt-1.5 text-xs text-muted-foreground"><T>The name you use across Jobnest.</T></p>
               {nameError && <Callout type="error">{nameError}</Callout>}
-              {nameSuccess && <Callout type="success">Display name updated successfully.</Callout>}
+              {nameSuccess && <Callout type="success"><T>Display name updated successfully.</T></Callout>}
               <div className="flex gap-3">
                 <Input id="displayName" value={nameInput} onChange={(e) => setNameInput(e.target.value)}
                   placeholder="Your display name" maxLength={64} className="min-w-0 flex-1" />
                 <Button onClick={handleNameSave} disabled={nameSaving || nameInput === displayName} className="shrink-0" aria-label="Save display name">
                   {nameSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-                  <span className="ml-1.5 hidden sm:inline">Save</span>
+                  <span className="ml-1.5 hidden sm:inline"><T>Save</T></span>
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground mt-2">Leave blank to use the first part of your email address.</p>
+              <p className="text-xs text-muted-foreground mt-2"><T>Leave blank to use the first part of your email address.</T></p>
             </div>
             <div id="about" className="mt-6 border-t pt-6">
-              <Label htmlFor="aboutMe">About you</Label>
-              <p id="about-description" className="mb-3 mt-1.5 text-xs text-muted-foreground">A short introduction to your experience and the work you’re looking for.</p>
+              <Label htmlFor="aboutMe"><T>About you</T></Label>
+              <p id="about-description" className="mb-3 mt-1.5 text-xs text-muted-foreground"><T>A short introduction to your experience and the work you’re looking for.</T></p>
               {aboutMeError && <Callout type="error">{aboutMeError}</Callout>}
-              {aboutMeSuccess && <Callout type="success">Bio updated.</Callout>}
+              {aboutMeSuccess && <Callout type="success"><T>Bio updated.</T></Callout>}
               <textarea
                 id="aboutMe" aria-describedby="about-description"
                 value={aboutMeInput}
@@ -743,7 +744,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                 <p className="text-xs text-muted-foreground">{aboutMeInput.length} / 2000</p>
                 <Button onClick={handleAboutMeSave} disabled={aboutMeSaving || aboutMeInput === user.aboutMe} size="sm">
                   {aboutMeSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Save bio
+                  <T>Save bio</T>
                 </Button>
               </div>
             </div>
@@ -758,18 +759,18 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                 <div className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                   <CalendarDays className="h-3.5 w-3.5" />
                 </div>
-                Job Search Goals
+                <T>Job Search Goals</T>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-1 ml-9">
-                Set your weekly application target — shown on the dashboard
+                <T>Set your weekly application target — shown on the dashboard</T>
               </p>
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               {goalError   && <Callout type="error">{goalError}</Callout>}
-              {goalSuccess  && <Callout type="success">Weekly goal saved.</Callout>}
+              {goalSuccess  && <Callout type="success"><T>Weekly goal saved.</T></Callout>}
               <div className="flex items-end gap-3">
                 <div className="space-y-1.5 min-w-0 flex-1 max-w-40">
-                  <Label htmlFor="weekly-goal">Applications per week</Label>
+                  <Label htmlFor="weekly-goal"><T>Applications per week</T></Label>
                   <Input
                     id="weekly-goal"
                     type="number"
@@ -781,14 +782,14 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                     className="w-full"
                   />
                 </div>
-                <p className="text-xs text-muted-foreground pb-2">applications / week</p>
+                <p className="text-xs text-muted-foreground pb-2"><T>applications / week</T></p>
               </div>
               <p className="text-xs text-muted-foreground">
-                Your goal stays in sync with your dashboard.
+                <T>Your goal stays in sync with your dashboard.</T>
               </p>
               <Button onClick={handleGoalSave} disabled={goalSaving} size="sm">
                 {goalSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Save Goal
+                <T>Save Goal</T>
               </Button>
             </CardContent>
           </Card>
@@ -798,15 +799,15 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                 <div className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                   <BadgeCheck className="h-3.5 w-3.5" />
                 </div>
-                Work Authorization
+                <T>Work Authorization</T>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-1 ml-9">
-                Your US work authorization status — used to filter sponsorship-required roles.
+                <T>Your US work authorization status — used to filter sponsorship-required roles.</T>
               </p>
             </CardHeader>
             <CardContent className="pt-4">
               {workAuthError && <Callout type="error">{workAuthError}</Callout>}
-              {workAuthSuccess && <Callout type="success">Work authorization saved.</Callout>}
+              {workAuthSuccess && <Callout type="success"><T>Work authorization saved.</T></Callout>}
               <div className="space-y-3">
                 <Select
                   value={workAuth ?? ""}
@@ -823,25 +824,25 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                 </Select>
                 {workAuth === "OPT (F-1)" && (
                   <div className="space-y-3 p-3 rounded-lg bg-sky-50 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800">
-                    <p className="text-xs font-semibold text-sky-800 dark:text-sky-300">OPT Details</p>
+                    <p className="text-xs font-semibold text-sky-800 dark:text-sky-300"><T>OPT Details</T></p>
                     <div className="space-y-1.5">
-                      <Label htmlFor="opt-start-date" className="text-xs">OPT Start Date</Label>
+                      <Label htmlFor="opt-start-date" className="text-xs"><T>OPT Start Date</T></Label>
                       <Input id="opt-start-date" type="date" value={optStartDate}
                         onChange={(e) => setOptStartDate(e.target.value)} className="h-8 text-sm" />
-                      <p className="text-[10px] text-muted-foreground">OPT authorization start date — used to compute the expiry countdown.</p>
+                      <p className="text-[10px] text-muted-foreground"><T>OPT authorization start date — used to compute the expiry countdown.</T></p>
                     </div>
                     <label className="flex items-center gap-2.5 cursor-pointer">
                       <input type="checkbox" checked={stemExtension}
                         onChange={(e) => setStemExtension(e.target.checked)} className="rounded" />
-                      <span className="text-xs text-sky-800 dark:text-sky-300">24-month STEM extension active</span>
+                      <span className="text-xs text-sky-800 dark:text-sky-300"><T>24-month STEM extension active</T></span>
                     </label>
                   </div>
                 )}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-xs text-muted-foreground">Stored only in your account — never shared publicly.</p>
+                  <p className="text-xs text-muted-foreground"><T>Stored only in your account — never shared publicly.</T></p>
                   <Button onClick={handleWorkAuthSave} disabled={workAuthSaving} size="sm">
                     {workAuthSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Save
+                    <T>Save</T>
                   </Button>
                 </div>
               </div>
@@ -858,15 +859,15 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
               <div className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                 <BrainCircuit className="h-3.5 w-3.5" />
               </div>
-              NESTAi preferences
+              <T>NESTAi preferences</T>
             </CardTitle>
             <p className="text-xs text-muted-foreground mt-1 ml-9">
-              Tell NESTAi how to help with your job search. Leave this blank to use your profile bio.
+              <T>Tell NESTAi how to help with your job search. Leave this blank to use your profile bio.</T>
             </p>
           </CardHeader>
           <CardContent className="pt-4">
             {nestaiError && <Callout type="error">{nestaiError}</Callout>}
-            {nestaiSuccess && <Callout type="success">Saved — NESTAi will use this in every conversation.</Callout>}
+            {nestaiSuccess && <Callout type="success"><T>Saved — NESTAi will use this in every conversation.</T></Callout>}
             <textarea
               id="nestaiContext" aria-label="NESTAi instructions"
               value={nestaiInput}
@@ -880,7 +881,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
               <p className="text-xs text-muted-foreground">{nestaiInput.length} / 2000</p>
               <Button onClick={handleNestaiSave} disabled={nestaiSaving || nestaiInput === user.nestaiContext} size="sm">
                 {nestaiSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Save Context
+                <T>Save Context</T>
               </Button>
             </div>
           </CardContent>
@@ -893,23 +894,23 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
               <div className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                 <Bell className="h-3.5 w-3.5" />
               </div>
-              Notifications
+              <T>Notifications</T>
             </CardTitle>
-            <p className="text-xs text-muted-foreground mt-1 ml-9">Choose which emails Jobnest sends you</p>
+            <p className="text-xs text-muted-foreground mt-1 ml-9"><T>Choose which emails Jobnest sends you</T></p>
           </CardHeader>
           <CardContent className="pt-4">
             {notifError && <Callout type="error">{notifError}</Callout>}
-            {notifSuccess && <Callout type="success">Preferences saved.</Callout>}
+            {notifSuccess && <Callout type="success"><T>Preferences saved.</T></Callout>}
             <div className="divide-y">
               {([
                 { key: "overdueReminders" as const, label: "Overdue reminder alerts", description: "Email me when follow-up reminders are overdue" },
-                { key: "weeklyDigest" as const, label: "Weekly digest", description: "Applications, upcoming interviews, and overdue reminders" },
+                { key: "weeklyDigest" as const, label: "Weekly digest", description: "Previous Monday-Sunday recap, Mondays at 10 AM New York time (delivery within the hour)" },
                 { key: "reEngagementEmails" as const, label: "Re-engagement emails", description: "Remind me to check in if I haven't logged in for 14+ days" },
               ]).map(({ key, label, description }) => (
                 <label key={key} className="flex items-center justify-between gap-4 py-3.5 cursor-pointer">
                   <div>
-                    <p className="text-sm font-medium">{label}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{description}</p>
+                    <p className="text-sm font-medium"><T>{label}</T></p>
+                    <p className="text-xs text-muted-foreground mt-0.5"><T>{description}</T></p>
                   </div>
                   <div className="relative shrink-0">
                     <input type="checkbox" role="switch" aria-label={label} className="peer sr-only" checked={notifPrefs[key]}
@@ -923,7 +924,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
             <div className="pt-4">
               <Button onClick={handleNotifSave} disabled={notifSaving} size="sm">
                 {notifSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Save Preferences
+                <T>Save Preferences</T>
               </Button>
             </div>
           </CardContent>
@@ -931,7 +932,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
         <details id="password" open={anchor === "password"} className="group/password rounded-xl border bg-card">
           <summary className="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden sm:p-6">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><KeyRound className="h-4 w-4" aria-hidden="true" /></span>
-            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Password & sign-in</span><span className="mt-1 block text-xs text-muted-foreground">{signInMethod}</span></span>
+            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold"><T>Password & sign-in</T></span><span className="mt-1 block text-xs text-muted-foreground">{signInMethod}</span></span>
             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open/password:rotate-180" aria-hidden="true" />
           </summary>
           <div className="space-y-4 border-t p-5 sm:p-6">
@@ -947,7 +948,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                     </div>
                     <div>
                       <p className="font-semibold text-emerald-900">
-                        Password {hasPw ? "changed" : "set"} successfully
+                        <T>Password</T> {hasPw ? "changed" : "set"} successfully
                       </p>
                       <p className="text-sm text-emerald-700 mt-1 leading-relaxed">
                         For your security, you&apos;ve been signed out of all devices.
@@ -979,7 +980,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                   {pwStep === "current-password" && (
                     <div className="space-y-4">
                       {!hasPw && (
-                        <p className="text-sm text-muted-foreground">Your account uses Google / GitHub. Setting a password lets you also sign in with your email.</p>
+                        <p className="text-sm text-muted-foreground"><T>Your account uses Google / GitHub. Setting a password lets you also sign in with your email.</T></p>
                       )}
                       {hasPw && !forgotPw && (
                         <div className="space-y-4">
@@ -989,10 +990,10 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                           <div className="flex items-center gap-4">
                             <Button onClick={() => sendPasswordOtp()} disabled={pwLoading || !currentPassword}>
                               {pwLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                              {pwLoading ? "Sending…" : "Continue"}
+                              <T>{pwLoading ? "Sending…" : "Continue"}</T>
                             </Button>
                             <button type="button" onClick={() => { setForgotPw(true); sendOtpDirect(); }} disabled={pwLoading}
-                              className="text-sm text-primary hover:underline disabled:opacity-50">Forgot password?</button>
+                              className="text-sm text-primary hover:underline disabled:opacity-50"><T>Forgot password?</T></button>
                           </div>
                         </div>
                       )}
@@ -1000,14 +1001,14 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                         <div className="space-y-4">
                           <div className="flex items-center gap-3 rounded-xl bg-primary/5 border border-primary/20 px-4 py-3">
                             <Mail className="h-4 w-4 text-primary shrink-0" />
-                            <p className="text-sm text-muted-foreground">Code will be sent to <span className="font-medium text-foreground">{user.email}</span></p>
+                            <p className="text-sm text-muted-foreground"><T>Code will be sent to</T> <span className="font-medium text-foreground">{user.email}</span></p>
                           </div>
                           <div className="flex items-center gap-4">
                             <Button onClick={() => sendOtpDirect()} disabled={pwLoading}>
                               {pwLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                               {pwLoading ? "Sending…" : "Send Code"}
                             </Button>
-                            <button type="button" onClick={() => setForgotPw(false)} className="text-sm text-muted-foreground hover:text-foreground">← Use current password</button>
+                            <button type="button" onClick={() => setForgotPw(false)} className="text-sm text-muted-foreground hover:text-foreground"><T>← Use current password</T></button>
                           </div>
                         </div>
                       )}
@@ -1023,7 +1024,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                   {pwStep === "otp" && (
                     <div className="space-y-5">
                       <button type="button" onClick={resetPwFlow} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-                        <ArrowLeft className="h-3.5 w-3.5" /> Back
+                        <ArrowLeft className="h-3.5 w-3.5" /> <T>Back</T>
                       </button>
                       <div className="rounded-xl bg-muted/30 border p-4 space-y-4">
                         <div className="flex items-center gap-3">
@@ -1031,8 +1032,8 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                             <Mail className="h-4 w-4 text-primary" />
                           </div>
                           <div>
-                            <p className="text-sm font-medium">Check your email</p>
-                            <p className="text-xs text-muted-foreground">Code sent to {user.email}</p>
+                            <p className="text-sm font-medium"><T>Check your email</T></p>
+                            <p className="text-xs text-muted-foreground"><T>Code sent to</T> {user.email}</p>
                           </div>
                         </div>
                         <OtpRow values={pwOtp} refs={pwOtpRefs} onChange={handlePwOtpChange} onKeyDown={handlePwOtpKeyDown} onPaste={handlePwOtpPaste} />
@@ -1054,14 +1055,14 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                   {pwStep === "new-password" && (
                     <div className="space-y-4">
                       <button type="button" onClick={() => setPwStep("otp")} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-                        <ArrowLeft className="h-3.5 w-3.5" /> Back
+                        <ArrowLeft className="h-3.5 w-3.5" /> <T>Back</T>
                       </button>
                       <PwInput id="newPassword" label={hasPw ? "New Password" : "Password"} value={newPassword} show={showNewPw}
                         onToggle={() => setShowNewPw(!showNewPw)} onChange={setNewPassword} />
                       <PwInput id="confirmPassword" label="Confirm Password" value={confirmPassword} show={showConfirmPw}
                         onToggle={() => setShowConfirmPw(!showConfirmPw)} onChange={setConfirmPassword}
                         onKeyDown={(e) => { if (e.key === "Enter" && newPassword && confirmPassword) handleChangePassword(); }} />
-                      <p className="text-xs text-muted-foreground">Min 8 characters — uppercase, lowercase, and a number.</p>
+                      <p className="text-xs text-muted-foreground"><T>Min 8 characters — uppercase, lowercase, and a number.</T></p>
                       <Button onClick={handleChangePassword} disabled={pwLoading || !newPassword || !confirmPassword}>
                         {pwLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                         {hasPw ? "Change Password" : "Set Password"}
@@ -1075,7 +1076,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
         <details id="referrals" open={anchor === "referrals"} className="group/referrals rounded-xl border bg-card">
           <summary className="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden sm:p-6">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Gift className="h-4 w-4" aria-hidden="true" /></span>
-            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Refer a friend</span><span className="mt-1 block text-xs text-muted-foreground">Your invite link and referral rewards</span></span>
+            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold"><T>Refer a friend</T></span><span className="mt-1 block text-xs text-muted-foreground"><T>Your invite link and referral rewards</T></span></span>
             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open/referrals:rotate-180" aria-hidden="true" />
           </summary>
           <div className="border-t [&>.db-content-card]:border-0 [&>.db-content-card]:bg-transparent [&>.db-content-card]:shadow-none"><ReferralCard /></div>
@@ -1093,16 +1094,16 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                     <div className="flex items-start gap-3">
                       <ShieldAlert className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
                       <div className="space-y-1">
-                        <p className="text-sm font-semibold text-orange-900">Deletion scheduled</p>
-                        <p className="text-sm text-orange-700">Permanent on <strong>{formatDate(pendingDeletion.scheduled_deletion_at)}</strong>. Final warning 24 hours before.</p>
-                        <p className="text-xs text-orange-600 mt-1">Sign back in any time to cancel.</p>
+                        <p className="text-sm font-semibold text-orange-900"><T>Deletion scheduled</T></p>
+                        <p className="text-sm text-orange-700"><T>Permanent on</T> <strong>{formatDate(pendingDeletion.scheduled_deletion_at)}</strong>. Final warning 24 hours before.</p>
+                        <p className="text-xs text-orange-600 mt-1"><T>Sign back in any time to cancel.</T></p>
                       </div>
                     </div>
                   </div>
                   {deleteError && <Callout type="error">{deleteError}</Callout>}
                   <Button variant="outline" className="border-emerald-500 text-emerald-700 hover:bg-emerald-500 hover:text-white"
                     onClick={handleCancelDeletion} disabled={cancelLoading}>
-                    {cancelLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Cancelling…</> : <><RotateCcw className="mr-2 h-4 w-4" />Cancel &amp; Keep Account</>}
+                    {cancelLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /><T>Cancelling…</T></> : <><RotateCcw className="mr-2 h-4 w-4" /><T>Cancel &amp; Keep Account</T></>}
                   </Button>
                 </div>
               )}
@@ -1110,7 +1111,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
               {!pendingDeletion && (
                 <div className="space-y-4">
                   <div className="rounded-xl bg-muted/30 border p-4 space-y-2">
-                    <p className="text-sm font-medium text-foreground">What happens:</p>
+                    <p className="text-sm font-medium text-foreground"><T>What happens:</T></p>
                     <ul className="space-y-1.5">
                       {[
                         "30-day grace period — your account stays fully accessible",
@@ -1129,25 +1130,25 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                   {deleteStep === "idle" && (
                     <Button variant="outline" className="border-destructive/40 text-destructive hover:bg-destructive hover:text-destructive-foreground"
                       onClick={() => setDeleteStep("warn")}>
-                      <Trash2 className="h-4 w-4 mr-2" /> Delete My Account
+                      <Trash2 className="h-4 w-4 mr-2" /> <T>Delete My Account</T>
                     </Button>
                   )}
 
                   {deleteStep === "warn" && (
                     <div className="rounded-xl border border-destructive/25 bg-destructive/5 p-4 space-y-4">
                       <button type="button" onClick={resetDeleteFlow} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-                        <ArrowLeft className="h-3.5 w-3.5" /> Cancel
+                        <ArrowLeft className="h-3.5 w-3.5" /> <T>Cancel</T>
                       </button>
                       <div className="space-y-1.5">
                         <Label htmlFor="deleteReason" className="text-sm">
-                          Reason for leaving <span className="text-muted-foreground font-normal">(optional)</span>
+                          <T>Reason for leaving</T> <span className="text-muted-foreground font-normal"><T>(optional)</T></span>
                         </Label>
                         <Input id="deleteReason" value={deleteReason} onChange={(e) => setDeleteReason(e.target.value)}
                           placeholder="e.g. Found a job, switching tools…" maxLength={500} />
                       </div>
                       {deleteError && <Callout type="error">{deleteError}</Callout>}
                       <Button variant="destructive" onClick={() => sendDeleteOtp()} disabled={deleteSendingOtp}>
-                        {deleteSendingOtp ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Sending…</> : <><Mail className="mr-2 h-4 w-4" />Send Confirmation Code</>}
+                        {deleteSendingOtp ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /><T>Sending…</T></> : <><Mail className="mr-2 h-4 w-4" /><T>Send Confirmation Code</T></>}
                       </Button>
                     </div>
                   )}
@@ -1155,15 +1156,15 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                   {deleteStep === "otp" && (
                     <div className="rounded-xl border border-destructive/25 bg-destructive/5 p-4 space-y-4">
                       <button type="button" onClick={() => setDeleteStep("warn")} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-                        <ArrowLeft className="h-3.5 w-3.5" /> Back
+                        <ArrowLeft className="h-3.5 w-3.5" /> <T>Back</T>
                       </button>
                       <div className="flex items-center gap-3">
                         <div className="h-9 w-9 rounded-full bg-destructive/10 flex items-center justify-center shrink-0">
                           <Mail className="h-4 w-4 text-destructive" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-destructive">Confirm deletion</p>
-                          <p className="text-xs text-muted-foreground">Code sent to {user.email}</p>
+                          <p className="text-sm font-medium text-destructive"><T>Confirm deletion</T></p>
+                          <p className="text-xs text-muted-foreground"><T>Code sent to</T> {user.email}</p>
                         </div>
                       </div>
                       <OtpRow values={deleteOtp} refs={deleteOtpRefs} onChange={handleDeleteOtpChange} onKeyDown={handleDeleteOtpKeyDown} onPaste={handleDeleteOtpPaste} danger />
@@ -1171,7 +1172,7 @@ export function ProfileClient({ user, pendingDeletion: initialPendingDeletion }:
                       <div className="flex items-center gap-4">
                         <Button variant="destructive" onClick={handleConfirmDelete} disabled={deleteLoading || !deleteOtp.every(Boolean)}>
                           {deleteLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                          Confirm Deletion
+                          <T>Confirm Deletion</T>
                         </Button>
                         <button type="button" onClick={() => sendDeleteOtp(true)} disabled={deleteResendCooldown > 0 || deleteSendingOtp}
                           className="text-sm text-muted-foreground hover:text-foreground disabled:opacity-50 disabled:cursor-not-allowed">

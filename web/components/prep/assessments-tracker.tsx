@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useTransition } from "react";
 import { Plus, Trash2, Clock, AlertTriangle, CheckCircle2, ClipboardList } from "lucide-react";
 import type { Assessment, AssessmentStatus } from "@/types/prep";
@@ -120,7 +121,7 @@ export function AssessmentsTracker({ assessments, onChange, onActivity }: Props)
           ))}
         </div>
         <button onClick={() => setShowAdd(v => !v)} className="db-btn-page-primary shrink-0 flex items-center gap-1.5">
-          <Plus className="w-4 h-4" /> Add
+          <Plus className="w-4 h-4" /> <T>Add</T>
         </button>
       </div>
 
@@ -131,7 +132,7 @@ export function AssessmentsTracker({ assessments, onChange, onActivity }: Props)
           {error && <p className="text-sm text-[#ba1a1a] bg-[#ba1a1a]/8 rounded-lg px-3 py-2">{error}</p>}
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Title *</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Title *</T></label>
               <input value={form.title} onChange={e => setForm(f => ({...f, title: e.target.value}))}
                 placeholder="HackerRank Coding Challenge — Stripe"
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b] placeholder:text-[#55433d]/50" />
@@ -145,7 +146,7 @@ export function AssessmentsTracker({ assessments, onChange, onActivity }: Props)
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Status</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Status</T></label>
               <select value={form.status} onChange={e => setForm(f => ({...f, status: e.target.value as AssessmentStatus}))}
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b]">
                 {(["Pending", "In Progress", "Submitted", "Passed", "Failed"] as const).map(s => <option key={s}>{s}</option>)}
@@ -171,7 +172,7 @@ export function AssessmentsTracker({ assessments, onChange, onActivity }: Props)
           </div>
           <div className="flex gap-3 pt-1">
             <button onClick={handleAdd} disabled={isPending} className="db-btn-page-primary">{isPending ? "Adding…" : "Add Assessment"}</button>
-            <button onClick={() => { setShowAdd(false); setError(null); setForm(defaultForm); }} className="db-btn-page-secondary">Cancel</button>
+            <button onClick={() => { setShowAdd(false); setError(null); setForm(defaultForm); }} className="db-btn-page-secondary"><T>Cancel</T></button>
           </div>
         </div>
       )}

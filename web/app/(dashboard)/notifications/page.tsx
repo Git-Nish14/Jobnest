@@ -1,5 +1,7 @@
 "use client";
+import { preferredLocale } from "@/lib/i18n";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useCallback, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -62,7 +64,7 @@ function relativeTime(iso: string): string {
   if (hrs < 24)   return `${hrs}h ago`;
   const days = Math.floor(hrs / 24);
   if (days < 7)   return `${days}d ago`;
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return new Date(iso).toLocaleDateString(preferredLocale(), { month: "short", day: "numeric" });
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -251,7 +253,7 @@ export default function NotificationsPage() {
         <div>
           <h1 className="db-page-title flex items-center gap-2">
             <Bell className="h-6 w-6 text-primary" />
-            Notifications
+            <T>Notifications</T>
           </h1>
           <p className="db-page-subtitle">
             Stay on top of overdue reminders and upcoming interviews.
@@ -283,7 +285,7 @@ export default function NotificationsPage() {
               {bulkPending === "clear"
                 ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 : <Trash2 className="h-3.5 w-3.5" />}
-              Clear all
+              <T>Clear all</T>
             </button>
           )}
         </div>

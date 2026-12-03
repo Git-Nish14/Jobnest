@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { Plus, Pencil, Trash2, GitMerge, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
@@ -150,7 +151,7 @@ export function ReferralsTab({ initialReferrals, contacts, applications }: Refer
                       onClick={() => setConfirmDel(null)}
                       className="text-xs text-[#7a5c52] dark:text-[#b08070] hover:underline"
                     >
-                      Cancel
+                      <T>Cancel</T>
                     </button>
                   </div>
                 ) : (

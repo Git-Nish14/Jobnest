@@ -110,7 +110,9 @@ function makeSupabaseClient(apps: AppRow[], pageLimit = 1000, failAt?: number) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.stubEnv("TZ", "UTC");
 });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 describe("getDashboardAnalytics calendar boundaries", () => {
   afterEach(() => {

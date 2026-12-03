@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -82,7 +83,7 @@ export function BottomTabBar() {
                 />
               </div>
               <span className="text-[11px] font-semibold leading-none tracking-wide truncate max-w-22">
-                {label}
+                <T>{label}</T>
               </span>
             </Link>
           );

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useMemo } from "react";
 import { Users } from "lucide-react";
 import type { Contact, OutreachStatus } from "@/types";
@@ -74,7 +75,7 @@ export function OutreachTab({ initialContacts, userSchools, initialGoal, thisWee
           <Users className="h-8 w-8 text-[#99462a]" />
         </div>
         <div>
-          <p className="font-semibold text-[#3d2b23] dark:text-[#e8d5cc]">No contacts yet</p>
+          <p className="font-semibold text-[#3d2b23] dark:text-[#e8d5cc]"><T>No contacts yet</T></p>
           <p className="text-sm text-[#7a5c52] dark:text-[#b08070] mt-1">
             Add contacts from the{" "}
             <a href="/contacts" className="underline text-[#99462a]">Contacts page</a>{" "}

@@ -1,5 +1,7 @@
 "use client";
+import { preferredLocale } from "@/lib/i18n";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useRef } from "react";
 import {
   Loader2, Globe, Check, X, Copy, ExternalLink, Eye, EyeOff, Mail,
@@ -21,7 +23,7 @@ function daysUntilNextChange(changedAt: string): number {
 function nextChangeDate(changedAt: string): string {
   return new Date(
     new Date(changedAt).getTime() + COOLDOWN_DAYS * 86_400_000
-  ).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  ).toLocaleDateString(preferredLocale(), { month: "long", day: "numeric", year: "numeric" });
 }
 
 export function PortfolioSettings() {
@@ -199,7 +201,7 @@ export function PortfolioSettings() {
 
       {loading ? (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
+          <Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading…</T>
         </div>
       ) : (
         <>
@@ -399,7 +401,7 @@ export function PortfolioSettings() {
                     onClick={() => { setConfirmDelete(false); if (confirmTimerRef.current) clearTimeout(confirmTimerRef.current); }}
                     className="text-xs text-muted-foreground hover:text-foreground px-1.5"
                   >
-                    Cancel
+                    <T>Cancel</T>
                   </button>
                 </div>
               ) : (

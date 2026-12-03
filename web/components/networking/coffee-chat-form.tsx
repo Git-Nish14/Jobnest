@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -84,13 +85,13 @@ export function CoffeeChatForm({ open, onClose, onSaved, contacts, existing }: C
         <form onSubmit={handleSubmit} className="space-y-4 mt-2">
           {/* Contact */}
           <div className="space-y-1.5">
-            <Label htmlFor="cc-contact">Contact</Label>
+            <Label htmlFor="cc-contact"><T>Contact</T></Label>
             <Select value={contactId} onValueChange={setContactId}>
               <SelectTrigger id="cc-contact">
                 <SelectValue placeholder="Select a contact…" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">None</SelectItem>
+                <SelectItem value=""><T>None</T></SelectItem>
                 {contacts.map((c) => (
                   <SelectItem key={c.id} value={c.id}>
                     {c.name}{c.company ? ` · ${c.company}` : ""}
@@ -125,7 +126,7 @@ export function CoffeeChatForm({ open, onClose, onSaved, contacts, existing }: C
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="cc-status">Status</Label>
+              <Label htmlFor="cc-status"><T>Status</T></Label>
               <Select value={status} onValueChange={(v) => setStatus(v as ChatStatus)}>
                 <SelectTrigger id="cc-status"><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -137,7 +138,7 @@ export function CoffeeChatForm({ open, onClose, onSaved, contacts, existing }: C
 
           {/* Agenda */}
           <div className="space-y-1.5">
-            <Label htmlFor="cc-agenda">Agenda <span className="text-[#7a5c52] font-normal">(optional)</span></Label>
+            <Label htmlFor="cc-agenda">Agenda <span className="text-[#7a5c52] font-normal"><T>(optional)</T></span></Label>
             <Textarea
               id="cc-agenda"
               placeholder="Topics to discuss…"
@@ -193,7 +194,7 @@ export function CoffeeChatForm({ open, onClose, onSaved, contacts, existing }: C
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose} disabled={saving}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={saving}>
               {saving ? "Saving…" : existing ? "Save Changes" : "Schedule"}

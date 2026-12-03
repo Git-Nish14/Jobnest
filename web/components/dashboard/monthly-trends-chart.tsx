@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import type { MonthlyTrend } from "@/types";
 
 interface Props { data: MonthlyTrend[] }
@@ -25,7 +26,7 @@ export function MonthlyTrendsChart({ data }: Props) {
   return (
     <div className="db-panel h-full flex flex-col">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="db-panel-title">Monthly Breakdown</h2>
+        <h2 className="db-panel-title"><T>Monthly Breakdown</T></h2>
         <div className="flex items-center gap-3">
           {/* Legend — always visible */}
           <div className="hidden sm:flex items-center gap-4">
@@ -86,6 +87,13 @@ export function MonthlyTrendsChart({ data }: Props) {
           })}
         </svg>
       </div>
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer"><T>View chart data</T></summary>
+        <table className="mt-2 w-full text-left"><caption className="sr-only">Monthly application trends</caption>
+          <thead><tr><th scope="col"><T>Month</T></th><th scope="col"><T>Applied</T></th><th scope="col"><T>Rejected</T></th><th scope="col"><T>Offers</T></th></tr></thead>
+          <tbody>{data.map(month => <tr key={month.month}><th scope="row">{month.month}</th><td>{month.count}</td><td>{month.rejections}</td><td>{month.offers}</td></tr>)}</tbody>
+        </table>
+      </details>
     </div>
   );
 }

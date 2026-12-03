@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import type { SourceSalary } from "@/types";
 
 interface Props {
@@ -15,7 +16,7 @@ export function AvgSalaryChart({ data }: Props) {
   if (data.length === 0) {
     return (
       <div className="db-panel h-full flex flex-col">
-        <h2 className="db-panel-title mb-4">Avg. Salary by Source</h2>
+        <h2 className="db-panel-title mb-4"><T>Avg. Salary by Source</T></h2>
         <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
           Add salary ranges to your applications to see this chart.
         </div>
@@ -28,7 +29,7 @@ export function AvgSalaryChart({ data }: Props) {
   return (
     <div className="db-panel h-full flex flex-col">
       <div className="flex justify-between items-start mb-5">
-        <h2 className="db-panel-title">Avg. Salary by Source</h2>
+        <h2 className="db-panel-title"><T>Avg. Salary by Source</T></h2>
         <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Midpoint</span>
       </div>
 

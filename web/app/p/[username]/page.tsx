@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { PublicSkillEndorsements } from "@/components/portfolio/PublicSkillEndorsements";
 import { notFound } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -278,7 +279,7 @@ export default async function PublicPortfolioPage({
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 hover:text-foreground transition-colors"
                 >
-                  <Globe className="h-3.5 w-3.5 shrink-0" /> Website
+                  <Globe className="h-3.5 w-3.5 shrink-0" /> <T>Website</T>
                 </a>
               )}
               {github && (
@@ -438,7 +439,7 @@ export default async function PublicPortfolioPage({
                     <p className="text-sm font-semibold text-foreground">{c.name}</p>
                     {c.provider && <p className="text-xs text-muted-foreground">{c.provider}</p>}
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      Issued {new Date(c.issued_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+                      <T>Issued</T> {new Date(c.issued_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
                       {c.expires_at && (
                         <> · Expires {new Date(c.expires_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</>
                       )}
@@ -463,7 +464,7 @@ export default async function PublicPortfolioPage({
               href={`mailto:${portfolio.email}`}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-[#99462a] dark:bg-[#ccff00] text-white dark:text-black text-sm font-semibold hover:opacity-90 transition-opacity"
             >
-              <Mail className="h-4 w-4" /> Contact {name.split(" ")[0]}
+              <Mail className="h-4 w-4" /> <T>Contact</T> {name.split(" ")[0]}
             </a>
           )}
         </section>
@@ -502,7 +503,7 @@ function ProjectCard({
         <h3 className="text-sm font-semibold text-foreground">{project.title}</h3>
         {featured && (
           <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#99462a]/10 dark:bg-[#ccff00]/10 text-[#99462a] dark:text-[#ccff00]">
-            Featured
+            <T>Featured</T>
           </span>
         )}
       </div>
@@ -526,7 +527,7 @@ function ProjectCard({
             rel="noopener noreferrer"
             className="min-h-11 flex items-center gap-1 text-xs text-[#99462a] dark:text-[#ccff00] hover:underline"
           >
-            <ExternalLink className="h-3 w-3" /> Demo
+            <ExternalLink className="h-3 w-3" /> <T>Demo</T>
           </a>
         )}
         {project.repo_url && (

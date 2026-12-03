@@ -1,4 +1,5 @@
 "use client";
+import { preferredLocale } from "@/lib/i18n";
 
 import { useId, useRef, useState } from "react";
 import { Button, Input, Label } from "@/components/ui";
@@ -8,8 +9,8 @@ import type { RSUEquityDetails } from "@/types";
 import { toast } from "sonner";
 
 function formatSalary(amount: number, currency: string) {
-  try { return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 2 }).format(amount); }
-  catch { return `${amount.toLocaleString()} ${currency}`; }
+  try { return new Intl.NumberFormat(preferredLocale(), { style: "currency", currency, maximumFractionDigits: 2 }).format(amount); }
+  catch { return `${amount.toLocaleString(preferredLocale())} ${currency}`; }
 }
 
 export function RSUVestingForm({ applicationId, existing, currency = "USD", onSaved }: {
@@ -63,7 +64,7 @@ export function RSUVestingForm({ applicationId, existing, currency = "USD", onSa
       <caption className="text-left p-3 font-medium">First four years from grant date</caption>
       <thead><tr><th className="p-2 text-left" scope="col">Year</th><th className="p-2 text-right" scope="col">Shares</th><th className="p-2 text-right" scope="col">Estimated value</th></tr></thead>
       <tbody>{schedule.map(row => <tr key={row.year} className="border-t"><th scope="row" className="p-2 text-left">{row.year}</th>
-        <td className="p-2 text-right tabular-nums">{row.sharesVested.toLocaleString(undefined, { maximumFractionDigits: 6 })}</td>
+        <td className="p-2 text-right tabular-nums">{row.sharesVested.toLocaleString(preferredLocale(), { maximumFractionDigits: 6 })}</td>
         <td className="p-2 text-right tabular-nums">{formatSalary(row.value, currency)}</td></tr>)}</tbody>
     </table></div>}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

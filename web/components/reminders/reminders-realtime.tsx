@@ -9,6 +9,7 @@
  * live copy and passes mutation handlers down to ReminderList.
  */
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useCallback, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -101,6 +102,7 @@ export function RemindersRealtimeProvider({ initialReminders, initialDueReminder
   // Recompute overdue from live state
   const now = new Date().toISOString();
   const overdue = pending.filter((r) => r.remind_at < now);
+  const upcoming = pending.filter((r) => r.remind_at >= now);
 
   return (
     <div className="space-y-8">
@@ -124,20 +126,20 @@ export function RemindersRealtimeProvider({ initialReminders, initialDueReminder
         <div className="flex items-center gap-3 mb-4">
           <Bell className="h-5 w-5 text-[#99462a]" />
           <h2 className="db-headline text-xl font-semibold text-[#1a1c1b]">
-            Upcoming Reminders
+            <T>Upcoming Reminders</T>
           </h2>
         </div>
         <div className="db-content-card">
-          {pending.length === 0 ? (
+          {upcoming.length === 0 ? (
             <div className="flex flex-col items-center py-12 text-center">
               <Bell className="h-10 w-10 text-[#55433d]/30 mb-3" />
-              <p className="text-[#55433d] font-medium">No pending reminders</p>
+              <p className="text-[#55433d] font-medium"><T>{pending.length === 0 ? "No pending reminders" : "No upcoming reminders"}</T></p>
               <p className="text-sm text-[#55433d]/60 mt-1">
                 Create reminders to stay on top of follow-ups
               </p>
             </div>
           ) : (
-            <ReminderList reminders={pending} onMutate={refresh} />
+            <ReminderList reminders={upcoming} onMutate={refresh} />
           )}
         </div>
       </section>

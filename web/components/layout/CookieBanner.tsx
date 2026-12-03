@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { X, Cookie, Check, Settings2 } from "lucide-react";
@@ -25,6 +26,10 @@ export function CookieBanner() {
 
   const save = (value: "all" | "essential") => {
     try { localStorage.setItem(CONSENT_KEY, value); } catch { /* ignore */ }
+    window.dispatchEvent(new Event("jobnest-consent"));
+    if (value === "essential") void fetch("/api/pricing-experiment", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ consent: false }),
+    }).catch(() => {});
     setVisible(false);
   };
 
@@ -57,11 +62,11 @@ export function CookieBanner() {
               <p className="text-xs sm:text-sm text-[#55433d] dark:text-white/70 leading-snug">
                 We use essential cookies to keep you signed in and remember your preferences.{" "}
                 <Link href="/cookies" className="font-semibold text-[#99462a] dark:text-[#ccff00] underline-offset-2 hover:underline">
-                  Cookie Policy
+                  <T>Cookie Policy</T>
                 </Link>
                 {" "}·{" "}
                 <Link href="/privacy" className="font-semibold text-[#99462a] dark:text-[#ccff00] underline-offset-2 hover:underline">
-                  Privacy Policy
+                  <T>Privacy Policy</T>
                 </Link>
               </p>
             </div>
@@ -73,7 +78,7 @@ export function CookieBanner() {
                 onClick={() => setShowManage(true)}
                 className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-[#55433d] dark:text-white/60 hover:bg-[#99462a]/8 dark:hover:bg-white/8 transition-colors"
               >
-                <Settings2 className="h-3.5 w-3.5" /> Manage
+                <Settings2 className="h-3.5 w-3.5" /> <T>Manage</T>
               </button>
               <button
                 type="button"
@@ -87,7 +92,7 @@ export function CookieBanner() {
                 onClick={() => save("all")}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#99462a] dark:bg-[#ccff00] px-4 py-2 text-xs font-semibold text-white dark:text-black hover:opacity-90 transition-opacity"
               >
-                <Check className="h-3.5 w-3.5" /> Accept all
+                <Check className="h-3.5 w-3.5" /> <T>Accept all</T>
               </button>
             </div>
           </div>
@@ -114,7 +119,7 @@ export function CookieBanner() {
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-xl border border-[#dbc1b9]/40 dark:border-white/8 bg-[#f4f3f1]/60 dark:bg-white/4 p-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold text-[#1a1c1b] dark:text-white">Essential</span>
+                  <span className="text-xs font-semibold text-[#1a1c1b] dark:text-white"><T>Essential</T></span>
                   <span className="rounded-full bg-[#99462a]/10 dark:bg-[#ccff00]/10 px-2 py-0.5 text-[10px] font-semibold text-[#99462a] dark:text-[#ccff00]">Always on</span>
                 </div>
                 <p className="text-[11px] text-[#55433d]/70 dark:text-white/45 leading-relaxed">
@@ -123,7 +128,7 @@ export function CookieBanner() {
               </div>
               <div className="rounded-xl border border-[#dbc1b9]/40 dark:border-white/8 bg-[#f4f3f1]/60 dark:bg-white/4 p-3 opacity-55">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold text-[#1a1c1b] dark:text-white">Analytics</span>
+                  <span className="text-xs font-semibold text-[#1a1c1b] dark:text-white"><T>Analytics</T></span>
                   <span className="rounded-full bg-[#dbc1b9]/30 dark:bg-white/8 px-2 py-0.5 text-[10px] font-semibold text-[#55433d] dark:text-white/40">Not used</span>
                 </div>
                 <p className="text-[11px] text-[#55433d]/70 dark:text-white/45 leading-relaxed">
@@ -145,7 +150,7 @@ export function CookieBanner() {
                 onClick={() => save("all")}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#99462a] dark:bg-[#ccff00] px-4 py-2 text-xs font-semibold text-white dark:text-black hover:opacity-90 transition-opacity"
               >
-                <Check className="h-3.5 w-3.5" /> Accept all
+                <Check className="h-3.5 w-3.5" /> <T>Accept all</T>
               </button>
             </div>
 

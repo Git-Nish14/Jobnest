@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Download, Loader2, Pencil, Check } from "lucide-react";
 import { toast } from "sonner";
@@ -121,7 +122,7 @@ export function WeeklyCadence({ weeklyTrends, thisWeek, initialGoal }: Props) {
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         <div>
-          <h2 className="db-headline text-lg font-semibold text-foreground">Weekly Cadence</h2>
+          <h2 className="db-headline text-lg font-semibold text-foreground"><T>Weekly Cadence</T></h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             Track your application pace and export a PDF report
           </p>
@@ -145,7 +146,7 @@ export function WeeklyCadence({ weeklyTrends, thisWeek, initialGoal }: Props) {
           {/* This week vs goal */}
           <div className="rounded-xl border border-border bg-[#f4f3f1]/60 dark:bg-[#0f0f0f] px-5 py-4">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-3">
-              This week
+              <T>This week</T>
             </p>
 
             {/* Progress bar */}

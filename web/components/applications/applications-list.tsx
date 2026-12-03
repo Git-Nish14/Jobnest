@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useCallback, useRef, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -179,7 +180,7 @@ export function ApplicationsList({
             className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-border hover:bg-muted transition-colors disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" />
-            Export
+            <T>Export</T>
           </button>
 
           {/* Delete — two-step confirm */}
@@ -191,7 +192,7 @@ export function ApplicationsList({
               className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-destructive text-destructive-foreground hover:opacity-90 transition-opacity disabled:opacity-50"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              Confirm delete {effectiveSelected.size}
+              <T>Confirm delete</T> {effectiveSelected.size}
             </button>
           ) : (
             <button
@@ -201,7 +202,7 @@ export function ApplicationsList({
               className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-destructive/40 text-destructive hover:bg-destructive/8 transition-colors disabled:opacity-50"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              Delete
+              <T>Delete</T>
             </button>
           )}
 
@@ -279,12 +280,12 @@ export function ApplicationsList({
               className="mr-1 inline-flex h-9 items-center gap-1 rounded-lg border border-border bg-background px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <ChevronLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Previous</span>
+              <span className="hidden sm:inline"><T>Previous</T></span>
             </Link>
           ) : (
             <span aria-disabled="true" className="mr-1 inline-flex h-9 items-center gap-1 rounded-lg border border-border px-2.5 text-sm text-muted-foreground/40">
               <ChevronLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Previous</span>
+              <span className="hidden sm:inline"><T>Previous</T></span>
             </span>
           )}
 
@@ -313,12 +314,12 @@ export function ApplicationsList({
               aria-label="Go to next page"
               className="ml-1 inline-flex h-9 items-center gap-1 rounded-lg border border-border bg-background px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <span className="hidden sm:inline">Next</span>
+              <span className="hidden sm:inline"><T>Next</T></span>
               <ChevronRight className="h-4 w-4" />
             </Link>
           ) : (
             <span aria-disabled="true" className="ml-1 inline-flex h-9 items-center gap-1 rounded-lg border border-border px-2.5 text-sm text-muted-foreground/40">
-              <span className="hidden sm:inline">Next</span>
+              <span className="hidden sm:inline"><T>Next</T></span>
               <ChevronRight className="h-4 w-4" />
             </span>
           )}

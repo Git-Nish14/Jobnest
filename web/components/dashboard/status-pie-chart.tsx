@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import type { StatusCount } from "@/types";
 
@@ -21,11 +22,11 @@ export function StatusPieChart({ data, total }: StatusPieChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Status Distribution</CardTitle>
+          <CardTitle><T>Status Distribution</T></CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center h-48 text-muted-foreground">
-            No applications yet
+            <T>No applications yet</T>
           </div>
         </CardContent>
       </Card>
@@ -49,7 +50,7 @@ export function StatusPieChart({ data, total }: StatusPieChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Status Distribution</CardTitle>
+        <CardTitle><T>Status Distribution</T></CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-6">

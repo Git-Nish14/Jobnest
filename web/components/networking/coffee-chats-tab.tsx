@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useMemo } from "react";
 import { Plus, Pencil, Trash2, Coffee, Calendar, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
@@ -84,7 +85,7 @@ function ChatCard({ chat, confirmDel, deleting, onEdit, onConfirmDel, onCancelDe
               onClick={onCancelDel}
               className="text-xs text-[#7a5c52] dark:text-[#b08070] hover:underline"
             >
-              Cancel
+              <T>Cancel</T>
             </button>
           </div>
         ) : (

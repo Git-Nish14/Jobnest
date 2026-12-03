@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import type { StageFunnel } from "@/types";
 
 interface Props {
@@ -36,7 +37,7 @@ export function StageFunnelChart({ data }: Props) {
   if (top === 0) {
     return (
       <div className="db-panel h-full flex flex-col">
-        <h2 className="db-panel-title mb-4">Application Funnel</h2>
+        <h2 className="db-panel-title mb-4"><T>Application Funnel</T></h2>
         <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
           Add applications to see your funnel.
         </div>
@@ -47,9 +48,9 @@ export function StageFunnelChart({ data }: Props) {
   return (
     <div className="db-panel h-full flex flex-col">
       <div className="flex items-start justify-between mb-5">
-        <h2 className="db-panel-title">Application Funnel</h2>
+        <h2 className="db-panel-title"><T>Application Funnel</T></h2>
         <div className="flex items-center gap-2 shrink-0 mt-0.5">
-          <span className="text-[10px] text-muted-foreground/60 font-medium uppercase tracking-widest hidden sm:block">
+          <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest hidden sm:block">
             vs. Industry avg
           </span>
         </div>
@@ -92,17 +93,17 @@ export function StageFunnelChart({ data }: Props) {
                 <div className="flex items-center gap-3 my-0.5">
                   <span className="w-24 shrink-0" />
                   <div className="flex-1 flex items-center gap-2 pl-1">
-                    <span className="text-[10px] text-muted-foreground/50">↓</span>
+                    <span className="text-[10px] text-muted-foreground">↓</span>
                     <span className={`text-[10px] font-semibold tabular-nums ${
                       benchmark == null ? "text-muted-foreground" :
-                      convRate >= benchmark ? "text-emerald-600 dark:text-emerald-400" :
-                      convRate >= benchmark * 0.7 ? "text-amber-600 dark:text-amber-400" :
-                      "text-red-500 dark:text-red-400"
+                      convRate >= benchmark ? "text-emerald-800 dark:text-emerald-400" :
+                      convRate >= benchmark * 0.7 ? "text-amber-800 dark:text-amber-400" :
+                      "text-red-700 dark:text-red-400"
                     }`}>
                       {convRate}%
                     </span>
                     {benchmark != null && (
-                      <span className="text-[10px] text-muted-foreground/50">
+                      <span className="text-[10px] text-muted-foreground">
                         · avg {benchmark}%
                       </span>
                     )}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { GraduationCap, Mail, Phone, Building2, ChevronDown } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/brand-icons";
 import { toast } from "sonner";
+import { ContactMessageHistory } from "./contact-message-history";
 import type { Contact } from "@/types";
 import { OUTREACH_STATUSES, type OutreachStatus } from "@/types/networking";
 import {
@@ -115,6 +116,8 @@ export function ContactOutreachCard({ contact, isAlumni, onChange }: ContactOutr
           </a>
         )}
       </div>
+
+      <ContactMessageHistory contactId={contact.id} name={contact.name} />
 
       {/* Outreach status inline dropdown */}
       <DropdownMenu>

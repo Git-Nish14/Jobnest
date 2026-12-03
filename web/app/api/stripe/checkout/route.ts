@@ -4,6 +4,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
 import { ApiError, errorResponse, successResponse } from "@/lib/api/errors";
 import { verifyOrigin } from "@/lib/security/csrf";
+import { billingCustomer } from "@/lib/features/billing-customer";
+import { PRICING_COOKIE, readPricingAssignment } from "@/lib/features/pricing-experiment";
 
 export async function POST(request: NextRequest) {
   try {
@@ -48,14 +50,9 @@ export async function POST(request: NextRequest) {
       throw ApiError.conflict("You already have an active Pro subscription.");
     }
 
-    let customerId = existing?.stripe_customer_id ?? undefined;
-    if (!customerId) {
-      const customer = await stripe.customers.create({
-        email: user.email,
-        metadata: { supabase_user_id: user.id },
-      });
-      customerId = customer.id;
-    }
+    const customerId = await billingCustomer(stripe, user.id, user.email);
+    const assignment = readPricingAssignment(request.cookies.get(PRICING_COOKIE)?.value);
+    const attribution: Record<string, string> = assignment ? { pricing_visitor: assignment.visitor, pricing_variant: assignment.variant } : {};
 
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
@@ -64,13 +61,21 @@ export async function POST(request: NextRequest) {
       success_url: `${appUrl}/pricing?success=true`,
       cancel_url: `${appUrl}/pricing?canceled=true`,
       client_reference_id: user.id,
+      metadata: attribution,
       subscription_data: {
-        metadata: { supabase_user_id: user.id },
+        metadata: { supabase_user_id: user.id, ...attribution },
         ...(trial && { trial_period_days: 30 }),
       },
       allow_promotion_codes: true,
     });
 
+    if (assignment) {
+      const result = await supabaseAdmin.from("pricing_experiment_events").upsert({
+        visitor_id: assignment.visitor, variant: assignment.variant, event: "checkout",
+        event_key: `pricing-cta-v1:checkout:${session.id}`,
+      }, { onConflict: "event_key", ignoreDuplicates: true });
+      if (result.error) throw ApiError.internal("Could not record checkout attribution.");
+    }
     return successResponse({ url: session.url });
   } catch (err) {
     return errorResponse(err);

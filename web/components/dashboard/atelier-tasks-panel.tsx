@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
@@ -59,7 +60,7 @@ export function AtelierTasksPanel({ reminders }: AtelierTasksPanelProps) {
         <h2 className="db-panel-title">Upcoming tasks</h2>
         {reminders.length > 3 && (
           <Link href="/reminders" className="db-link-primary text-xs">
-            View all
+            <T>View all</T>
           </Link>
         )}
       </div>

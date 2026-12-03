@@ -12,10 +12,11 @@ A job search workspace for tracking applications, managing documents, preparing 
 - **Resume assessment:** compare a resume with a job description using the ATS scanner and review resume audit suggestions.
 - **Interview preparation:** manage interviews, download calendar events as `.ics` files, and practice coding, system design, behavioral answers, and mock interviews.
 - **Reminders and notifications:** receive live badge updates, manage reminders, and enable browser push alerts for overdue tasks.
-- **Networking and compensation:** manage contacts, outreach statuses, referrals, and coffee chats; save equity grants with vesting previews, compare compensation, and export offer comparisons.
+- **Networking and compensation:** manage contacts, outreach statuses, persistent message logs with sent dates and reply statuses, referrals, and coffee chats; save equity grants with vesting previews, compare compensation, and export offer comparisons.
+- **Referral rewards:** attribute new accounts to invite links and credit both people with one month's Pro price after the invited user makes a qualifying payment.
 - **Developer portfolios:** publish selected projects, skills, and GitHub repositories; receive anonymous skill endorsements with duplicate and rate controls.
 
-The interface supports dark mode, responsive layouts, and installation as a progressive web app. Open Connected tools in Profile to connect ChatGPT for checking and saving job applications.
+The interface supports dark mode, responsive layouts, and installation as a progressive web app. Choose English or Spanish in the header or mobile menu; the preference persists across visits and controls shared date and number formatting. Common interface labels are translated; untranslated copy and user content retain their original text. Legal pages remain in English. Open Connected tools in Profile to connect ChatGPT for checking and saving job applications.
 
 ## Technology
 
@@ -28,7 +29,7 @@ The interface supports dark mode, responsive layouts, and installation as a prog
 | Documents | Mammoth, PDF.js, pdf-parse, React PDF |
 | Email and push | AWS SES via Nodemailer, Web Push |
 | Billing and monitoring | Stripe, Sentry |
-| Testing | Vitest, Playwright |
+| Testing | Vitest, Playwright, axe, embedded PostgreSQL with PGlite |
 
 ## Local development
 
@@ -105,6 +106,8 @@ Add these settings to `.env.local` when enabling the corresponding features.
 
 Apply the SQL files in [supabase/migrations](supabase/migrations) in filename order, starting with `20240101000000_initial_schema.sql`. The migrations define the application tables, access policies, storage setup, and supporting functions.
 
+Apply migration `20240101000057_restrict_privileged_rpcs.sql` before the new features, followed by `20240101000058_contact_message_history.sql`, `20240101000059_weekly_digest_deliveries.sql`, and `20240101000060_growth_attribution_rewards.sql`. These add owned message logs, durable digest delivery claims, pricing attribution, billing customer mappings, and referral reward records. The embedded database tests exercise the new constraints, RLS, function permissions, and deduplication without changing the hosted database.
+
 Include `20240101000055_notification_bell_realtime.sql` for notification publication and replica identity. Configure Supabase Auth site and redirect URLs for the local application, and enable any social sign-in providers you intend to use.
 
 Public skill endorsements require `20240101000056_portfolio_skill_endorsements.sql`. The API exposes aggregate counts only for published portfolios; database access to endorsement identities and write functions is restricted to the service role. Votes are limited per browser and network, with a persistent cap of 20 new endorsements per network in 24 hours. Shared networks can therefore share an endorsement limit. Network addresses and random browser identifiers are stored as keyed hashes; the visitor cookie lasts 180 days.
@@ -159,6 +162,8 @@ npm run test:coverage
 
 These tests mock external services. They do not verify deployed credentials, database migrations, or live provider behavior.
 
+The growth database tests additionally execute migrations 046 and 058–060 in an isolated PostgreSQL engine. Referral credit tests cover duplicate claims, lost-response reconciliation against Stripe's credit ledger, and failures that must cause webhook retries. Stripe itself remains mocked in these tests.
+
 ### General browser tests
 
 ```bash
@@ -181,9 +186,9 @@ npm run test:e2e:features
 
 The setup script creates a confirmed account and stores its credentials in ignored `.env.local`; later runs reuse them. An existing dedicated account can also be configured with `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD`.
 
-This suite loads `.env.local`, authenticates through Supabase session cookies without sending login emails, and runs on desktop Chrome and Pixel 5 emulation. It checks notification delivery over WebSocket, badge changes without reload, read-state reconciliation, a real DOCX upload and formatted preview, ownership rejection, and preview close/reopen behavior. Tests attempt to remove their own rows and uploaded files in cleanup; the account is retained.
+This suite loads `.env.local`, authenticates through Supabase session cookies without sending login emails, and runs on desktop Chrome and Pixel 5 emulation. It checks notification delivery over WebSocket, badge changes without reload, read-state reconciliation, a real DOCX upload and formatted preview, ownership rejection, and preview close/reopen behavior. It also creates and completes an overdue reminder in one tab while checking the other tab's bell, and creates a NESTAi session, sends a message, selects a follow-up, verifies persistence, and downloads a real PDF. The chat test stubs only the paid AI response. Tests attempt to remove their own rows and uploaded files in cleanup; the account is retained.
 
-The default target is `http://localhost:3000`. Set `E2E_BASE_URL` to use a staging deployment connected to the same Supabase project. This variable is separate from `PLAYWRIGHT_BASE_URL`. Missing feature-test credentials produce an error rather than a skipped test.
+The default target is `http://localhost:3000`; set `E2E_PORT` to start the local test server on another port. Set `E2E_BASE_URL` to use a staging deployment connected to the same Supabase project. This variable is separate from `PLAYWRIGHT_BASE_URL`. Missing feature-test credentials produce an error rather than a skipped test. Service workers are blocked in this suite so the AI response stub remains reliable.
 
 On Windows, the feature and isolated mobile configurations use installed Chrome when available. Otherwise, install Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to select a different executable for those configurations.
 
@@ -199,6 +204,26 @@ These tests render application components with mocked routing, API responses, an
 The authenticated feature suite also checks template persistence, equity creation and editing without overwriting existing salary fields, and real calendar downloads using temporary records. Endorsement SQL regression checks are in [supabase/tests/portfolio_skill_endorsements.sql](supabase/tests/portfolio_skill_endorsements.sql); run that transactional script against a disposable database after migration 056. It verifies duplicate protection, publication and ownership checks, persistent daily limits, deletion cleanup, and restricted role access.
 
 Run `npm run test:mobile -- skeletons.spec.ts` to check page loaders; use `npm run test:mobile:webkit` for WebKit. After building, `npx playwright test --config tests/mobile-browser/playwright.production-css.config.ts` checks the emitted CSS.
+
+### Accessibility review
+
+The December 3, 2026 review covers keyboard navigation, dialog focus, text contrast, chart alternatives, and tooltip announcements in the tested workflows. Run `npm run test:mobile -- remaining-work.spec.ts` for the new regression checks.
+
+| Area | Review and regression coverage |
+| --- | --- |
+| Keyboard and focus | Chart bars are buttons; chat actions and message history use modal dialogs with trapped focus, Escape dismissal, and focus restoration. |
+| Contrast | axe checks pricing, message history, application forms, password recovery, and dashboard charts in light and dark themes. Pricing badges, form helper text, and chart benchmarks use stronger contrast. |
+| Chart alternatives | Velocity and monthly charts include data tables. Other chart values remain available as text; weekday counts are always visible. |
+| Tooltips | Velocity values appear on hover and keyboard focus, have accessible descriptions, remain hoverable, and dismiss with Escape. |
+| Responsive access | Existing navigation and interaction checks exercise narrow screens, safe areas, zoomed layouts, and both themes. |
+
+These checks use WCAG 2.1 A/AA axe rules and browser keyboard assertions. They record the tested scope; they do not establish conformance for every route or replace a full assistive-technology review.
+
+### Pricing measurement and referral credits
+
+Pricing uses a signed, first-party assignment cookie after **Accept all** consent. Essential-only visitors see the control CTA without experiment measurement. `pricing_experiment_events` records deduplicated impressions, checkout starts, and the first paid conversion for each attributed subscription; its variant and event columns support aggregate comparisons. Client-supplied variant values cannot override the signed checkout attribution.
+
+Referral links persist first-touch attribution for 30 days. New email signups are attributed by a database trigger; the OAuth callback handles newly created OAuth accounts. Self-referrals and duplicate signup attribution are rejected by the database. A successful, nonzero Pro invoice prepares one credit for each person, using the configured monthly Pro price and currency. Credits apply to future Stripe invoices, including annual plans. Free trial invoices do not qualify. Durable reward rows, processing claims, Stripe idempotency keys, and credit-ledger reconciliation protect retries, including retries after Stripe's idempotency-key retention period.
 
 ## Repository layout
 
@@ -219,11 +244,15 @@ supabase/
 
 For Vercel, import the repository, select `web` as the root directory, use Node.js 26, and configure production environment variables. Apply the database migrations to the connected Supabase project and configure production Auth redirect URLs.
 
-For billing, configure Stripe's webhook endpoint at `/api/stripe/webhook` for `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, and `invoice.payment_failed`. Configure GitHub OAuth separately if portfolio repository synchronization is enabled.
+For billing, configure Stripe's webhook endpoint at `/api/stripe/webhook` for `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`, and `invoice.payment_succeeded`. Keep `STRIPE_PRO_PRICE_ID` set to the monthly Pro price; referral credits use its amount and currency. Apply migrations 058–060 before deploying the new handlers, and verify the reward flow with Stripe test-mode payments before enabling it for live customers. Configure GitHub OAuth separately if portfolio repository synchronization is enabled.
 
-Scheduled jobs are defined in [web/vercel.json](web/vercel.json) and authenticate with `CRON_SECRET`. Check that the deployment supports each configured schedule. The weekly digest currently runs on **Saturday at 21:00 UTC**; delivery at each user's local Saturday evening is not enabled.
+Scheduled jobs are defined in [web/vercel.json](web/vercel.json) and authenticate with `CRON_SECRET`. Every expression is compatible with Vercel Hobby's once-per-day frequency limit. The weekly digest targets **Monday at 10:00 AM America/New_York**, automatically following EST/EDT. Two separate once-weekly jobs run at 14:00 and 15:00 UTC; their shared handler sends only during New York's 10 AM hour. Hobby may invoke a job anywhere within its scheduled hour, so expect delivery between **10:00 and 10:59 AM Eastern** rather than an exact minute. See [Vercel's cron limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing).
 
-The existing [CI workflow](.github/workflows/ci.yml) runs type, lint, unit, coverage, and build checks on Node.js 26. Its general E2E job runs only when the repository variable `PLAYWRIGHT_BASE_URL` is set.
+The recap covers the **complete previous Monday-Sunday week** in each user's saved IANA timezone (UTC if missing). Application dates use inclusive Monday and exclusive next-Monday boundaries; interview timestamps use corresponding local-midnight UTC boundaries, including DST. The email displays the reporting dates, applications and noncancelled interviews from that week, current active pipeline and overdue reminders, and upcoming interviews for the next seven days. Counts come from Supabase's `count` field, not `data`; failed queries or missing counts stop that user's email instead of presenting fabricated zeros.
+
+The delivery table allows one email attempt per user and completed reporting week, including concurrent runs. Data is loaded successfully before claiming the email attempt. Failed or interrupted provider sends retain their claim because the provider cannot prove whether an uncertain request delivered a message; they are not automatically resent that week. Tests cover year boundaries, both DST transitions, fractional offsets, every runtime IANA timezone, and Hobby scheduling jitter.
+
+The [CI workflow](.github/workflows/ci.yml) runs type, lint, unit, coverage, isolated browser/accessibility, and build checks on Node.js 26. The build requires all of those gates. Its general E2E job runs only when the repository variable `PLAYWRIGHT_BASE_URL` is set; the authenticated feature suite is a separate command requiring dedicated credentials. The secret-scan workflow also runs its policy tests and TruffleHog.
 
 ## Security and contributions
 

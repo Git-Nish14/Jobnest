@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -111,7 +112,7 @@ export function MobileJobSearchHome({
           </div>
           <div className="mobile-metric-card">
             <strong>{thisWeek}</strong>
-            <span>This week</span>
+            <span><T>This week</T></span>
           </div>
           <div className="mobile-metric-card">
             <strong>{Math.round(responseRate)}%</strong>
@@ -123,7 +124,7 @@ export function MobileJobSearchHome({
       <section className="mt-6" aria-labelledby="mobile-actions-heading">
         <div className="mb-3 flex items-end justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Today</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground"><T>Today</T></p>
             <h2 id="mobile-actions-heading" className="db-headline mt-0.5 text-2xl text-foreground">Stay moving</h2>
           </div>
           {pendingCount > 0 && (
@@ -143,7 +144,7 @@ export function MobileJobSearchHome({
           </Link>
           <Link href="/nestai" className="mobile-quick-action">
             <Sparkles className="h-5 w-5" />
-            <span>Ask NESTAi</span>
+            <span><T>Ask NESTAi</T></span>
           </Link>
         </div>
       </section>

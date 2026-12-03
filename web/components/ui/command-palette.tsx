@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -177,7 +178,7 @@ export function CommandPalette() {
           {/* Application search results */}
           {!searchLoading && searchResults.length > 0 && (
             <>
-              <p className="px-4 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#88726c]">Applications</p>
+              <p className="px-4 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#88726c]"><T>Applications</T></p>
               {searchResults.map((r, i) => {
                 const isActive = i === activeIndex;
                 return (

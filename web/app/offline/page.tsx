@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -156,7 +157,7 @@ export default function OfflinePage() {
               fontFamily: "var(--font-manrope, system-ui, sans-serif)",
             }}
           >
-            Try again
+            <T>Try again</T>
           </Link>
           <Link
             href="/"

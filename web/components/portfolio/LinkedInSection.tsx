@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Loader2, Check, ExternalLink, Info, AlertCircle,
@@ -223,12 +224,12 @@ export function LinkedInSection() {
   return (
     <div className="db-content-card space-y-5">
       <h2 className="db-headline text-lg font-semibold text-foreground flex items-center gap-2">
-        <LinkedinIcon className="h-5 w-5 text-[#99462a] dark:text-[#ccff00]" /> LinkedIn Profile
+        <LinkedinIcon className="h-5 w-5 text-[#99462a] dark:text-[#ccff00]" /> <T>LinkedIn Profile</T>
       </h2>
 
       {loading ? (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
+          <Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading…</T>
         </div>
       ) : (
         <>
@@ -318,12 +319,12 @@ export function LinkedInSection() {
               <div className="flex items-center gap-2">
                 {checklistSaving && (
                   <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                    <Loader2 className="h-3 w-3 animate-spin" /> Saving…
+                    <Loader2 className="h-3 w-3 animate-spin" /> <T>Saving…</T>
                   </span>
                 )}
                 {checklistSaved && !checklistSaving && (
                   <span className="flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400">
-                    <Check className="h-3 w-3" /> Saved
+                    <Check className="h-3 w-3" /> <T>Saved</T>
                   </span>
                 )}
                 <span className={cn("text-sm font-semibold", color)}>

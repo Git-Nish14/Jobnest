@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useRef, useCallback, useId } from "react";
 import Link from "next/link";
 import { Bell, Clock, Calendar, Inbox, X, ChevronRight } from "lucide-react";
@@ -181,7 +182,7 @@ export function NotificationBell() {
       {open && (
         <div id={panelId} role="region" aria-label="Notifications" className="app-notification-panel absolute right-0 top-full mt-2 w-72 rounded-xl border bg-popover shadow-lg z-50 overflow-y-auto overscroll-contain">
           <div className="flex items-center justify-between px-4 py-2.5 border-b">
-            <span className="text-sm font-semibold">Notifications</span>
+            <span className="text-sm font-semibold"><T>Notifications</T></span>
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -216,7 +217,7 @@ export function NotificationBell() {
                     <p className="text-xs text-muted-foreground">{item.sublabel}</p>
                   </div>
                   <span className="shrink-0 flex items-center gap-0.5 rounded-md px-2 py-1 text-xs font-medium text-primary bg-primary/8 group-hover:bg-primary/15 transition-colors">
-                    View
+                    <T>View</T>
                     <ChevronRight className="h-3 w-3" />
                   </span>
                 </Link>

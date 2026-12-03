@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useCallback, Suspense, type ReactNode } from "react";
 import { Plus, Trash2, Loader2, Code, Award, GraduationCap, ChevronDown, FolderKanban, Globe, Link2, GitBranch, type LucideIcon } from "lucide-react";
 import { ResumeImportButton } from "./ResumeImportButton";
@@ -102,7 +103,7 @@ function SkillsSection() {
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 text-xs text-muted-foreground py-2"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…</div>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground py-2"><Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading…</T></div>
       ) : skills.length === 0 ? (
         <p className="text-xs text-muted-foreground">No skills added yet.</p>
       ) : (
@@ -199,7 +200,7 @@ function CertificationsSection() {
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 text-xs text-muted-foreground py-2"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…</div>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground py-2"><Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading…</T></div>
       ) : certs.length === 0 ? (
         <p className="text-xs text-muted-foreground">No certifications yet.</p>
       ) : (
@@ -210,7 +211,7 @@ function CertificationsSection() {
                 <p className="text-sm font-semibold text-foreground truncate">{c.name}</p>
                 {c.provider && <p className="text-xs text-muted-foreground">{c.provider}</p>}
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Issued {formatShortDate(c.issued_at)}
+                  <T>Issued</T> {formatShortDate(c.issued_at)}
                   {c.expires_at && (
                     <span className={cn("ml-2", isExpired(c.expires_at) ? "text-destructive font-medium" : expiringSoon(c.expires_at) ? "text-amber-600 dark:text-amber-400 font-medium" : "")}>
                       · Expires {formatShortDate(c.expires_at)}
@@ -328,7 +329,7 @@ function EducationSection() {
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 text-xs text-muted-foreground py-2"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…</div>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground py-2"><Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading…</T></div>
       ) : entries.length === 0 ? (
         <p className="text-xs text-muted-foreground">No education entries yet.</p>
       ) : (
@@ -418,7 +419,7 @@ export function DeveloperIdentity() {
           {/* GitHubSection uses useSearchParams — keep its Suspense boundary. */}
           <Suspense fallback={
             <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
-              <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading GitHub…
+              <Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Loading GitHub…</T>
             </div>
           }>
             <GitHubSection />

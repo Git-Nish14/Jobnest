@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getDashboardAnalytics, getApplicationsPage } from "@/services";
@@ -224,7 +225,7 @@ export default async function DashboardPage() {
               <Library className="h-5 w-5 text-[#99462a]" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-foreground text-sm">Document Library</p>
+              <p className="font-semibold text-foreground text-sm"><T>Document Library</T></p>
               <p className="text-xs text-muted-foreground mt-0.5">Resumes, cover letters &amp; all uploads</p>
             </div>
             <ChevronRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-muted-foreground transition-colors shrink-0" />
@@ -240,7 +241,7 @@ export default async function DashboardPage() {
               <ScanSearch className="h-5 w-5 text-blue-600 dark:text-blue-400" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-foreground text-sm">ATS Scanner</p>
+              <p className="font-semibold text-foreground text-sm"><T>ATS Scanner</T></p>
               <p className="text-xs text-muted-foreground mt-0.5">Match your resume to a job description</p>
             </div>
             <ChevronRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-muted-foreground transition-colors shrink-0" />

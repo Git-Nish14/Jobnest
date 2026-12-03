@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import type { CompanyCount } from "@/types";
 
 interface Props { data: CompanyCount[] }
@@ -7,7 +8,7 @@ interface Props { data: CompanyCount[] }
 export function TopCompaniesChart({ data }: Props) {
   if (!data.length) return (
     <div className="db-panel h-full flex flex-col">
-      <h2 className="db-panel-title mb-4">Top Companies</h2>
+      <h2 className="db-panel-title mb-4"><T>Top Companies</T></h2>
       <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
         Add more applications to see your top companies.
       </div>
@@ -19,7 +20,7 @@ export function TopCompaniesChart({ data }: Props) {
   return (
     <div className="db-panel h-full flex flex-col">
       <div className="flex items-start justify-between mb-5">
-        <h2 className="db-panel-title">Top Companies</h2>
+        <h2 className="db-panel-title"><T>Top Companies</T></h2>
         <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Apps</span>
       </div>
 

@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -50,7 +51,7 @@ export default async function ATSScanPage() {
     <div className="space-y-8">
       <header className="db-page-header">
         <div>
-          <h1 className="db-page-title">ATS Scanner</h1>
+          <h1 className="db-page-title"><T>ATS Scanner</T></h1>
           <p className="db-page-subtitle">
             Match your resume against a job description and discover exactly what keywords are missing.
           </p>

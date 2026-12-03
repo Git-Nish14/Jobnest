@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -126,9 +127,9 @@ export function OnboardingWizard({ user }: Props) {
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : isLast ? (
-              <>Finish <CheckCircle2 className="h-4 w-4" /></>
+              <><T>Finish</T> <CheckCircle2 className="h-4 w-4" /></>
             ) : (
-              <>Next <ChevronRight className="h-4 w-4" /></>
+              <><T>Next</T> <ChevronRight className="h-4 w-4" /></>
             )}
           </Button>
         </div>
@@ -190,7 +191,7 @@ function StepWelcome({
 
         <div>
           <label htmlFor="aboutMe" className="block text-sm font-semibold text-[#55433d] dark:text-white/55 mb-1">
-            About you
+            <T>About you</T>
             <span className="ml-1.5 font-normal text-[#88726c] dark:text-white/35">
               — NESTAi uses this to personalise answers
             </span>

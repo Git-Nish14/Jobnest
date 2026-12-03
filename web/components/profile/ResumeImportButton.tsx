@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { FileUp, Loader2, Check, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -217,7 +218,7 @@ export function ResumeImportButton({ onImported }: { onImported?: () => void }) 
               Import all
             </Button>
             <Button size="sm" variant="outline" onClick={() => setState({ importing: false, data: null, docName: null, error: null })}>
-              Cancel
+              <T>Cancel</T>
             </Button>
           </div>
         </div>

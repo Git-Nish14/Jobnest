@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { Users } from "lucide-react";
 import { getContacts } from "@/services";
 import { ContactForm, ContactList } from "@/components/contacts";
@@ -14,7 +15,7 @@ export default async function ContactsPage() {
       {/* ── Header ── */}
       <header className="db-page-header">
         <div>
-          <h1 className="db-page-title">Contacts</h1>
+          <h1 className="db-page-title"><T>Contacts</T></h1>
           <p className="db-page-subtitle">
             Manage your recruiters and hiring managers with care.
           </p>
@@ -37,7 +38,7 @@ export default async function ContactsPage() {
           {allContacts.length === 0 ? (
             <div className="flex flex-col items-center py-12 text-center">
               <Users className="h-10 w-10 text-[#55433d]/30 mb-3" />
-              <p className="text-[#55433d] font-medium">No contacts yet</p>
+              <p className="text-[#55433d] font-medium"><T>No contacts yet</T></p>
               <p className="text-sm text-[#55433d]/60 mt-1">
                 Add recruiters and hiring managers you interact with
               </p>

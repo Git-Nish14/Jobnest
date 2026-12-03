@@ -1,3 +1,4 @@
+import { NextRequest } from "next/server";
 /**
  * E2E flow tests — Stripe Billing
  *
@@ -20,6 +21,7 @@ import { makeChain } from "@/tests/helpers/supabase-mock";
 
 // ── Module mocks ──────────────────────────────────────────────────────────────
 
+vi.mock("@/lib/features/billing-customer", () => ({ billingCustomer: vi.fn().mockResolvedValue("cus_new") }));
 vi.mock("@/lib/stripe", () => ({
   getStripe: vi.fn(),
   isStripeConfigured: vi.fn(() => true),
@@ -116,7 +118,7 @@ function makeAdminForWebhook(subData: unknown = { user_id: "uid-1" }) {
 }
 
 function makeWebhookRequest(event: unknown) {
-  return new Request("http://localhost/api/stripe/webhook", {
+  return new NextRequest("http://localhost/api/stripe/webhook", {
     method: "POST",
     headers: { "stripe-signature": "valid-sig", "content-type": "text/plain" },
     body: JSON.stringify(event),
@@ -136,7 +138,7 @@ describe("Billing flow — Step 1: create checkout session", () => {
     mockAdminClient.mockReturnValue(makeAdminForCheckout(null) as never);
     mockGetStripe.mockReturnValue(mockStripe() as never);
 
-    const req = new Request("http://localhost/api/stripe/checkout", {
+    const req = new NextRequest("http://localhost/api/stripe/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ interval: "monthly", trial: false }),
@@ -153,7 +155,7 @@ describe("Billing flow — Step 1: create checkout session", () => {
     mockAdminClient.mockReturnValue(makeAdminForCheckout(null) as never);
     mockGetStripe.mockReturnValue({ ...mockStripe(), checkout: { sessions: { create: createFn } } } as never);
 
-    const req = new Request("http://localhost/api/stripe/checkout", {
+    const req = new NextRequest("http://localhost/api/stripe/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ interval: "monthly", trial: true }),
@@ -173,7 +175,7 @@ describe("Billing flow — Step 1: create checkout session", () => {
     );
     mockGetStripe.mockReturnValue(mockStripe() as never);
 
-    const req = new Request("http://localhost/api/stripe/checkout", {
+    const req = new NextRequest("http://localhost/api/stripe/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({}),
@@ -185,7 +187,7 @@ describe("Billing flow — Step 1: create checkout session", () => {
 
   it("returns 401 when not authenticated", async () => {
     mockCreateClient.mockResolvedValue(makeServerClient(null) as never);
-    const req = new Request("http://localhost/api/stripe/checkout", {
+    const req = new NextRequest("http://localhost/api/stripe/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({}),
@@ -196,7 +198,7 @@ describe("Billing flow — Step 1: create checkout session", () => {
 
   it("returns 503 when Stripe is not configured", async () => {
     mockIsConfigured.mockReturnValue(false);
-    const req = new Request("http://localhost/api/stripe/checkout", {
+    const req = new NextRequest("http://localhost/api/stripe/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({}),
@@ -246,7 +248,7 @@ describe("Billing flow — Step 3: access billing portal", () => {
       },
     } as never);
 
-    const req = new Request("http://localhost/api/stripe/portal", { method: "GET" });
+    const req = new NextRequest("http://localhost/api/stripe/portal", { method: "GET" });
     const res = await portal(req as never);
     expect(res.status).toBe(303);
   });

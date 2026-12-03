@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 
@@ -25,7 +26,7 @@ export function ResponseRateCard({ rate, total, responses }: ResponseRateCardPro
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
           <TrendingUp className="h-4 w-4" />
-          Response Rate
+          <T>Response Rate</T>
         </CardTitle>
       </CardHeader>
       <CardContent>

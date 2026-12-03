@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import type { WeekdayActivity } from "@/types";
 
 interface Props { data: WeekdayActivity[] }
@@ -13,7 +14,7 @@ export function WeekdayActivityChart({ data }: Props) {
 
   if (total === 0) return (
     <div className="db-panel h-full flex flex-col">
-      <h2 className="db-panel-title mb-4">Best Day to Apply</h2>
+      <h2 className="db-panel-title mb-4"><T>Best Day to Apply</T></h2>
       <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
         Add applications to see your most productive days.
       </div>
@@ -24,14 +25,14 @@ export function WeekdayActivityChart({ data }: Props) {
     <div className="db-panel h-full flex flex-col">
       <div className="flex items-start justify-between mb-5">
         <div>
-          <h2 className="db-panel-title">Best Day to Apply</h2>
+          <h2 className="db-panel-title"><T>Best Day to Apply</T></h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             Most active: <span className="font-semibold text-[#99462a] dark:text-[#ccff00]">{data[peakDay]?.day}</span>
             {" "}({data[peakDay]?.count} app{data[peakDay]?.count !== 1 ? "s" : ""})
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Total {total}</span>
+          <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold"><T>Total</T> {total}</span>
         </div>
       </div>
 
@@ -42,10 +43,9 @@ export function WeekdayActivityChart({ data }: Props) {
           return (
             <div key={item.day} className="flex-1 flex flex-col items-center gap-1.5 group">
               <div className="relative w-full flex justify-center">
-                {/* Hover tooltip */}
-                <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-foreground text-background text-[10px] px-2 py-1 rounded whitespace-nowrap pointer-events-none z-10">
+                <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-foreground text-[10px] whitespace-nowrap">
                   {item.count} app{item.count !== 1 ? "s" : ""}
-                </div>
+                </span>
                 <svg width="100%" height={barH} aria-hidden="true" className="rounded-t-md overflow-hidden">
                   <rect
                     x="0" y="0" width="100%" height={barH}

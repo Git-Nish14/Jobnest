@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
@@ -54,7 +55,7 @@ const DialogContent = React.forwardRef<
       {showClose && (
         <DialogPrimitive.Close className="absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1 text-[#55433d] dark:text-white/70 transition-colors hover:text-[#1a1c1b] dark:hover:text-white hover:bg-[#dbc1b9]/20 dark:hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none">
           <X className="h-4 w-4" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only"><T>Close</T></span>
         </DialogPrimitive.Close>
       )}
     </DialogPrimitive.Content>

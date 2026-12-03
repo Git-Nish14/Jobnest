@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
@@ -50,7 +51,7 @@ export function PricingCheckout({ user, isSubscribed, stripeReady }: Props) {
         disabled
         className="block w-full text-center px-8 py-3.5 rounded-full font-bold text-[#1a1c1b] bg-[#d97757]/50 cursor-not-allowed"
       >
-        Current Plan
+        <T>Current Plan</T>
       </button>
     );
   }
@@ -58,7 +59,7 @@ export function PricingCheckout({ user, isSubscribed, stripeReady }: Props) {
   if (!stripeReady) {
     return (
       <div className="block w-full text-center px-8 py-3.5 rounded-full font-bold text-white/50 bg-white/10 cursor-not-allowed select-none">
-        Coming Soon
+        <T>Coming Soon</T>
       </div>
     );
   }

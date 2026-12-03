@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Calendar, Clock, Video, MapPin, User, MoreVertical, Trash2, Plus } from "lucide-react";
@@ -67,7 +68,7 @@ export function InterviewList({ applicationId, interviews }: InterviewListProps)
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <h2 className="db-headline text-xl font-semibold text-[#1a1c1b] flex items-center gap-2">
           <Calendar className="h-5 w-5 text-[#99462a]" />
-          Interviews
+          <T>Interviews</T>
         </h2>
         <InterviewForm applicationId={applicationId} />
       </div>
@@ -84,7 +85,7 @@ export function InterviewList({ applicationId, interviews }: InterviewListProps)
         <div className="space-y-6">
           {upcomingInterviews.length > 0 && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#55433d]/50 mb-3">Upcoming</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#55433d]/50 mb-3"><T>Upcoming</T></p>
               <div className="space-y-3">
                 {upcomingInterviews.map((interview) => (
                   <InterviewCard
@@ -160,7 +161,7 @@ function InterviewCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
             <span className="font-semibold text-[#1a1c1b] text-sm">{interview.type}</span>
-            <span className="text-xs text-[#55433d]/60">Round {interview.round}</span>
+            <span className="text-xs text-[#55433d]/60"><T>Round</T> {interview.round}</span>
             <span className={`db-status-badge text-[10px] ${statusBadge(interview.status)}`}>
               {interview.status}
             </span>
@@ -182,7 +183,7 @@ function InterviewCard({
                 className="flex items-center gap-1 text-[#99462a] hover:underline underline-offset-2 font-medium shrink-0"
               >
                 <Video className="h-3 w-3 shrink-0" />
-                Join
+                <T>Join</T>
               </a>
             )}
             {interview.location && (
@@ -212,7 +213,7 @@ function InterviewCard({
 
           {interview.post_interview_notes && (
             <div className="mt-2.5 pt-2.5 border-t border-[#dbc1b9]/18">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#55433d]/50 mb-1">Post-Interview Notes</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[#55433d]/50 mb-1"><T>Post-Interview Notes</T></p>
               <p className="text-xs text-[#55433d]/70 whitespace-pre-wrap leading-relaxed wrap-break-word">
                 {interview.post_interview_notes}
               </p>
@@ -238,7 +239,7 @@ function InterviewCard({
                 className="text-[#ba1a1a] font-semibold"
               >
                 <Trash2 className="h-4 w-4 mr-2" />
-                Confirm delete
+                <T>Confirm delete</T>
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem

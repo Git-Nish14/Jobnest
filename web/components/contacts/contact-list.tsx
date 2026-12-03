@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -83,7 +84,7 @@ export function ContactList({ contacts }: ContactListProps) {
                     className="text-[#ba1a1a] font-semibold"
                   >
                     <Trash2 className="h-4 w-4 mr-2" />
-                    Confirm delete
+                    <T>Confirm delete</T>
                   </DropdownMenuItem>
                 ) : (
                   <DropdownMenuItem
@@ -128,7 +129,7 @@ export function ContactList({ contacts }: ContactListProps) {
                 className="flex items-center gap-2 text-sm text-[#55433d]/70 hover:text-[#99462a] transition-colors"
               >
                 <LinkedinIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>LinkedIn Profile</span>
+                <span><T>LinkedIn Profile</T></span>
               </a>
             )}
 

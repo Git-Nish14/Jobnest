@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useMemo } from "react";
 import { Users, GitMerge, Coffee } from "lucide-react";
 import type { Contact, JobApplication, Referral, CoffeeChat } from "@/types";
@@ -58,7 +59,7 @@ export function NetworkingHub({
       <div className="grid grid-cols-3 gap-3 mb-6">
         <div className="db-content-card text-center py-3">
           <p className="text-2xl font-bold text-[#3d2b23] dark:text-[#e8d5cc]">{contacts.length}</p>
-          <p className="text-xs text-[#7a5c52] dark:text-[#b08070] mt-0.5">Contacts</p>
+          <p className="text-xs text-[#7a5c52] dark:text-[#b08070] mt-0.5"><T>Contacts</T></p>
         </div>
         <div className="db-content-card text-center py-3">
           <p className="text-2xl font-bold text-[#3d2b23] dark:text-[#e8d5cc]">{referrals.filter((r) => r.status === "Converted").length}</p>

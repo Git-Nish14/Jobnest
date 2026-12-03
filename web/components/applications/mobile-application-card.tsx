@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, MapPin, SlidersHorizontal, X, Pencil, ArrowUpRight, Copy, Trash2, Loader2 } from "lucide-react";
@@ -63,7 +64,7 @@ export function MobileApplicationCard({ application, status, selected, selection
             <h2 className={styles.role}>{application.position}</h2>
             <div className={styles.meta}>
               {application.location && <span><MapPin aria-hidden="true" />{application.location}</span>}
-              <span><CalendarDays aria-hidden="true" />Applied {formatShortDate(application.applied_date)}</span>
+              <span><CalendarDays aria-hidden="true" /><T>Applied</T> {formatShortDate(application.applied_date)}</span>
             </div>
           </Link>
         </div>
@@ -73,7 +74,7 @@ export function MobileApplicationCard({ application, status, selected, selection
           </span>
           {!selectionMode && (
             <button ref={manageRef} type="button" className={styles.manage} onClick={openManage} aria-label={`Manage ${application.position} at ${application.company}`}>
-              <SlidersHorizontal size={14} aria-hidden="true" />Manage
+              <SlidersHorizontal size={14} aria-hidden="true" /><T>Manage</T>
             </button>
           )}
         </div>
@@ -109,8 +110,8 @@ export function MobileApplicationCard({ application, status, selected, selection
           </form>
 
           <div className={styles.actionLinks}>
-            <Link href={`/applications/${application.id}/edit`}><Pencil size={17} />Edit application</Link>
-            <Link href={`/applications/${application.id}`}><ArrowUpRight size={17} />View details</Link>
+            <Link href={`/applications/${application.id}/edit`}><Pencil size={17} /><T>Edit application</T></Link>
+            <Link href={`/applications/${application.id}`}><ArrowUpRight size={17} /><T>View details</T></Link>
             {application.job_url && <a href={application.job_url} target="_blank" rel="noopener noreferrer"><ArrowUpRight size={17} />Open job posting</a>}
           </div>
 
@@ -123,11 +124,11 @@ export function MobileApplicationCard({ application, status, selected, selection
               <div className={styles.confirmDelete}>
                 <p>Delete this application and its tracking history?</p>
                 <div>
-                  <button type="button" className={styles.danger} disabled={busy} onClick={async () => { if (await onDelete()) setOpen(false); }}>Delete application</button>
+                  <button type="button" className={styles.danger} disabled={busy} onClick={async () => { if (await onDelete()) setOpen(false); }}><T>Delete application</T></button>
                   <button type="button" disabled={busy} onClick={() => setConfirmDelete(false)}>Keep application</button>
                 </div>
               </div>
-            ) : <button type="button" disabled={busy} className={styles.danger} onClick={() => setConfirmDelete(true)}><Trash2 size={16} />Delete application</button>}
+            ) : <button type="button" disabled={busy} className={styles.danger} onClick={() => setConfirmDelete(true)}><Trash2 size={16} /><T>Delete application</T></button>}
           </details>
         </DialogContent>
       </Dialog>

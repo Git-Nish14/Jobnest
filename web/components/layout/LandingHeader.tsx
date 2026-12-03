@@ -1,5 +1,6 @@
 "use client";
 
+import { T, LanguageSelector } from "@/components/locale-provider";
 import { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -76,14 +77,14 @@ export function LandingHeader() {
                   : "landing-nav-link"
               }`}
             >
-              {label}
+              <T>{label}</T>
             </Link>
           ))}
         </nav>
 
         {/* Right: theme toggle + auth CTAs + mobile hamburger */}
         <div className="flex items-center gap-1 sm:gap-3">
-          <ThemeToggle className="landing-theme-toggle" />
+          <div className="hidden lg:block"><LanguageSelector /></div><ThemeToggle className="landing-theme-toggle" />
 
           {/* Auth — desktop */}
           {user ? (
@@ -92,7 +93,7 @@ export function LandingHeader() {
                 href="/dashboard"
                 className="hidden sm:block text-sm font-medium landing-login-link"
               >
-                Dashboard
+                <T>Dashboard</T>
               </Link>
               <button
                 type="button"
@@ -103,7 +104,7 @@ export function LandingHeader() {
                 {isPending
                   ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   : <LogOut className="h-3.5 w-3.5" />}
-                Sign out
+                <T>Sign out</T>
               </button>
             </>
           ) : (
@@ -111,7 +112,7 @@ export function LandingHeader() {
               href="/login"
               className="hidden sm:block text-sm font-medium landing-login-link"
             >
-              Log in
+              <T>Log in</T>
             </Link>
           )}
 
@@ -119,7 +120,7 @@ export function LandingHeader() {
             href="/signup"
             className="inline-flex min-h-11 items-center justify-center px-3 sm:px-6 py-2 rounded-full font-medium text-xs sm:text-sm whitespace-nowrap transition-all landing-btn-primary"
           >
-            Get Started
+            <T>Get Started</T>
           </Link>
 
           {/* Mobile hamburger */}
@@ -137,6 +138,7 @@ export function LandingHeader() {
       {/* Mobile dropdown */}
       {mobileOpen && (
         <div className="lg:hidden border-t px-6 py-4 space-y-1 landing-header">
+          <LanguageSelector />
           {NAV_LINKS.map(({ label, href }) => (
             <Link
               key={label}
@@ -147,14 +149,14 @@ export function LandingHeader() {
                   : "landing-nav-link"
               }`}
             >
-              {label}
+              <T>{label}</T>
             </Link>
           ))}
           <div className="pt-3 border-t mt-3 space-y-1">
             {user ? (
               <>
                 <Link href="/dashboard" className="block py-2 text-sm landing-nav-link">
-                  Dashboard
+                  <T>Dashboard</T>
                 </Link>
                 <button
                   type="button"
@@ -165,12 +167,12 @@ export function LandingHeader() {
                   {isPending
                     ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     : <LogOut className="h-3.5 w-3.5" />}
-                  Sign out
+                  <T>Sign out</T>
                 </button>
               </>
             ) : (
               <Link href="/login" className="block py-2 text-sm landing-nav-link">
-                Log in
+                <T>Log in</T>
               </Link>
             )}
           </div>

@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -20,7 +21,7 @@ export default async function NewApplicationPage() {
         className="application-back-link inline-flex min-h-11 items-center gap-2 text-sm text-[#55433d] hover:text-[#99462a] transition-colors font-medium dark:text-white/60"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to Applications
+        <T>Back to Applications</T>
       </Link>
 
       <ApplicationForm userId={user.id} />

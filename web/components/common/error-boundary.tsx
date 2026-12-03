@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useEffect } from "react";
 import { Button } from "@/components/ui";
 
@@ -22,7 +23,7 @@ export function ErrorBoundary({ error, reset }: ErrorBoundaryProps) {
           the problem persists.
         </p>
       </div>
-      <Button onClick={reset}>Try again</Button>
+      <Button onClick={reset}><T>Try again</T></Button>
     </div>
   );
 }

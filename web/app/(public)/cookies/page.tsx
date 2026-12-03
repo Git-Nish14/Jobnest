@@ -43,7 +43,7 @@ function CookieTable({ rows }: { rows: CookieRow[] }) {
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div lang="en" className="overflow-x-auto">
       <table className="w-full text-sm border-collapse">
         <thead>
           <tr className="bg-[#f4f3f1]">
@@ -105,6 +105,9 @@ const SESSION_COOKIES: CookieRow[] = [
     duration: "7 days (remember-me off) or 30 days (remember-me on)",
     setBy: "Jobnest (/auth/callback, server action)",
   },
+  { name: "jobnest_locale", purpose: "Remembers your selected English or Spanish interface language.", type: "Preference", duration: "1 year", setBy: "Jobnest" },
+  { name: "jn_referral", purpose: "Remembers a referral link you followed so a new signup can be attributed to its referrer.", type: "Preference", duration: "30 days", setBy: "Jobnest" },
+  { name: "jn_pricing_cta_v1", purpose: "Optional signed pricing experiment assignment and random visitor ID. Set only after Accept all consent.", type: "Analytics", duration: "30 days", setBy: "Jobnest" },
 ];
 
 const LOCAL_STORAGE_ENTRIES = [
@@ -134,12 +137,12 @@ export default function CookiesPage() {
             <h1 className="landing-serif text-4xl sm:text-5xl font-medium text-[#1a1c1b] mt-6 mb-3">
               Cookie Policy
             </h1>
-            <p className="text-[#55433d] text-sm">Last updated: 15 October 2026</p>
+            <p className="text-[#55433d] text-sm">Last updated: 3 December 2026</p>
             <div className="mt-4 p-4 bg-[#f4f3f1] rounded-xl border border-[#dbc1b9]/30 text-sm text-[#55433d] leading-relaxed">
-              <strong className="text-[#1a1c1b]">Short version:</strong> Jobnest only uses cookies that are
-              strictly necessary to run the service. We set <strong className="text-[#1a1c1b]">zero</strong>{" "}
-              tracking, advertising, or analytics cookies. You cannot opt out of essential cookies without
-              losing the ability to sign in.
+              <strong className="text-[#1a1c1b]">Short version:</strong> Jobnest uses cookies for sign-in,
+              preferences and referral attribution. Optional first-party pricing experiments run only after
+              you choose Accept all. Essential-only consent keeps experiment measurement off. We do not
+              use advertising or cross-site tracking cookies.
             </div>
           </div>
 
@@ -198,14 +201,15 @@ export default function CookiesPage() {
             <Section title="4. Cookies We Do NOT Set">
               <p className="mb-3">Jobnest does <strong>not</strong> set any of the following:</p>
               <ul className="space-y-2 pl-5 list-disc">
-                <li><strong className="text-[#1a1c1b]">Analytics cookies</strong> (e.g., Google Analytics, Mixpanel, Amplitude)</li>
+                <li><strong className="text-[#1a1c1b]">Third-party analytics cookies</strong> (e.g., Google Analytics, Mixpanel, Amplitude)</li>
                 <li><strong className="text-[#1a1c1b]">Advertising / tracking cookies</strong> (e.g., Meta Pixel, Google Ads, LinkedIn Insight Tag)</li>
                 <li><strong className="text-[#1a1c1b]">Third-party social cookies</strong> (e.g., Facebook Like button, Twitter widgets)</li>
                 <li><strong className="text-[#1a1c1b]">Cross-site tracking identifiers</strong> of any kind</li>
               </ul>
               <p className="mt-4">
-                If this ever changes — for example, if we add an analytics product — we will update this
-                policy, add the cookies to the table above, and ask for your explicit consent before setting them.
+                Our optional pricing experiment uses a random visitor identifier to count impressions,
+                checkout starts and first paid conversions by variant. It does not store your email address
+                in the experiment event log. Choose Essential to use the control copy without measurement.
               </p>
             </Section>
 
@@ -239,7 +243,7 @@ export default function CookiesPage() {
                     Analytics / Performance
                   </dt>
                   <dd className="mt-1 text-sm">
-                    Not currently used. We collect no analytics cookies. This category is listed for completeness.
+                    Optional first-party pricing measurement. The assignment cookie is set only after Accept all.
                   </dd>
                 </div>
               </dl>

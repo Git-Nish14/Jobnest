@@ -29,7 +29,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+    <div lang="en" className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
 
           {/* Header */}
           <div className="mb-12">

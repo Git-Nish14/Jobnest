@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
+import { LocaleProvider, T } from "@/components/locale-provider";
+import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n";
 import { Geist, Geist_Mono, Newsreader, Manrope } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "@/components/ui/sonner";
 import { CookieBanner } from "@/components/layout/CookieBanner";
+import { ReferralCapture } from "@/components/profile/referral-capture";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -141,6 +144,7 @@ export default async function RootLayout({
   // The anti-flash inline script must carry this nonce or it's blocked when
   // 'unsafe-inline' is ignored (which happens whenever a nonce is present).
   const nonce = (await headers()).get("x-nonce") ?? "";
+  const locale = resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value);
 
   // Derive the Supabase origin from the env var — never hardcode the project ID
   // in source so the same codebase works across dev / staging / prod projects.
@@ -149,7 +153,7 @@ export default async function RootLayout({
     : null;
 
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {/* next/font/google self-hosts all fonts at build time — no Google CDN
             requests at runtime. Preconnect to Supabase storage for avatar images. */}
@@ -197,16 +201,19 @@ export default async function RootLayout({
             __html: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('jobnest_theme');if(t==='dark'){d.classList.add('dark');d.style.backgroundColor='#000000';}else{d.style.backgroundColor='#faf9f7';}}catch(e){}})();`,
           }}
         />
+        <LocaleProvider initialLocale={locale}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
         >
-          Skip to content
+          <T>Skip to content</T>
         </a>
         {children}
+        <ReferralCapture />
         <Toaster position="top-right" />
         <CookieBanner />
         <SpeedInsights />
+        </LocaleProvider>
         {/* Service worker registration — enables app-shell caching for instant PWA launch */}
         <script
           nonce={nonce}

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { BookmarkPlus, Loader2 } from "lucide-react";
@@ -41,10 +42,10 @@ export function SaveDraftTemplateButton({ content }: { content: string }) {
         {saved ? <div role="status" className="space-y-4 py-3"><p className="text-sm">Your template is ready to reuse.</p><Button asChild><Link href="/templates">View templates</Link></Button><Button variant="outline" onClick={() => setOpen(false)} className="ml-2">Done</Button></div> : <form onSubmit={save} className="space-y-4">
           <div className="space-y-1.5"><Label htmlFor={`${id}-name`}>Template name</Label><Input id={`${id}-name`} name="name" maxLength={100} required placeholder="For example, interview follow-up" disabled={busy} /></div>
           <div className="space-y-1.5"><Label htmlFor={`${id}-subject`}>Email subject</Label><Input id={`${id}-subject`} name="subject" maxLength={255} required disabled={busy} /></div>
-          <div className="space-y-1.5"><Label htmlFor={`${id}-category`}>Category</Label><select id={`${id}-category`} name="category" defaultValue="General" disabled={busy} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{TEMPLATE_CATEGORIES.map(category => <option key={category}>{category}</option>)}</select></div>
+          <div className="space-y-1.5"><Label htmlFor={`${id}-category`}><T>Category</T></Label><select id={`${id}-category`} name="category" defaultValue="General" disabled={busy} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{TEMPLATE_CATEGORIES.map(category => <option key={category}>{category}</option>)}</select></div>
           <div className="space-y-1.5"><Label htmlFor={`${id}-body`}>Email body</Label><Textarea id={`${id}-body`} name="body" defaultValue={content} maxLength={10_000} rows={9} required disabled={busy} /><p className="text-xs text-muted-foreground">Keep placeholders such as [Company] for details you will fill in later.</p></div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-          <DialogFooter><Button type="button" variant="outline" disabled={busy} onClick={() => setOpen(false)}>Cancel</Button><Button type="submit" disabled={busy}>{busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}Save template</Button></DialogFooter>
+          <DialogFooter><Button type="button" variant="outline" disabled={busy} onClick={() => setOpen(false)}><T>Cancel</T></Button><Button type="submit" disabled={busy}>{busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}Save template</Button></DialogFooter>
         </form>}
       </DialogContent>
     </Dialog>

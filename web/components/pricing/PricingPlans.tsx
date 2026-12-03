@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/locale-provider";
+import { usePricingExperiment } from "./use-pricing-experiment";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -44,6 +46,7 @@ export function PricingPlans({
   stripeReady,
   annualReady,
 }: Props) {
+  const variant = usePricingExperiment();
   const router = useRouter();
   const [interval, setInterval] = useState<BillingInterval>("monthly");
   const [loading, setLoading] = useState<"pro" | "student" | null>(null);
@@ -131,15 +134,15 @@ export function PricingPlans({
               onClick={() => setInterval("monthly")}
               className={`pricing-toggle-btn${interval === "monthly" ? " pricing-toggle-btn-active" : ""}`}
             >
-              Monthly
+              <T>Monthly</T>
             </button>
             <button
               type="button"
               onClick={() => setInterval("annual")}
               className={`pricing-toggle-btn${interval === "annual" ? " pricing-toggle-btn-active" : ""}`}
             >
-              Annual
-              <span className="pricing-save-badge">Save {SAVINGS_PCT}%</span>
+              <T>Annual</T>
+              <span className="pricing-save-badge"><T>Save</T> {SAVINGS_PCT}%</span>
             </button>
           </div>
         </div>
@@ -157,16 +160,16 @@ export function PricingPlans({
         <div className="bg-[#f4f3f1] rounded-2xl p-9 flex flex-col pricing-card">
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-[#55433d] mb-3">
-              Free
+              <T>Free</T>
             </p>
             <div className="flex items-baseline gap-1.5">
               <span className="text-6xl font-bold text-[#1a1c1b] landing-serif">
                 $0
               </span>
-              <span className="text-[#55433d] text-lg">/ forever</span>
+              <span className="text-[#55433d] text-lg"><T>/ forever</T></span>
             </div>
             <p className="text-sm text-[#55433d] mt-3">
-              Everything you need to land your dream job.
+              <T>Everything you need to land your dream job.</T>
             </p>
           </div>
 
@@ -186,7 +189,7 @@ export function PricingPlans({
             href="/signup"
             className="block text-center px-8 py-3.5 rounded-full font-bold text-white transition-colors landing-btn-hero-cta"
           >
-            Get Started Free
+            <T>Get Started Free</T>
           </Link>
         </div>
 
@@ -200,7 +203,7 @@ export function PricingPlans({
           <div className="absolute top-5 right-5">
             <span className="pricing-popular-badge">
               <Sparkles className="inline w-3 h-3 mr-1" />
-              Most Popular
+              <T>Most Popular</T>
             </span>
           </div>
 
@@ -227,7 +230,7 @@ export function PricingPlans({
               </p>
             )}
             <p className="text-sm text-white/60 mt-3">
-              Advanced tools for power users and teams.
+              <T>Advanced tools for power users and teams.</T>
             </p>
           </div>
 
@@ -247,7 +250,7 @@ export function PricingPlans({
             {isSubscribed ? (
               <>
                 <div className="block w-full text-center px-8 py-3.5 rounded-full font-bold text-[#1a1c1b]/50 bg-[#d97757]/30 cursor-not-allowed select-none">
-                  Current Plan
+                  <T>Current Plan</T>
                 </div>
                 {/* Proration: let subscriber switch billing interval */}
                 {annualReady && (
@@ -263,7 +266,7 @@ export function PricingPlans({
               </>
             ) : !stripeReady ? (
               <div className="block w-full text-center px-8 py-3.5 rounded-full font-bold text-white/30 bg-white/8 cursor-not-allowed select-none">
-                Coming Soon
+                <T>Coming Soon</T>
               </div>
             ) : (
               <button
@@ -275,8 +278,8 @@ export function PricingPlans({
                 {loading === "pro"
                   ? "Redirecting…"
                   : user
-                    ? "Subscribe to Pro"
-                    : "Get Started"}
+                    ? (variant === "b" ? "Unlock your Pro tools" : "Subscribe to Pro")
+                    : (variant === "b" ? "Start your Pro journey" : "Get Started")}
               </button>
             )}
           </div>
@@ -296,14 +299,14 @@ export function PricingPlans({
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
                 <h3 className="font-bold text-white text-lg leading-snug">
-                  Student offer — 1 month free
+                  <T>Student offer — 1 month free</T>
                 </h3>
                 <span className="pricing-no-commitment-badge">
-                  No commitment
+                  <T>No commitment</T>
                 </span>
                 {user && studentEligible === true && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-500/20 text-green-400 border border-green-500/30">
-                    <BadgeCheck className="w-3 h-3" /> Your email qualifies
+                    <BadgeCheck className="w-3 h-3" /> <T>Your email qualifies</T>
                   </span>
                 )}
               </div>
@@ -319,7 +322,7 @@ export function PricingPlans({
             <div className="shrink-0 w-full md:w-auto">
               {isSubscribed ? (
                 <div className="text-center px-7 py-3 rounded-full text-sm font-bold text-white/30 bg-white/8 cursor-not-allowed select-none">
-                  Already on Pro
+                  <T>Already on Pro</T>
                 </div>
               ) : (
                 <button
@@ -341,8 +344,8 @@ export function PricingPlans({
       {/* ── Reassurance line ── */}
       <p className="text-center text-sm text-[#55433d] mt-6">
         <BadgeCheck className="inline w-4 h-4 text-[#99462a] mr-1.5 -mt-0.5" />
-        No credit card required for Free · Billed securely via Stripe · Cancel
-        anytime
+        <T>No credit card required for Free · Billed securely via Stripe · Cancel
+        anytime</T>
       </p>
     </div>
   );

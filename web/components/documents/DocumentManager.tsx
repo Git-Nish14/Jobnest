@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import {
   useState, useRef, useCallback, useEffect,
 } from "react";
@@ -160,7 +161,7 @@ function CoverLetterPreviewDialog({
         <div className="flex-1 overflow-y-auto min-h-0">
           {loading && (
             <div className="flex items-center justify-center py-16 text-muted-foreground">
-              <Loader2 className="h-5 w-5 animate-spin mr-2" /> Loading…
+              <Loader2 className="h-5 w-5 animate-spin mr-2" /> <T>Loading…</T>
             </div>
           )}
           {error && <p className="p-5 text-sm text-destructive">{error}</p>}
@@ -201,7 +202,7 @@ function CoverLetterPreviewDialog({
               {/* Live preview */}
               <div className="rounded-xl border border-[#dbc1b9]/40 bg-white dark:bg-[#1a1c1b] overflow-hidden">
                 <div className="px-4 py-2 border-b border-[#dbc1b9]/20 bg-[#f4f3f1] dark:bg-[#0f0f0f]">
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Preview</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground"><T>Preview</T></span>
                 </div>
                 <pre className="px-4 py-3 text-sm text-[#1a1c1b] dark:text-[#e0ddd8] whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">
                   {preview}
@@ -446,7 +447,7 @@ function ShareDialog({
     <Dialog open onOpenChange={onClose}>
       <DialogContent aria-describedby={undefined} className="w-[95vw] max-w-lg p-5">
         <DialogHeader>
-          <DialogTitle>Share Document</DialogTitle>
+          <DialogTitle><T>Share Document</T></DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
@@ -466,7 +467,7 @@ function ShareDialog({
             </div>
             <Button onClick={create} disabled={creating} size="sm" className="gap-1.5 w-full">
               {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Link2 className="h-3.5 w-3.5" />}
-              Generate link
+              <T>Generate link</T>
             </Button>
           </div>
 
@@ -599,7 +600,7 @@ function DocumentCard({
                 <DropdownMenuContent align="end" className="min-w-40">
                   {signedUrl && (
                     <DropdownMenuItem onClick={() => setPreviewOpen(true)}>
-                      <Eye className="h-4 w-4 mr-2" /> Preview
+                      <Eye className="h-4 w-4 mr-2" /> <T>Preview</T>
                     </DropdownMenuItem>
                   )}
                   {isCoverLike && (
@@ -609,7 +610,7 @@ function DocumentCard({
                   )}
                   {isPdf && (
                     <DropdownMenuItem onClick={() => setAnnotateOpen(true)}>
-                      <StickyNote className="h-4 w-4 mr-2" /> Annotate
+                      <StickyNote className="h-4 w-4 mr-2" /> <T>Annotate</T>
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
@@ -624,7 +625,7 @@ function DocumentCard({
               className="rounded-md p-1 sm:p-1.5 hover:bg-[#f4f3f1] text-[#55433d] transition-colors inline-flex items-center justify-center"
             >
               <Download className="h-4 w-4" />
-              <span className="sr-only">Download</span>
+              <span className="sr-only"><T>Download</T></span>
             </a>
             <button
               type="button"
@@ -786,7 +787,7 @@ function LegacyDocCard({ doc }: { doc: LegacyDoc }) {
               className="rounded-md p-1 sm:p-1.5 hover:bg-[#f4f3f1] text-[#55433d] transition-colors inline-flex items-center justify-center"
             >
               <Download className="h-4 w-4" />
-              <span className="sr-only">Download {doc.label}</span>
+              <span className="sr-only"><T>Download</T> {doc.label}</span>
             </a>
           </div>
         </div>
@@ -886,7 +887,7 @@ function UploadArea({
           className="flex-1 flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#dbc1b9] bg-[#f4f3f1] py-3 text-sm text-[#55433d] hover:border-[#99462a] hover:bg-[#faf9f7] transition-colors disabled:opacity-50"
         >
           {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-          {uploading ? "Uploading…" : "Choose file"}
+          <T>{uploading ? "Uploading…" : "Choose file"}</T>
         </button>
         <button
           type="button"
@@ -938,7 +939,7 @@ function UploadArea({
           />
           <Button onClick={() => handleImport()} disabled={importing} size="sm" className="gap-1.5">
             {importing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
-            Import
+            <T>Import</T>
           </Button>
         </div>
       )}
@@ -1032,14 +1033,14 @@ export function DocumentManager({
   return (
     <section className="db-content-card">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="db-headline text-xl font-semibold text-[#1a1c1b]">Documents</h2>
+        <h2 className="db-headline text-xl font-semibold text-[#1a1c1b]"><T>Documents</T></h2>
         <button
           type="button"
           onClick={() => setShowUpload((p) => !p)}
           className="flex items-center gap-1.5 rounded-full border border-[#dbc1b9] px-3 py-1.5 text-xs font-semibold text-[#55433d] hover:bg-[#f4f3f1] transition-colors"
         >
           {showUpload ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-          {showUpload ? "Cancel" : "Add"}
+          <T>{showUpload ? "Cancel" : "Add"}</T>
         </button>
       </div>
 
@@ -1056,7 +1057,7 @@ export function DocumentManager({
         {loading && (
           <div className="flex items-center gap-2 py-6 justify-center text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin" />
-            <span className="text-sm">Loading documents…</span>
+            <span className="text-sm"><T>Loading documents…</T></span>
           </div>
         )}
 

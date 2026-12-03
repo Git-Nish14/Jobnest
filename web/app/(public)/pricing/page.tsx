@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isStripeConfigured, isStripeAnnualConfigured } from "@/lib/stripe";
@@ -217,7 +218,7 @@ export default async function PricingPage({
         {/* ── Hero ── */}
         <section className="max-w-3xl mx-auto px-6 text-center pt-8 pb-14">
           <p className="text-xs uppercase tracking-[0.2em] mb-5 font-bold text-[#99462a]">
-            Pricing
+            <T>Pricing</T>
           </p>
           <h1 className="text-5xl md:text-6xl mb-6 leading-tight landing-serif">
             Simple, honest pricing
@@ -264,7 +265,7 @@ export default async function PricingPage({
               <thead>
                 <tr>
                   <th className="pricing-th-feature">Feature</th>
-                  <th className="pricing-th-plan">Free</th>
+                  <th className="pricing-th-plan"><T>Free</T></th>
                   <th className="pricing-th-plan pricing-th-pro">Pro</th>
                 </tr>
               </thead>
@@ -351,7 +352,7 @@ export default async function PricingPage({
         {/* ── CTA ── */}
         <section className="max-w-3xl mx-auto px-6 text-center py-16">
           <h2 className="text-4xl landing-serif mb-6">
-            Your career deserves a dedicated space.
+            <T>Your career deserves a dedicated space.</T>
           </h2>
           <p className="text-lg text-[#55433d] mb-10 max-w-md mx-auto leading-relaxed">
             Join thousands of professionals who have made Jobnest their career
@@ -362,7 +363,7 @@ export default async function PricingPage({
               href="/signup"
               className="px-10 py-4 rounded-full font-bold text-lg transition-all landing-btn-hero-cta"
             >
-              Get Started Free
+              <T>Get Started Free</T>
             </Link>
             <Link
               href="/"

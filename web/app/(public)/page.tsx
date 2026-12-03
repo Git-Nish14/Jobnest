@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -186,10 +187,10 @@ export default async function Home() {
 
             <div className="flex flex-wrap gap-4 pt-4">
               <Link href="/signup" className="px-10 py-4 rounded-full font-bold text-lg transition-all landing-btn-hero-cta">
-                Get Started Free
+                <T>Get Started Free</T>
               </Link>
               <Link href="/login" className="px-10 py-4 rounded-full font-bold text-lg transition-all border landing-btn-hero-ghost">
-                Sign In
+                <T>Sign In</T>
               </Link>
             </div>
 
@@ -218,7 +219,7 @@ export default async function Home() {
               <div className="px-5 py-3 flex items-center justify-between landing-hero-app-header">
                 <span className="text-sm font-medium text-white/80 italic landing-serif">Jobnest</span>
                 <div className="flex gap-4 text-[11px] text-white/40">
-                  <span>Dashboard</span><span>NESTAi</span><span>Prep</span>
+                  <span><T>Dashboard</T></span><span>NESTAi</span><span><T>Prep</T></span>
                 </div>
                 <div className="w-7 h-7 rounded-full bg-primary/70 flex items-center justify-center text-[11px] text-primary-foreground font-bold">N</div>
               </div>
@@ -243,7 +244,7 @@ export default async function Home() {
 
               {/* Application list */}
               <div className="px-5 pb-4">
-                <p className="text-[10px] uppercase tracking-[0.15em] text-white/30 mb-3">Recent Applications</p>
+                <p className="text-[10px] uppercase tracking-[0.15em] text-white/30 mb-3"><T>Recent Applications</T></p>
                 <div className="space-y-2">
                   {[
                     { company: "Stripe",  role: "Product Designer", status: "Interview", badgeClass: "landing-hero-badge-interview", initial: "S" },
@@ -321,7 +322,7 @@ export default async function Home() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           <div className="rounded-xl p-10 bg-[#f4f3f1] dark:bg-[#0f0f0f] dark:border dark:border-white/6">
             <GraduationCap className="w-7 h-7 text-primary mb-6" />
-            <h3 className="text-2xl mb-2 landing-serif">Interview Prep Hub</h3>
+            <h3 className="text-2xl mb-2 landing-serif"><T>Interview Prep Hub</T></h3>
             <p className="text-sm leading-relaxed landing-subtext mb-6">
               Your dedicated prep workspace. Track LeetCode problems with spaced-repetition review, work through 15 system design topics, draft STAR behavioral answers, and log mock interviews — all with a daily streak.
             </p>
@@ -334,7 +335,7 @@ export default async function Home() {
 
           <div className="rounded-xl p-10 bg-[#f4f3f1] dark:bg-[#0f0f0f] dark:border dark:border-white/6">
             <Code2 className="w-7 h-7 text-primary mb-6" />
-            <h3 className="text-2xl mb-2 landing-serif">Developer Portfolio</h3>
+            <h3 className="text-2xl mb-2 landing-serif"><T>Developer Portfolio</T></h3>
             <p className="text-sm leading-relaxed landing-subtext mb-6">
               Connect GitHub, pin up to 6 repos, showcase your projects, and claim your public <span className="font-mono text-primary">/p/username</span> page — complete with skills, education, certifications, and live GitHub stats.
             </p>
@@ -371,7 +372,7 @@ export default async function Home() {
 
           <div className="rounded-xl p-10 bg-[#f4f3f1] dark:bg-[#0f0f0f] dark:border dark:border-white/6">
             <FileText className="w-7 h-7 text-primary mb-6" />
-            <h3 className="text-2xl mb-2 landing-serif">Document Sanctuary</h3>
+            <h3 className="text-2xl mb-2 landing-serif"><T>Document Sanctuary</T></h3>
             <p className="text-sm leading-relaxed landing-subtext">
               Version history, PDF annotations, shareable links with view analytics, Google Drive &amp; Dropbox import, ATS keyword scan, cover letter variable preview, and an auto-fill resume parser.
             </p>
@@ -379,7 +380,7 @@ export default async function Home() {
 
           <div className="rounded-xl p-10 bg-[#f4f3f1] dark:bg-[#0f0f0f] dark:border dark:border-white/6">
             <ScanSearch className="w-7 h-7 text-primary mb-6" />
-            <h3 className="text-2xl mb-2 landing-serif">ATS Scanner</h3>
+            <h3 className="text-2xl mb-2 landing-serif"><T>ATS Scanner</T></h3>
             <p className="text-sm leading-relaxed landing-subtext">
               Five AI providers (Groq, OpenAI, Claude, Gemini, Perplexity) score your resume against a job description and return a keyword match score, missing keywords ordered by importance, and 3–5 tailored suggestions.
             </p>
@@ -508,7 +509,7 @@ export default async function Home() {
 
       {/* ── Pricing teaser ────────────────────────────────────────────────── */}
       <section className="max-w-4xl mx-auto px-6 pt-14 pb-10 text-center">
-        <p className="text-xs uppercase tracking-[0.2em] mb-4 font-bold text-primary">Pricing</p>
+        <p className="text-xs uppercase tracking-[0.2em] mb-4 font-bold text-primary"><T>Pricing</T></p>
         <h2 className="text-4xl landing-serif mb-4">Free to start. Pro when you&apos;re ready.</h2>
         <p className="text-lg landing-subtext max-w-md mx-auto leading-relaxed mb-8">
           Full access to every feature on the Free plan — upgrade to Pro for
@@ -523,7 +524,7 @@ export default async function Home() {
       {/* ── Final CTA ─────────────────────────────────────────────────────── */}
       <section className="max-w-4xl mx-auto px-6 pt-10 pb-20 text-center">
         <h2 className="text-4xl md:text-5xl mb-8 leading-tight landing-serif">
-          Your career deserves a dedicated space.
+          <T>Your career deserves a dedicated space.</T>
         </h2>
         <p className="text-xl mb-12 max-w-2xl mx-auto landing-subtext">
           Join thousands of professionals who have made Jobnest their career
@@ -532,10 +533,10 @@ export default async function Home() {
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <Link href="/signup" className="px-12 py-5 rounded-full font-bold text-xl transition-all landing-btn-cta-primary">
-            Get Started Free
+            <T>Get Started Free</T>
           </Link>
           <Link href="/login" className="px-12 py-5 rounded-full font-bold text-xl transition-all border landing-btn-cta-secondary">
-            Sign In
+            <T>Sign In</T>
           </Link>
         </div>
       </section>

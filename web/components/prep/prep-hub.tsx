@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useCallback } from "react";
 import {
   Code2, Brain, ClipboardList, Calendar, MessageSquare,
@@ -147,7 +148,7 @@ export function PrepHub({
           <h1 className="db-page-title">
             <span className="flex items-center gap-3">
               <Trophy className="w-9 h-9 text-[#99462a]" />
-              Interview Prep
+              <T>Interview Prep</T>
             </span>
           </h1>
           <p className="db-page-subtitle">

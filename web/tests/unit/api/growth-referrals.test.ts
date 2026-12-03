@@ -1,3 +1,4 @@
+import { NextRequest } from "next/server";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { makeChain } from "@/tests/helpers/supabase-mock";
 
@@ -125,11 +126,11 @@ function makeAdmin(opts: {
 }
 
 function getReq() {
-  return new Request("http://localhost/api/referrals", { method: "GET" });
+  return new NextRequest("http://localhost/api/referrals", { method: "GET" });
 }
 
 function postReq(body: unknown) {
-  return new Request("http://localhost/api/referrals", {
+  return new NextRequest("http://localhost/api/referrals", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -295,11 +296,11 @@ describe("POST /api/referrals — happy path", () => {
     );
   });
 
-  it("returns 200 even if rpc call fails (fire-and-forget, unknown code = no-op)", async () => {
+  it("returns 500 on a database failure instead of falsely recording attribution", async () => {
     mockAdminCreate.mockReturnValue(
       makeAdmin({ rpcErr: { message: "not found" } }) as never,
     );
     const res = await POST(postReq({ code: "deadbeef" }) as never);
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(500);
   });
 });

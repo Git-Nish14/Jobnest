@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { Download, Loader2, FileText, FileJson, BarChart3 } from "lucide-react";
 import { toast } from "sonner";
@@ -90,7 +91,7 @@ export function ExportButton() {
           ) : (
             <Download className="h-4 w-4" />
           )}
-          Export
+          <T>Export</T>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

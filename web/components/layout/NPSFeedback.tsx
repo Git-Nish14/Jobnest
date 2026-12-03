@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
@@ -181,7 +182,7 @@ export function NPSFeedback() {
             className="w-full flex items-center justify-center gap-2 rounded-full bg-[#99462a] dark:bg-[#ccff00] px-4 py-2.5 text-sm font-semibold text-white dark:text-black hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {submitting
-              ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Sending…</>
+              ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> <T>Sending…</T></>
               : <><Star className="h-3.5 w-3.5" /> Send Feedback</>
             }
           </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCheck, Trash2, Loader2 } from "lucide-react";
@@ -66,7 +67,7 @@ export function ReminderBulkActions({ pendingIds, completedIds }: ReminderBulkAc
           {loading === "complete"
             ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
             : <CheckCheck className="h-3.5 w-3.5" />}
-          Mark all complete
+          <T>Mark all complete</T>
         </button>
       )}
       {completedIds.length > 0 && (
@@ -80,7 +81,7 @@ export function ReminderBulkActions({ pendingIds, completedIds }: ReminderBulkAc
           {loading === "delete-completed"
             ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
             : <Trash2 className="h-3.5 w-3.5" />}
-          Clear completed
+          <T>Clear completed</T>
         </button>
       )}
       {(pendingIds.length > 0 || completedIds.length > 0) && (
@@ -94,7 +95,7 @@ export function ReminderBulkActions({ pendingIds, completedIds }: ReminderBulkAc
           {loading === "delete-all"
             ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
             : <Trash2 className="h-3.5 w-3.5" />}
-          Delete all
+          <T>Delete all</T>
         </button>
       )}
     </div>

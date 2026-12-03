@@ -1,4 +1,5 @@
 "use client";
+import { preferredLocale } from "@/lib/i18n";
 
 import { useState, useMemo } from "react";
 import { Scale, Plus, X, TrendingUp, MapPin, Heart, Star, Coins } from "lucide-react";
@@ -9,7 +10,7 @@ import type { SalaryDetails } from "@/types";
 // component because it transitively pulls in @/lib/supabase/server.
 function formatSalary(amount: number | null, currency = "USD"): string {
   if (!amount) return "N/A";
-  return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+  return new Intl.NumberFormat(preferredLocale(), { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
 }
 /** Exported for unit testing. */
 export function calcTC(s: Pick<SalaryDetails, "base_salary" | "bonus" | "signing_bonus">): number {

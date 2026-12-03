@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
@@ -20,12 +21,12 @@ export function RecentApplications({ applications }: RecentApplicationsProps) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Recent Applications</CardTitle>
+          <CardTitle><T>Recent Applications</T></CardTitle>
           <CardDescription>Your latest job applications</CardDescription>
         </div>
         <Link href="/applications">
           <Button variant="ghost" size="sm" className="gap-1">
-            View all
+            <T>View all</T>
             <ArrowRight className="h-4 w-4" />
           </Button>
         </Link>
@@ -54,10 +55,10 @@ export function RecentApplications({ applications }: RecentApplicationsProps) {
           </div>
         ) : (
           <div className="text-center py-8 text-muted-foreground">
-            <p className="text-sm">No applications yet</p>
+            <p className="text-sm"><T>No applications yet</T></p>
             <Link href="/applications/new">
               <Button variant="link" size="sm" className="mt-1">
-                Add your first application
+                <T>Add your first application</T>
               </Button>
             </Link>
           </div>

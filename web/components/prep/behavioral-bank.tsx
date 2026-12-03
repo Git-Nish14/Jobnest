@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useTransition } from "react";
 import { Plus, ChevronDown, ChevronUp, Trash2, Save, Brain } from "lucide-react";
 import type { BehavioralAnswer, BehavioralCompetency } from "@/types/prep";
@@ -168,7 +169,7 @@ export function BehavioralBank({ answers, onChange, onActivity }: Props) {
       <div className="grid grid-cols-3 gap-3">
         <div className="db-content-card text-center py-4">
           <p className="text-2xl font-bold db-headline text-[#1a1c1b]">{answers.length}</p>
-          <p className="text-xs uppercase tracking-wider text-[#55433d] opacity-50 font-semibold">Total</p>
+          <p className="text-xs uppercase tracking-wider text-[#55433d] opacity-50 font-semibold"><T>Total</T></p>
         </div>
         <div className="db-content-card text-center py-4">
           <p className="text-2xl font-bold db-headline text-[#006d34]">{drafted}</p>
@@ -251,7 +252,7 @@ export function BehavioralBank({ answers, onChange, onActivity }: Props) {
               <button onClick={() => addAnswer(customQ, customComp)} disabled={isPending} className="db-btn-page-primary">
                 {isPending ? "Adding…" : "Add"}
               </button>
-              <button onClick={() => { setShowAdd(false); setCustomQ(""); setAddError(null); }} className="db-btn-page-secondary">Cancel</button>
+              <button onClick={() => { setShowAdd(false); setCustomQ(""); setAddError(null); }} className="db-btn-page-secondary"><T>Cancel</T></button>
             </div>
           </div>
         </div>

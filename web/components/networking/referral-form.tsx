@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -66,13 +67,13 @@ export function ReferralForm({ open, onClose, onSaved, contacts, applications, e
         <form onSubmit={handleSubmit} className="space-y-4 mt-2">
           {/* Contact picker */}
           <div className="space-y-1.5">
-            <Label htmlFor="ref-contact">Contact</Label>
+            <Label htmlFor="ref-contact"><T>Contact</T></Label>
             <Select value={contactId} onValueChange={setContactId}>
               <SelectTrigger id="ref-contact">
                 <SelectValue placeholder="Select a contact…" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">None</SelectItem>
+                <SelectItem value=""><T>None</T></SelectItem>
                 {contacts.map((c) => (
                   <SelectItem key={c.id} value={c.id}>
                     {c.name}{c.company ? ` · ${c.company}` : ""}
@@ -90,7 +91,7 @@ export function ReferralForm({ open, onClose, onSaved, contacts, applications, e
                 <SelectValue placeholder="Link to application…" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">None</SelectItem>
+                <SelectItem value=""><T>None</T></SelectItem>
                 {applications.map((a) => (
                   <SelectItem key={a.id} value={a.id}>
                     {a.position} @ {a.company}
@@ -129,7 +130,7 @@ export function ReferralForm({ open, onClose, onSaved, contacts, applications, e
 
           {/* Notes */}
           <div className="space-y-1.5">
-            <Label htmlFor="ref-notes">Notes</Label>
+            <Label htmlFor="ref-notes"><T>Notes</T></Label>
             <Textarea
               id="ref-notes"
               placeholder="Any context about this referral…"
@@ -143,7 +144,7 @@ export function ReferralForm({ open, onClose, onSaved, contacts, applications, e
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose} disabled={saving}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={saving}>
               {saving ? "Saving…" : existing ? "Save Changes" : "Add Referral"}

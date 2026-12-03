@@ -10,7 +10,11 @@
     },
     {
       "path": "/api/cron/weekly-digest",
-      "schedule": "0 21 * * 6"
+      "schedule": "0 14 * * 1"
+    },
+    {
+      "path": "/api/cron/weekly-digest-standard-time",
+      "schedule": "0 15 * * 1"
     },
     {
       "path": "/api/cron/follow-up-reminders",

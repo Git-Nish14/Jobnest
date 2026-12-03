@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef, useCallback, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useWatch, useForm, type FieldErrors } from "react-hook-form";
@@ -83,7 +84,7 @@ function FormSelect({
     return (
       <div className={styles.nativeSelect}>
         <select id={id} value={value} onChange={(event) => onValueChange(event.target.value)}>
-          {allowEmpty && <option value="">Not specified</option>}
+          {allowEmpty && <option value=""><T>Not specified</T></option>}
           {options.map((option) => <option key={option} value={option}>{option}</option>)}
         </select>
         <ChevronDown aria-hidden="true" size={16} />
@@ -95,7 +96,7 @@ function FormSelect({
     <Select value={value} onValueChange={(next) => onValueChange(next === "__none__" ? "" : next)}>
       <SelectTrigger id={id}><SelectValue placeholder={placeholder} /></SelectTrigger>
       <SelectContent>
-        {allowEmpty && <SelectItem value="__none__">— Not specified —</SelectItem>}
+        {allowEmpty && <SelectItem value="__none__"><T>— Not specified —</T></SelectItem>}
         {options.map((option) => (
           <SelectItem key={option} value={option}>{renderOption?.(option) ?? option}</SelectItem>
         ))}
@@ -533,7 +534,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           <h2 className="db-headline text-[1.75rem] font-semibold leading-tight text-[#1a1c1b] dark:text-white sm:text-2xl">
             {isEditing ? "Edit Application" : "New Application"}
           </h2>
-          <p className={`mt-1 text-sm text-[#55433d]/70 dark:text-white/50 ${styles.helperText}`}>
+          <p className={`mt-1 text-sm text-[#55433d] dark:text-white/65 ${styles.helperText}`}>
             {isEditing ? "Keep this opportunity accurate and actionable." : "Save the essentials first. You can add the rest anytime."}
           </p>
         </div>
@@ -547,7 +548,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               onClick={() => setShowImportOptions((current) => !current)}
             >
               <Sparkles size={16} aria-hidden="true" />
-              Autofill this application
+              <T>Autofill this application</T>
               <ChevronDown size={16} aria-hidden="true" />
             </button>
             <div id="application-import-options" className={styles.importButtons} data-expanded={showImportOptions}>
@@ -560,7 +561,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               onClick={() => { setParseModalOpen(true); setParseError(null); }}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              Import from job posting
+              <T>Import from job posting</T>
             </Button>
 
             {/* JSON import */}
@@ -593,7 +594,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* Company & Position */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="company">Company *</Label>
+              <Label htmlFor="company"><T>Company *</T></Label>
               <Input
                 id="company"
                 placeholder="e.g., Google"
@@ -609,7 +610,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="position">Position *</Label>
+              <Label htmlFor="position"><T>Position *</T></Label>
               <Input
                 id="position"
                 placeholder="e.g., Software Engineer"
@@ -635,7 +636,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* Status, Source & Date */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="status">Status</Label>
+              <Label htmlFor="status"><T>Status</T></Label>
               <FormSelect
                 id="status"
                 value={currentStatus}
@@ -647,7 +648,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               />
             </div>
             <div className="hidden space-y-2 md:block">
-              <Label htmlFor="source-desktop">Source</Label>
+              <Label htmlFor="source-desktop"><T>Source</T></Label>
               <FormSelect
                 id="source-desktop"
                 value={currentSource || ""}
@@ -660,7 +661,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="applied_date">Applied Date</Label>
+              <Label htmlFor="applied_date"><T>Applied Date</T></Label>
               <Input
                 id="applied_date"
                 type="date"
@@ -685,7 +686,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
             onToggle={() => toggleSection("tracking")}
           >
             <div className="space-y-2 md:hidden">
-              <Label htmlFor="source">Source</Label>
+              <Label htmlFor="source"><T>Source</T></Label>
               <FormSelect
                 id="source"
                 value={currentSource || ""}
@@ -699,7 +700,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* Provider */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="ats_provider">Application Portal</Label>
+              <Label htmlFor="ats_provider"><T>Application Portal</T></Label>
               <FormSelect
                 id="ats_provider"
                 value={currentProvider || ""}
@@ -717,7 +718,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* Company tier + Glassdoor rating */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="company_tier">Company Tier <span className="text-muted-foreground text-xs">(optional)</span></Label>
+              <Label htmlFor="company_tier"><T>Company Tier</T> <span className="text-muted-foreground text-xs"><T>(optional)</T></span></Label>
               <FormSelect
                 id="company_tier"
                 value={currentTier || ""}
@@ -733,7 +734,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="glassdoor_rating">
-                  Glassdoor Rating <span className="text-muted-foreground text-xs">(optional)</span>
+                  <T>Glassdoor Rating</T> <span className="text-muted-foreground text-xs"><T>(optional)</T></span>
                 </Label>
                 {watchedCompany && (
                   <a
@@ -742,7 +743,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline ${styles.ratingSearch}`}
                   >
-                    Search <ExternalLink className="h-2.5 w-2.5" />
+                    <T>Search</T> <ExternalLink className="h-2.5 w-2.5" />
                   </a>
                 )}
               </div>
@@ -760,7 +761,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
                   if (!isNaN(v)) setGlassdoorRating(Math.min(5, Math.max(1, Math.round(v * 10) / 10)));
                 }}
               />
-              <p className="text-[11px] text-muted-foreground">1.0 – 5.0 · your own assessment or from Glassdoor</p>
+              <p className="text-[11px] text-muted-foreground"><T>1.0 – 5.0 · your own assessment or from Glassdoor</T></p>
             </div>
           </div>
 
@@ -771,7 +772,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               {...register("requires_sponsorship")}
               className="rounded border-border h-4 w-4"
             />
-            <span className="text-sm text-foreground">This role requires visa sponsorship (H-1B / OPT / EAD)</span>
+            <span className="text-sm text-foreground"><T>This role requires visa sponsorship (H-1B / OPT / EAD)</T></span>
           </label>
           </OptionalSection>
 
@@ -786,7 +787,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* Job ID & URL */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="job_id">Job ID</Label>
+              <Label htmlFor="job_id"><T>Job ID</T></Label>
               <Input
                 id="job_id"
                 placeholder="e.g., JOB-12345"
@@ -796,7 +797,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               {errors.job_id && <p className="text-sm text-destructive">{errors.job_id.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="job_url">Job URL</Label>
+              <Label htmlFor="job_url"><T>Job URL</T></Label>
               <Input
                 id="job_url"
                 type="url"
@@ -817,7 +818,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* Salary & Location */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="salary_range">Salary Range</Label>
+              <Label htmlFor="salary_range"><T>Salary Range</T></Label>
               <Input
                 id="salary_range"
                 placeholder="e.g., $100k - $150k"
@@ -827,7 +828,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               {errors.salary_range && <p className="text-sm text-destructive">{errors.salary_range.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="location">Location</Label>
+              <Label htmlFor="location"><T>Location</T></Label>
               <Input
                 id="location"
                 placeholder="e.g., Remote, New York, NY"
@@ -849,7 +850,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
 
           {/* Notes */}
           <div className="space-y-2">
-            <Label htmlFor="notes">Notes</Label>
+            <Label htmlFor="notes"><T>Notes</T></Label>
             <Textarea
               id="notes"
               rows={6}
@@ -864,9 +865,9 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* Job Description */}
           <div className="space-y-2">
             <Label htmlFor="job_description">
-              Job Description
+              <T>Job Description</T>
               <span className={`ml-1.5 text-xs text-[#55433d]/50 font-normal ${styles.helperText}`}>
-                (paste the full JD — powers ATS scan &amp; NESTAi tailoring)
+                <T>(paste the full JD — powers ATS scan &amp; NESTAi tailoring)</T>
               </span>
             </Label>
             <Textarea
@@ -900,14 +901,14 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
           {/* File Uploads */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Resume (PDF or DOCX)</Label>
+              <Label><T>Resume (PDF or DOCX)</T></Label>
               <div className="flex items-center gap-2">
                 <label className="min-w-0 flex-1 cursor-pointer">
                   <div className="application-upload-zone flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-[#dbc1b9]/50 rounded-lg hover:border-[#99462a]/40 hover:bg-[#99462a]/5 transition-colors">
                     {resumeUploading ? (
                       <>
                         <Loader2 className="h-4 w-4 text-[#99462a] animate-spin" />
-                        <span className="text-sm text-[#55433d]/70">Uploading…</span>
+                        <span className="text-sm text-[#55433d]/70"><T>Uploading…</T></span>
                       </>
                     ) : resumeUpload ? (
                       <>
@@ -917,17 +918,17 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
                     ) : existingResume ? (
                       <>
                         <FileText className="h-4 w-4 text-[#55433d]/60" />
-                        <span className="text-sm truncate">{existingResume.original_name ?? "resume"} · click to replace</span>
+                        <span className="text-sm truncate">{existingResume.original_name ?? "resume"} <T>· click to replace</T></span>
                       </>
                     ) : (!isNewApp && application?.resume_path) ? (
                       <>
                         <FileText className="h-4 w-4 text-[#55433d]/60" />
-                        <span className="text-sm truncate">{application.resume_path.split("/").pop() ?? "resume"} · click to replace</span>
+                        <span className="text-sm truncate">{application.resume_path.split("/").pop() ?? "resume"} <T>· click to replace</T></span>
                       </>
                     ) : (
                       <>
                         <Upload className="h-4 w-4 text-[#55433d]/50" />
-                        <span className="text-sm text-[#55433d]/50">Choose file</span>
+                        <span className="text-sm text-[#55433d]/50"><T>Choose file</T></span>
                       </>
                     )}
                   </div>
@@ -955,14 +956,14 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
             </div>
 
             <div className="space-y-2">
-              <Label>Cover Letter (PDF or DOCX)</Label>
+              <Label><T>Cover Letter (PDF or DOCX)</T></Label>
               <div className="flex items-center gap-2">
                 <label className="min-w-0 flex-1 cursor-pointer">
                   <div className="application-upload-zone flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-[#dbc1b9]/50 rounded-lg hover:border-[#99462a]/40 hover:bg-[#99462a]/5 transition-colors">
                     {coverLetterUploading ? (
                       <>
                         <Loader2 className="h-4 w-4 text-[#99462a] animate-spin" />
-                        <span className="text-sm text-[#55433d]/70">Uploading…</span>
+                        <span className="text-sm text-[#55433d]/70"><T>Uploading…</T></span>
                       </>
                     ) : coverLetterUpload ? (
                       <>
@@ -972,17 +973,17 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
                     ) : existingCoverLetter ? (
                       <>
                         <FileText className="h-4 w-4 text-[#55433d]/60" />
-                        <span className="text-sm truncate">{existingCoverLetter.original_name ?? "cover_letter"} · click to replace</span>
+                        <span className="text-sm truncate">{existingCoverLetter.original_name ?? "cover_letter"} <T>· click to replace</T></span>
                       </>
                     ) : (!isNewApp && application?.cover_letter_path) ? (
                       <>
                         <FileText className="h-4 w-4 text-[#55433d]/60" />
-                        <span className="text-sm truncate">{application.cover_letter_path.split("/").pop() ?? "cover_letter"} · click to replace</span>
+                        <span className="text-sm truncate">{application.cover_letter_path.split("/").pop() ?? "cover_letter"} <T>· click to replace</T></span>
                       </>
                     ) : (
                       <>
                         <Upload className="h-4 w-4 text-[#55433d]/50" />
-                        <span className="text-sm text-[#55433d]/50">Choose file</span>
+                        <span className="text-sm text-[#55433d]/50"><T>Choose file</T></span>
                       </>
                     )}
                   </div>
@@ -1018,7 +1019,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
               variant="outline"
               onClick={() => router.back()}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={isSubmitting || resumeUploading || coverLetterUploading}>
               {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -1045,7 +1046,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
             <div className="flex items-center justify-between px-5 py-4 border-b">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[#99462a]" />
-                <span className="font-semibold text-sm">Import from job posting</span>
+                <span className="font-semibold text-sm"><T>Import from job posting</T></span>
               </div>
               <button
                 type="button"
@@ -1072,13 +1073,13 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
                   onClick={() => { setParseTab("text"); setParseError(null); }}
                   className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold transition-colors ${parseTab === "text" ? "bg-[#99462a] text-white" : "text-muted-foreground hover:text-foreground"}`}
                 >
-                  <AlignLeft className="h-3.5 w-3.5" /> Paste text
+                  <AlignLeft className="h-3.5 w-3.5" /> <T>Paste text</T>
                 </button>
               </div>
 
               {parseTab === "url" ? (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-muted-foreground">Job posting URL</label>
+                  <label className="text-xs font-semibold text-muted-foreground"><T>Job posting URL</T></label>
                   <input
                     type="url"
                     autoComplete="off"
@@ -1087,11 +1088,11 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
                     placeholder="https://example.com/jobs/senior-engineer"
                     className="w-full rounded-lg border border-[#dbc1b9]/50 bg-[#f4f3f1] px-3 py-2.5 text-[16px] sm:text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-[#99462a]/40"
                   />
-                  <p className="text-[11px] text-muted-foreground">Works for most public job pages. LinkedIn and Indeed may block auto-fetch — use Paste text instead.</p>
+                  <p className="text-[11px] text-muted-foreground"><T>Works for most public job pages. LinkedIn and Indeed may block auto-fetch — use Paste text instead.</T></p>
                 </div>
               ) : (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-muted-foreground">Job description text</label>
+                  <label className="text-xs font-semibold text-muted-foreground"><T>Job description text</T></label>
                   <textarea
                     value={parseText}
                     autoComplete="off"
@@ -1111,7 +1112,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
 
               <div className="flex justify-end gap-2 pt-1">
                 <Button type="button" variant="outline" size="sm" onClick={() => setParseModalOpen(false)}>
-                  Cancel
+                  <T>Cancel</T>
                 </Button>
                 <Button
                   type="button"
@@ -1119,7 +1120,7 @@ export function ApplicationForm({ application, userId, initialDocuments }: Appli
                   disabled={parsing || (parseTab === "url" ? !parseUrl.trim() : parseText.trim().length < 50)}
                   onClick={handleParse}
                 >
-                  {parsing ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />Extracting…</> : <><Sparkles className="mr-1.5 h-3.5 w-3.5" />Import fields</>}
+                  {parsing ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /><T>Extracting…</T></> : <><Sparkles className="mr-1.5 h-3.5 w-3.5" /><T>Import fields</T></>}
                 </Button>
               </div>
             </div>

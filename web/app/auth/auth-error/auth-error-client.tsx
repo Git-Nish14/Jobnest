@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -94,7 +95,7 @@ export function AuthErrorClient({ message, isOAuthError, provider }: AuthErrorCl
                   {retryLoading === "google"
                     ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                     : <GoogleIcon />}
-                  Continue with Google
+                  <T>Continue with Google</T>
                 </button>
               )}
               {(provider === "github" || !provider) && (
@@ -107,7 +108,7 @@ export function AuthErrorClient({ message, isOAuthError, provider }: AuthErrorCl
                   {retryLoading === "github"
                     ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                     : <GitHubIcon />}
-                  Continue with GitHub
+                  <T>Continue with GitHub</T>
                 </button>
               )}
               <div className="relative my-2">
@@ -115,7 +116,7 @@ export function AuthErrorClient({ message, isOAuthError, provider }: AuthErrorCl
                   <div className="w-full atelier-divider-line" />
                 </div>
                 <div className="relative flex justify-center">
-                  <span className="atelier-divider-label">or</span>
+                  <span className="atelier-divider-label"><T>or</T></span>
                 </div>
               </div>
             </>

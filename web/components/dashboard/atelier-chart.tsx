@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { T } from "@/components/locale-provider";
+import { useState, useEffect, useRef, useId } from "react";
 import type { DailyTrend, WeeklyTrend, MonthlyTrend } from "@/types";
 
 interface AtelierChartProps {
@@ -27,6 +28,7 @@ function getLabel(gran: Granularity, item: DailyTrend | WeeklyTrend | MonthlyTre
 }
 
 export function AtelierChart({ dailyData, weeklyData, monthlyData }: AtelierChartProps) {
+  const chartId = useId();
   const [gran, setGran]     = useState<Granularity>("W");
   const [window_, setWindow] = useState<number>(8);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
@@ -69,7 +71,7 @@ export function AtelierChart({ dailyData, weeklyData, monthlyData }: AtelierChar
     <div className="db-panel h-full flex flex-col">
       {/* Header — stacks vertically on mobile, row on sm+ */}
       <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center mb-6 sm:mb-8">
-        <h2 className="db-panel-title leading-tight">Application Velocity</h2>
+        <h2 className="db-panel-title leading-tight"><T>Application Velocity</T></h2>
         <div className="flex items-center gap-1 flex-wrap">
           {/* Granularity toggle: D / W / M */}
           <div className="flex items-center gap-0.5 rounded-full bg-muted p-0.5 mr-1">
@@ -78,6 +80,8 @@ export function AtelierChart({ dailyData, weeklyData, monthlyData }: AtelierChar
                 key={g}
                 type="button"
                 onClick={() => switchGran(g)}
+                aria-pressed={gran === g}
+                aria-label={g === "D" ? "Daily applications" : g === "W" ? "Weekly applications" : "Monthly applications"}
                 className={
                   gran === g
                     ? "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#99462a] text-white dark:bg-[#ccff00] dark:text-black transition-colors"
@@ -94,6 +98,7 @@ export function AtelierChart({ dailyData, weeklyData, monthlyData }: AtelierChar
               key={count}
               type="button"
               onClick={() => setWindow(count)}
+              aria-pressed={window_ === count}
               className={
                 window_ === count
                   ? "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-foreground/10 text-foreground transition-colors"
@@ -114,26 +119,39 @@ export function AtelierChart({ dailyData, weeklyData, monthlyData }: AtelierChar
               const isHighlight = i === peakIdx && item.count > 0;
               const isActive = activeIdx === i;
               return (
-                <div
+                <button
                   key={i}
+                  type="button"
                   className="flex-1 relative group cursor-pointer"
+                  aria-label={`${getLabel(gran, item)}: ${item.count} applications`}
+                  aria-describedby={isActive ? `${chartId}-${i}` : undefined}
+                  onFocus={() => setActiveIdx(i)}
+                  onBlur={() => setActiveIdx(null)}
+                  onMouseEnter={() => setActiveIdx(i)}
+                  onMouseLeave={() => setActiveIdx(null)}
+                  onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); setActiveIdx(null); } }}
                   onClick={() => setActiveIdx(isActive ? null : i)}
                 >
-                  <div className={`absolute -top-7 left-1/2 -translate-x-1/2 transition-opacity bg-foreground text-background text-[10px] px-2 py-1 rounded whitespace-nowrap pointer-events-none z-10 ${
-                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                  }`}>
+                  <span id={`${chartId}-${i}`} role="tooltip" hidden={!isActive} className="absolute bottom-full left-1/2 -translate-x-1/2 bg-foreground text-background text-[10px] px-2 py-1 rounded whitespace-nowrap z-10">
                     {item.count} app{item.count !== 1 ? "s" : ""}
-                  </div>
+                  </span>
                   <svg width="100%" height={barPx} aria-hidden="true" className="overflow-visible">
                     <rect
                       x="0" y="0" width="100%" height={barPx} rx="4"
                       className={isHighlight ? "fill-[#99462a] dark:fill-[#ccff00]" : "fill-[#dbc1b9] dark:fill-white/20"}
                     />
                   </svg>
-                </div>
+                </button>
               );
             })}
           </div>
+          <details className="mt-4 text-sm">
+            <summary className="cursor-pointer"><T>View chart data</T></summary>
+            <table className="mt-2 w-full text-left"><caption className="sr-only">Application velocity data</caption>
+              <thead><tr><th scope="col"><T>Period</T></th><th scope="col"><T>Applications</T></th></tr></thead>
+              <tbody>{visible.map((item, i) => <tr key={i}><th scope="row">{getLabel(gran, item)}</th><td>{item.count}</td></tr>)}</tbody>
+            </table>
+          </details>
 
           <div className="flex justify-between mt-3 px-1">
             {visible.map((item, i) => (

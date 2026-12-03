@@ -23,7 +23,7 @@ const publicRoutes = new Set([
 // Use exact strings or explicit trailing slashes — never bare prefixes that
 // could accidentally match unrelated routes (e.g. "/api/contact" would also
 // match a hypothetical "/api/contact-admin").
-const publicApiRoutes = new Set(["/api/contact", "/api/health", "/api/referrals"]);
+const publicApiRoutes = new Set(["/api/contact", "/api/health", "/api/referrals", "/api/pricing-experiment"]);
 const publicApiPrefixes = ["/api/auth/", "/api/documents/shared/", "/api/cron/"];
 
 // These handlers own their authentication: OAuth/MCP use bearer tokens or

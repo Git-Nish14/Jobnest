@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useWatch, useForm } from "react-hook-form";
@@ -186,7 +187,7 @@ export function ContactForm({ applicationId, contact, onSuccess }: ContactFormPr
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="title">Title</Label>
+              <Label htmlFor="title"><T>Title</T></Label>
               <Input
                 id="title"
                 placeholder="Recruiter, Hiring Manager..."
@@ -201,7 +202,7 @@ export function ContactForm({ applicationId, contact, onSuccess }: ContactFormPr
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="company">Company</Label>
+              <Label htmlFor="company"><T>Company</T></Label>
               <Input
                 id="company"
                 placeholder="Acme Corp"
@@ -229,7 +230,7 @@ export function ContactForm({ applicationId, contact, onSuccess }: ContactFormPr
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email"><T>Email</T></Label>
               <Input
                 id="email"
                 type="email"
@@ -258,7 +259,7 @@ export function ContactForm({ applicationId, contact, onSuccess }: ContactFormPr
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="linkedin_url">LinkedIn Profile</Label>
+            <Label htmlFor="linkedin_url"><T>LinkedIn Profile</T></Label>
             <Input
               id="linkedin_url"
               type="url"
@@ -272,7 +273,7 @@ export function ContactForm({ applicationId, contact, onSuccess }: ContactFormPr
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="notes">Notes</Label>
+            <Label htmlFor="notes"><T>Notes</T></Label>
             <Textarea
               id="notes"
               placeholder="How did you meet? Important details..."
@@ -318,11 +319,11 @@ export function ContactForm({ applicationId, contact, onSuccess }: ContactFormPr
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {contact ? "Update" : "Add"} Contact
+              {contact ? "Update" : "Add"} <T>Contact</T>
             </Button>
           </div>
         </form>

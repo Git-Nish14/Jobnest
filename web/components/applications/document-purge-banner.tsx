@@ -1,4 +1,5 @@
 "use client";
+import { preferredLocale } from "@/lib/i18n";
 
 import { useState } from "react";
 import { Trash2, Archive, BookOpen, X } from "lucide-react";
@@ -16,7 +17,7 @@ export function DocumentPurgeBanner({ applicationId, daysLeft, purgeAt }: Props)
 
   if (dismissed) return null;
 
-  const purgeDate = new Date(purgeAt).toLocaleDateString("en-US", {
+  const purgeDate = new Date(purgeAt).toLocaleDateString(preferredLocale(), {
     month: "short", day: "numeric", year: "numeric",
   });
 

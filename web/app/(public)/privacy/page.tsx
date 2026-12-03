@@ -30,7 +30,7 @@ function Section({ title, id, children }: { title: string; id?: string; children
 
 function DataTable({ rows }: { rows: [string, string, string][] }) {
   return (
-    <div className="overflow-x-auto">
+    <div lang="en" className="overflow-x-auto">
       <table className="w-full text-sm border-collapse mt-3">
         <thead>
           <tr className="bg-[#f4f3f1]">
@@ -264,8 +264,10 @@ export default function PrivacyPage() {
 
             <Section title="9. Cookies & Local Storage">
               <p>
-                We use only <strong className="text-[#1a1c1b]">essential</strong> cookies — no tracking,
-                analytics, or advertising cookies. See our full{" "}
+                We use cookies for authentication, preferences and referral attribution. We do not use
+                advertising or cross-site tracking cookies. Optional first-party pricing measurement requires
+                Accept all consent. It records a random visitor identifier, assigned copy variant, impressions,
+                checkout starts and first paid conversions. See our full{" "}
                 <Link href="/cookies" className="text-[#99462a] hover:underline font-medium">Cookie Policy</Link>{" "}
                 for a cookie-by-cookie breakdown. Your cookie consent choice is stored in{" "}
                 <code className="text-xs font-mono bg-[#f4f3f1] px-1 py-0.5 rounded">localStorage</code> under

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef, useEffect, useCallback } from "react";
 import {
   Send, Sparkles, Loader2, Trash2, Plus, PanelLeftClose, PanelLeft,
@@ -13,6 +14,7 @@ import { SaveDraftTemplateButton } from "@/components/nestai/SaveDraftTemplateBu
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { fetchWithRetry } from "@/lib/utils/fetch-retry";
+import { parseFollowUps } from "@/lib/features/chat-follow-ups";
 import { formatTime } from "@/lib/utils/date";
 import { createClient } from "@/lib/supabase/client";
 
@@ -53,24 +55,7 @@ interface AttachedFile {
 
 const MAX_REQUESTS = 5;
 const WINDOW_MS = 60_000;
-const FOLLOW_UPS_MARKER = "\nFOLLOW_UPS:";
-
-// Module-level constant — not inside the component so it isn't recreated on every render
 const IMAGE_EXTS = new Set(["jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "avif", "bmp", "tiff"]);
-
-function parseFollowUps(fullText: string): { content: string; suggestions: string[] } {
-  const idx = fullText.lastIndexOf(FOLLOW_UPS_MARKER);
-  if (idx === -1) return { content: fullText, suggestions: [] };
-  const content = fullText.slice(0, idx).trimEnd();
-  const suggestionsLine = fullText.slice(idx + FOLLOW_UPS_MARKER.length).trim();
-  const suggestions = suggestionsLine
-    .split("|")
-    .map((s) => s.replace(/^\[|\]$/g, "").trim())
-    .filter(Boolean)
-    .slice(0, 3);
-  return { content, suggestions };
-}
-
 const SUGGESTED_PROMPTS = [
   { icon: TrendingUp, label: "Application stats", prompt: "How many applications have I submitted this month?" },
   { icon: Target, label: "Success rate", prompt: "What's my overall application success rate?" },
@@ -483,7 +468,7 @@ function ChatAttachmentPreview({
                 <polyline points="15 3 21 3 21 9"/>
                 <line x1="10" y1="14" x2="21" y2="3"/>
               </svg>
-              Open in browser
+              <T>Open in browser</T>
             </a>
           )}
         </div>
@@ -530,7 +515,7 @@ function ChatAttachmentPreview({
                   <polyline points="7 10 12 15 17 10"/>
                   <line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
-                <span className="sr-only">Download</span>
+                <span className="sr-only"><T>Download</T></span>
               </a>
             )}
             {signedUrl && (
@@ -547,7 +532,7 @@ function ChatAttachmentPreview({
                   <polyline points="15 3 21 3 21 9"/>
                   <line x1="10" y1="14" x2="21" y2="3"/>
                 </svg>
-                <span className="sr-only">Open in new tab</span>
+                <span className="sr-only"><T>Open in new tab</T></span>
               </a>
             )}
             <button
@@ -656,6 +641,7 @@ export function buildEmailPrompt(
 }
 
 export default function NestAiPage() {
+  const mobileActionsTrigger = useRef<HTMLButtonElement>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -1408,7 +1394,7 @@ export default function NestAiPage() {
               title="Interview Prep — generate tailored STAR questions for an upcoming interview"
               className="hidden sm:flex items-center gap-1.5 h-8 px-3 text-xs text-[#55433d] hover:text-[#1a1c1b] hover:bg-[#f4f3f1] rounded-full transition-colors"
             >
-              <Target className="h-3.5 w-3.5" /> Prep
+              <Target className="h-3.5 w-3.5" /> <T>Prep</T>
             </button>
             <button
               type="button"
@@ -1433,7 +1419,7 @@ export default function NestAiPage() {
                 title="Export this chat as PDF"
                 className="hidden sm:flex items-center gap-1.5 h-8 px-3 text-xs text-[#55433d] hover:text-[#1a1c1b] hover:bg-[#f4f3f1] rounded-full transition-colors"
               >
-                <FileDown className="h-3.5 w-3.5" /> Export
+                <FileDown className="h-3.5 w-3.5" /> <T>Export</T>
               </a>
             )}
             {messages.length > 0 && (
@@ -1442,7 +1428,7 @@ export default function NestAiPage() {
                 onClick={startNewChat}
                 className="hidden sm:flex items-center gap-1.5 h-8 px-3 text-xs text-[#55433d] hover:text-[#1a1c1b] hover:bg-[#f4f3f1] rounded-full transition-colors"
               >
-                <Plus className="h-3.5 w-3.5" /> New chat
+                <Plus className="h-3.5 w-3.5" /> <T>New chat</T>
               </button>
             )}
 
@@ -1450,6 +1436,7 @@ export default function NestAiPage() {
             <button
               type="button"
               onClick={() => setMobileActionsOpen(true)}
+              ref={mobileActionsTrigger}
               aria-label="More actions"
               className="sm:hidden min-h-11 min-w-11 flex items-center justify-center rounded-full hover:bg-[#f4f3f1] dark:hover:bg-white/8 transition-colors"
             >
@@ -1457,26 +1444,11 @@ export default function NestAiPage() {
             </button>
           </div>
 
-          {/* ── Mobile actions bottom sheet (custom — avoids Dialog transform conflicts) */}
-          {mobileActionsOpen && (
-            <div
-              className="sm:hidden"
-              onKeyDown={(e) => { if (e.key === "Escape") setMobileActionsOpen(false); }}
-            >
-              {/* Scrim */}
-              <div
-                className="app-overlay fixed inset-0 z-50 bg-black/40"
-                onClick={() => setMobileActionsOpen(false)}
-                aria-hidden="true"
-              />
-              {/* Sheet — autoFocus so Escape key is captured immediately */}
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label="NESTAi Actions"
-                tabIndex={-1}
-                className="fixed inset-x-0 bottom-0 z-50 rounded-t-2xl bg-[#faf9f7] dark:bg-[#0f0f0f] border-t border-[#dbc1b9]/30 dark:border-white/8 shadow-2xl animate-in slide-in-from-bottom duration-300 pb-safe outline-none"
-              >
+          <Dialog open={mobileActionsOpen} onOpenChange={setMobileActionsOpen}>
+            <DialogContent placement="bottom" className="p-0 pb-safe sm:hidden" aria-label="NESTAi Actions"
+              onCloseAutoFocus={event => { event.preventDefault(); mobileActionsTrigger.current?.focus(); }}>
+              <DialogTitle className="sr-only">NESTAi Actions</DialogTitle>
+              <DialogDescription className="sr-only">Choose an action for this conversation.</DialogDescription>
                 {/* Handle bar */}
                 <div className="flex justify-center pt-3 pb-1">
                   <div className="w-10 h-1 rounded-full bg-[#dbc1b9] dark:bg-white/20" />
@@ -1492,7 +1464,7 @@ export default function NestAiPage() {
                   >
                     <Target className="h-5 w-5 text-[#99462a] dark:text-[#ccff00] shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-[#1a1c1b] dark:text-white">Interview Prep</p>
+                      <p className="text-sm font-medium text-[#1a1c1b] dark:text-white"><T>Interview Prep</T></p>
                       <p className="text-xs text-[#88726c] dark:text-white/40">Generate tailored STAR questions</p>
                     </div>
                   </button>
@@ -1546,9 +1518,9 @@ export default function NestAiPage() {
                     </button>
                   )}
                 </div>
-              </div>
-            </div>
-          )}
+
+            </DialogContent>
+          </Dialog>
         </div>
 
         <div className="flex-1 overflow-y-auto overflow-x-hidden pb-52 md:pb-0">
@@ -1619,7 +1591,7 @@ export default function NestAiPage() {
                           />
                           <div className="flex justify-end gap-2">
                             <Button size="sm" variant="ghost" onClick={() => { setEditingMessageId(null); setEditInput(""); setEditingAttachment(undefined); }}>
-                              Cancel
+                              <T>Cancel</T>
                             </Button>
                             <Button size="sm" onClick={() => handleEditSubmit(msg.id)} disabled={!editInput.trim() || isLoading}>
                               Send
@@ -1795,6 +1767,7 @@ export default function NestAiPage() {
                     value={input}
                     onChange={autoResize}
                     onKeyDown={handleKeyDown}
+                    aria-label="Message to NESTAi"
                     placeholder="Ask NESTAi anything..."
                     rows={1}
                     disabled={isLoading}
@@ -1853,7 +1826,7 @@ export default function NestAiPage() {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Target className="h-4 w-4 text-[#99462a]" />
-            Interview Prep
+            <T>Interview Prep</T>
           </DialogTitle>
           <DialogDescription>
             Pick an application to prep for. NESTAi will generate tailored STAR questions and evaluate your answers.
@@ -1895,7 +1868,7 @@ export default function NestAiPage() {
         )}
 
         <div className="flex justify-end gap-2 pt-2">
-          <Button variant="outline" size="sm" onClick={() => setPrepModalOpen(false)}>Cancel</Button>
+          <Button variant="outline" size="sm" onClick={() => setPrepModalOpen(false)}><T>Cancel</T></Button>
           <Button
             size="sm"
             disabled={!prepSelectedId}
@@ -1958,7 +1931,7 @@ export default function NestAiPage() {
           {/* Contact selector */}
           <div className="space-y-1.5">
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
-              Contact <span className="normal-case font-normal">(optional)</span>
+              <T>Contact</T> <span className="normal-case font-normal"><T>(optional)</T></span>
             </p>
             {emailModalOpen && !emailFetched ? (
               <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
@@ -2008,7 +1981,7 @@ export default function NestAiPage() {
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <Button variant="outline" size="sm" onClick={() => setEmailModalOpen(false)}>Cancel</Button>
+          <Button variant="outline" size="sm" onClick={() => setEmailModalOpen(false)}><T>Cancel</T></Button>
           <Button
             size="sm"
             onClick={() => {
@@ -2054,15 +2027,15 @@ export default function NestAiPage() {
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Resume</p>
             {nestatsModalOpen && !nestatsFetched ? (
               <div className="flex items-center justify-center py-6 text-muted-foreground gap-2 text-sm">
-                <Loader2 className="h-4 w-4 animate-spin" /> Loading documents…
+                <Loader2 className="h-4 w-4 animate-spin" /> <T>Loading documents…</T>
               </div>
             ) : nestatsDocs.length === 0 ? (
               <div className="rounded-xl border-2 border-dashed border-border/50 p-6 text-center space-y-2">
                 <FileText className="h-7 w-7 text-muted-foreground/40 mx-auto" />
-                <p className="text-sm font-medium text-foreground">No documents found</p>
+                <p className="text-sm font-medium text-foreground"><T>No documents found</T></p>
                 <p className="text-xs text-muted-foreground">
                   Upload your resume in the{" "}
-                  <a href="/documents" className="text-[#99462a] hover:underline font-medium">Document Library</a>
+                  <a href="/documents" className="text-[#99462a] hover:underline font-medium"><T>Document Library</T></a>
                   {" "}then come back here.
                 </p>
               </div>
@@ -2119,7 +2092,7 @@ export default function NestAiPage() {
           {/* Optional JD */}
           <div className="space-y-1.5">
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
-              Job description <span className="normal-case font-normal">(optional — improves analysis)</span>
+              <T>Job description</T> <span className="normal-case font-normal">(optional — improves analysis)</span>
             </p>
             <textarea
               rows={3}
@@ -2160,7 +2133,7 @@ export default function NestAiPage() {
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <Button variant="outline" size="sm" onClick={() => setNestatsModalOpen(false)}>Cancel</Button>
+          <Button variant="outline" size="sm" onClick={() => setNestatsModalOpen(false)}><T>Cancel</T></Button>
           <Button
             size="sm"
             disabled={!nestatsDocId || nestatsRunning || nestatsDocs.length === 0}
@@ -2308,13 +2281,13 @@ export default function NestAiPage() {
             variant="outline"
             onClick={() => setDeleteDialogSession(null)}
           >
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button
             variant="destructive"
             onClick={() => deleteDialogSession && deleteSession(deleteDialogSession.id)}
           >
-            Delete
+            <T>Delete</T>
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -2426,7 +2399,7 @@ function SessionRow({
                   className="w-full px-3 py-1.5 text-xs text-left hover:bg-destructive/10 flex items-center gap-2 text-destructive transition-colors"
                   onClick={(e) => { e.stopPropagation(); onRequestDelete(session.id, session.title); }}
                 >
-                  <Trash2 className="h-3.5 w-3.5" /> Delete
+                  <Trash2 className="h-3.5 w-3.5" /> <T>Delete</T>
                 </button>
               </div>
             )}

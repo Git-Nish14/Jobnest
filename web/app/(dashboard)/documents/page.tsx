@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -172,7 +173,7 @@ export default function DocumentLibraryPage() {
 
         <div className="db-page-header">
           <div>
-            <h1 className="db-page-title">Document Library</h1>
+            <h1 className="db-page-title"><T>Document Library</T></h1>
             <p className="db-page-subtitle">
               Resumes, cover letters, and all application documents in one place.
             </p>
@@ -235,7 +236,7 @@ export default function DocumentLibraryPage() {
             />
             <Button onClick={handleImport} disabled={importing} size="sm" className="gap-1.5 shrink-0">
               {importing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Link2 className="h-3.5 w-3.5" />}
-              Import
+              <T>Import</T>
             </Button>
           </div>
 
@@ -293,7 +294,7 @@ export default function DocumentLibraryPage() {
       {loading && (
         <div className="flex items-center justify-center py-20 text-muted-foreground">
           <Loader2 className="h-5 w-5 animate-spin mr-2" />
-          Loading documents…
+          <T>Loading documents…</T>
         </div>
       )}
 
@@ -464,7 +465,7 @@ function ShareDialogInline({ docId, onClose }: { docId: string; onClose: () => v
   return (
     <Dialog open onOpenChange={onClose}>
       <DialogContent aria-describedby={undefined} className="w-[95vw] max-w-md p-5">
-        <DialogHeader><DialogTitle>Share Document</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle><T>Share Document</T></DialogTitle></DialogHeader>
         <div className="space-y-4">
           <div className="flex gap-2 flex-wrap">
             {(["1d", "7d", "30d"] as const).map((e) => (
@@ -479,7 +480,7 @@ function ShareDialogInline({ docId, onClose }: { docId: string; onClose: () => v
           </div>
           <Button onClick={create} disabled={loading} className="w-full gap-2">
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />}
-            Generate link
+            <T>Generate link</T>
           </Button>
           {url && (
             <div className="flex gap-2 items-center rounded-lg bg-muted px-3 py-2">

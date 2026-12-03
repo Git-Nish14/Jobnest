@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Plus, FileText, Sparkles, Bell, BrainCircuit } from "lucide-react";
@@ -145,7 +146,7 @@ export default async function ApplicationsPage({ searchParams }: PageProps) {
               Try adjusting your search or clearing the filters to see all applications.
             </p>
             <Link href="/applications" className="db-btn-page-primary mt-6">
-              Clear filters
+              <T>Clear filters</T>
             </Link>
           </div>
         ) : (
@@ -164,7 +165,7 @@ export default async function ApplicationsPage({ searchParams }: PageProps) {
               </p>
               <Link href="/applications/new" className="db-btn-page-primary mt-6 inline-flex">
                 <Plus className="h-4 w-4" />
-                Add your first application
+                <T>Add your first application</T>
               </Link>
             </div>
 

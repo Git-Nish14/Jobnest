@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { getReminders, getDueReminders } from "@/services";
 import { RemindersRealtimeProvider, ReminderForm, ReminderBulkActions, PushNotificationSubscriber } from "@/components/reminders";
 
@@ -26,7 +27,7 @@ export default async function RemindersPage() {
       {/* ── Header ── */}
       <header className="db-page-header">
         <div>
-          <h1 className="db-page-title">Reminders</h1>
+          <h1 className="db-page-title"><T>Reminders</T></h1>
           <p className="db-page-subtitle">
             Stay on top of your follow-ups and deadlines with thoughtful precision.
           </p>

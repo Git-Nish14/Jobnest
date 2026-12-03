@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -170,7 +171,7 @@ export function ReminderList({ reminders, showCompleted, onMutate }: ReminderLis
             <div
               aria-hidden
               data-swipe-backdrop={reminder.id}
-              className="absolute inset-0 flex items-center pl-5 gap-2 bg-[#006d34] rounded-xl"
+              className="pointer-events-none absolute inset-0 flex items-center pl-5 gap-2 bg-[#006d34] rounded-xl"
               style={{ opacity: 0 }}
             >
               <CheckCircle2 className="h-5 w-5 text-white shrink-0" />
@@ -187,7 +188,7 @@ export function ReminderList({ reminders, showCompleted, onMutate }: ReminderLis
           {/* Card — translated via DOM ref, CSS transition re-added on release */}
           <div
             data-swipe-card={reminder.id}
-            className={`flex items-start gap-3 p-4 rounded-xl transition-colors select-none ${
+            className={`relative flex items-start gap-3 p-4 rounded-xl transition-colors select-none ${
               showCompleted
                 ? "bg-[#f4f3f1]/60 opacity-60"
                 : "bg-[#f4f3f1] hover:bg-[#e9e8e6]"
@@ -248,7 +249,7 @@ export function ReminderList({ reminders, showCompleted, onMutate }: ReminderLis
                         className="text-[#ba1a1a] font-semibold"
                       >
                         <Trash2 className="h-4 w-4 mr-2" />
-                        Confirm delete
+                        <T>Confirm delete</T>
                       </DropdownMenuItem>
                     ) : (
                       <DropdownMenuItem

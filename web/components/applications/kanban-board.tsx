@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -234,14 +235,14 @@ function KanbanCard({ app, isDragging, neutralised, onStatusChange, onDragStart,
           position={app.position}
           onChange={onStatusChange}
         /></div>
-        <Link href={`/applications/${app.id}/edit`} className="inline-flex min-h-11 items-center text-xs font-semibold text-primary md:hidden">Edit application</Link>
+        <Link href={`/applications/${app.id}/edit`} className="inline-flex min-h-11 items-center text-xs font-semibold text-primary md:hidden"><T>Edit application</T></Link>
         <Link
           href={`/applications/${app.id}`}
           className="flex min-h-11 items-center gap-1 text-xs text-primary transition-opacity hover:underline dark:text-[#ccff00] md:min-h-0 sm:opacity-0 sm:group-hover:opacity-100 max-md:opacity-100"
           onClick={(e) => e.stopPropagation()}
         >
           <ExternalLink className="h-3 w-3" />
-          View
+          <T>View</T>
         </Link>
       </div>
     </div>

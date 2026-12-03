@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { InterviewCalendarButton } from "@/components/interviews/interview-calendar-button";
 import Link from "next/link";
 import { Calendar, Video, MapPin, Clock, User } from "lucide-react";
@@ -60,7 +61,7 @@ export default async function InterviewsPage() {
       {/* ── Header ── */}
       <header className="db-page-header">
         <div>
-          <h1 className="db-page-title">Interviews</h1>
+          <h1 className="db-page-title"><T>Interviews</T></h1>
           <p className="db-page-subtitle">
             Manage your upcoming and past interviews with clarity.
           </p>
@@ -72,7 +73,7 @@ export default async function InterviewsPage() {
         <div className="flex items-center gap-3 mb-5">
           <Calendar className="h-5 w-5 text-[#99462a]" />
           <h2 className="db-headline text-2xl font-semibold text-[#1a1c1b]">
-            Upcoming Interviews
+            <T>Upcoming Interviews</T>
           </h2>
           {upcoming.length > 0 && (
             <span className="text-sm text-[#55433d] font-medium">({upcoming.length})</span>
@@ -82,7 +83,7 @@ export default async function InterviewsPage() {
         {upcoming.length === 0 ? (
           <div className="db-content-card flex flex-col items-center py-16 text-center">
             <Calendar className="h-10 w-10 text-[#55433d]/30 mb-3" />
-            <p className="text-[#55433d] font-medium">No upcoming interviews scheduled</p>
+            <p className="text-[#55433d] font-medium"><T>No upcoming interviews scheduled</T></p>
             <p className="text-sm text-[#55433d]/60 mt-1">
               Add interviews from your application details page
             </p>
@@ -100,7 +101,7 @@ export default async function InterviewsPage() {
                       {interview.type}
                     </span>
                     <span className="text-xs text-[#55433d]/60 font-medium">
-                      Round {interview.round}
+                      <T>Round</T> {interview.round}
                     </span>
                   </div>
                   <p className="text-[#55433d] font-medium text-sm mb-3">
@@ -144,7 +145,7 @@ export default async function InterviewsPage() {
                     className="db-btn-page-primary shrink-0 self-start"
                   >
                     <Video className="h-4 w-4" />
-                    Join
+                    <T>Join</T>
                   </a>
                 )}
               </div>

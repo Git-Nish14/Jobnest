@@ -4,6 +4,8 @@ import { getSubscriptionPeriodEnd } from "@/lib/stripe-subscription";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendDunningEmail } from "@/lib/email/nodemailer";
 import type Stripe from "stripe";
+import { grantReferralRewards } from "@/lib/features/referral-rewards";
+import { z } from "zod";
 
 // App Router does NOT auto-parse the request body, so request.text() always
 // returns the raw bytes Stripe needs for signature verification — no extra config required.
@@ -30,6 +32,24 @@ export async function POST(request: NextRequest) {
 
   try {
     switch (event.type) {
+      case "invoice.payment_succeeded": {
+        const invoice = event.data.object as Stripe.Invoice;
+        if (invoice.status !== "paid" || invoice.amount_paid <= 0) break;
+        const stripe = getStripe();
+        await grantReferralRewards(stripe, invoice);
+        const reference = invoice.parent?.subscription_details?.subscription;
+        if (reference) {
+          const subscription = await stripe.subscriptions.retrieve(typeof reference === "string" ? reference : reference.id);
+          const { pricing_visitor: visitor, pricing_variant: variant } = subscription.metadata;
+          if (z.uuid().safeParse(visitor).success && (variant === "a" || variant === "b")) {
+            const result = await supabaseAdmin.from("pricing_experiment_events").upsert({
+              visitor_id: visitor, variant, event: "conversion", event_key: `pricing-cta-v1:conversion:${subscription.id}`,
+            }, { onConflict: "event_key", ignoreDuplicates: true });
+            if (result.error) throw new Error("Could not record pricing conversion.");
+          }
+        }
+        break;
+      }
       // ── Checkout completed ──────────────────────────────────────────────────
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Copy, Trash2, MoreVertical, Check, Eye, EyeOff } from "lucide-react";
@@ -83,7 +84,7 @@ function PreviewPanel({ template }: { template: EmailTemplate }) {
       {/* Rendered preview */}
       <div className="rounded-xl border border-[#dbc1b9]/40 bg-white dark:bg-[#1a1c1b] overflow-hidden">
         <div className="px-4 py-2.5 border-b border-[#dbc1b9]/20 bg-[#f4f3f1] dark:bg-[#0f0f0f]">
-          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#55433d]/50 mr-2">Subject</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#55433d]/50 mr-2"><T>Subject</T></span>
           <span className="text-sm font-medium text-[#1a1c1b] dark:text-white">{subject || "—"}</span>
         </div>
         <div className="px-4 py-3">
@@ -160,7 +161,7 @@ export function TemplateList({ templates }: TemplateListProps) {
               >
                 {previewId === template.id
                   ? <><EyeOff className="h-3.5 w-3.5" /> Hide</>
-                  : <><Eye className="h-3.5 w-3.5" /> Preview</>
+                  : <><Eye className="h-3.5 w-3.5" /> <T>Preview</T></>
                 }
               </button>
 
@@ -193,7 +194,7 @@ export function TemplateList({ templates }: TemplateListProps) {
                       className="text-[#ba1a1a] font-semibold"
                     >
                       <Trash2 className="h-4 w-4 mr-2" />
-                      Confirm delete
+                      <T>Confirm delete</T>
                     </DropdownMenuItem>
                   ) : (
                     <DropdownMenuItem

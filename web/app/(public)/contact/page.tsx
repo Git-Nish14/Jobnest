@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { Send, Mail, MessageSquare, User, Loader2, CheckCircle2 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/brand-icons";
@@ -160,7 +161,7 @@ export default function ContactPage() {
                   {/* Name */}
                   <div>
                     <label htmlFor="name" className="atelier-label flex items-center gap-1.5 mb-1.5">
-                      <User className="h-3.5 w-3.5" /> Name
+                      <User className="h-3.5 w-3.5" /> <T>Name</T>
                     </label>
                     <input
                       id="name"
@@ -176,7 +177,7 @@ export default function ContactPage() {
                   {/* Email */}
                   <div>
                     <label htmlFor="email" className="atelier-label flex items-center gap-1.5 mb-1.5">
-                      <Mail className="h-3.5 w-3.5" /> Email
+                      <Mail className="h-3.5 w-3.5" /> <T>Email</T>
                     </label>
                     <input
                       id="email"
@@ -192,7 +193,7 @@ export default function ContactPage() {
                   {/* Subject */}
                   <div>
                     <label htmlFor="subject" className="atelier-label flex items-center gap-1.5 mb-1.5">
-                      <MessageSquare className="h-3.5 w-3.5" /> Subject
+                      <MessageSquare className="h-3.5 w-3.5" /> <T>Subject</T>
                     </label>
                     <input
                       id="subject"
@@ -229,7 +230,7 @@ export default function ContactPage() {
                     className="atelier-btn-primary w-full"
                   >
                     {isSubmitting ? (
-                      <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</>
+                      <><Loader2 className="h-4 w-4 animate-spin" /> <T>Sending…</T></>
                     ) : (
                       <><Send className="h-4 w-4" /> Send Message</>
                     )}

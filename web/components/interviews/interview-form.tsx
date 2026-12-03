@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useWatch, useForm } from "react-hook-form";
@@ -177,7 +178,7 @@ export function InterviewForm({ applicationId, interview, onSuccess }: Interview
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="round">Round</Label>
+              <Label htmlFor="round"><T>Round</T></Label>
               <Input
                 id="round"
                 type="number"
@@ -194,7 +195,7 @@ export function InterviewForm({ applicationId, interview, onSuccess }: Interview
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="scheduled_at">Date & Time *</Label>
+              <Label htmlFor="scheduled_at"><T>Date & Time *</T></Label>
               <Input
                 id="scheduled_at"
                 type="datetime-local"
@@ -224,7 +225,7 @@ export function InterviewForm({ applicationId, interview, onSuccess }: Interview
 
           {interview && (
             <div className="space-y-2">
-              <Label htmlFor="status">Status</Label>
+              <Label htmlFor="status"><T>Status</T></Label>
               <Select
                 value={currentStatus}
                 onValueChange={(value) => setValue("status", value as InterviewFormData["status"])}
@@ -261,7 +262,7 @@ export function InterviewForm({ applicationId, interview, onSuccess }: Interview
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="location">Location</Label>
+            <Label htmlFor="location"><T>Location</T></Label>
             <Input
               id="location"
               placeholder="Office address or 'Remote'"
@@ -305,7 +306,7 @@ export function InterviewForm({ applicationId, interview, onSuccess }: Interview
 
           {interview && (
             <div className="space-y-2">
-              <Label htmlFor="post_interview_notes">Post-Interview Notes</Label>
+              <Label htmlFor="post_interview_notes"><T>Post-Interview Notes</T></Label>
               <Textarea
                 id="post_interview_notes"
                 placeholder="How did it go? Key takeaways..."
@@ -325,7 +326,7 @@ export function InterviewForm({ applicationId, interview, onSuccess }: Interview
               variant="outline"
               onClick={() => setOpen(false)}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

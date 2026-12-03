@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -214,7 +215,7 @@ export function ApplicationCard({ application, selectable, selected, onSelect, m
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-background/50 rounded-2xl">
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground bg-background/95 px-3.5 py-2 rounded-full shadow-sm border border-border">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            Deleting…
+            <T>Deleting…</T>
           </div>
         </div>
       )}
@@ -304,12 +305,12 @@ export function ApplicationCard({ application, selectable, selected, onSelect, m
                   <DropdownMenuContent align="end" className="w-44">
                     <DropdownMenuItem asChild>
                       <Link href={`/applications/${application.id}/edit`} className="flex items-center">
-                        <Pencil className="mr-2 h-3.5 w-3.5" /> Edit
+                        <Pencil className="mr-2 h-3.5 w-3.5" /> <T>Edit</T>
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link href={`/applications/${application.id}`} className="flex items-center">
-                        <ExternalLink className="mr-2 h-3.5 w-3.5" /> View details
+                        <ExternalLink className="mr-2 h-3.5 w-3.5" /> <T>View details</T>
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={handleDuplicate} disabled={duplicating || duplicated}>
@@ -323,7 +324,7 @@ export function ApplicationCard({ application, selectable, selected, onSelect, m
                         onClick={handleDeleteConfirm}
                         className="text-destructive focus:text-destructive font-semibold"
                       >
-                        <Trash2 className="mr-2 h-3.5 w-3.5" /> Confirm delete
+                        <Trash2 className="mr-2 h-3.5 w-3.5" /> <T>Confirm delete</T>
                       </DropdownMenuItem>
                     ) : (
                       <DropdownMenuItem
@@ -331,7 +332,7 @@ export function ApplicationCard({ application, selectable, selected, onSelect, m
                         disabled={deleting}
                         className="text-destructive focus:text-destructive"
                       >
-                        <Trash2 className="mr-2 h-3.5 w-3.5" /> Delete
+                        <Trash2 className="mr-2 h-3.5 w-3.5" /> <T>Delete</T>
                       </DropdownMenuItem>
                     )}
                   </DropdownMenuContent>
@@ -344,7 +345,7 @@ export function ApplicationCard({ application, selectable, selected, onSelect, m
               <span className="text-sm text-muted-foreground font-medium leading-none">
                 {application.company}
               </span>
-              <span className="hidden text-[10px] font-medium uppercase tracking-wider text-muted-foreground/55 sm:inline">Status</span>
+              <span className="hidden text-[10px] font-medium uppercase tracking-wider text-muted-foreground/55 sm:inline"><T>Status</T></span>
               <StatusPicker
                 status={currentStatus}
                 company={application.company}

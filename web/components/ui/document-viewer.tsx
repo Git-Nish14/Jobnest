@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { FileText, Download, Eye, ExternalLink } from "lucide-react";
 import { DocPreviewDialog } from "@/components/documents/DocPreviewDialog";
@@ -59,7 +60,7 @@ export function DocumentViewer({ path, downloadUrl, title, type }: DocumentViewe
             className="inline-flex items-center justify-center h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           >
             <Eye className="h-4 w-4" />
-            <span className="sr-only">Preview {title}</span>
+            <span className="sr-only"><T>Preview</T> {title}</span>
           </button>
           <a
             href={downloadUrl}
@@ -68,7 +69,7 @@ export function DocumentViewer({ path, downloadUrl, title, type }: DocumentViewe
             className="inline-flex items-center justify-center h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           >
             <Download className="h-4 w-4" />
-            <span className="sr-only">Download {title}</span>
+            <span className="sr-only"><T>Download</T> {title}</span>
           </a>
           <a
             href={downloadUrl}
@@ -78,7 +79,7 @@ export function DocumentViewer({ path, downloadUrl, title, type }: DocumentViewe
             className="inline-flex items-center justify-center h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           >
             <ExternalLink className="h-4 w-4" />
-            <span className="sr-only">Open {title} in new tab</span>
+            <span className="sr-only"><T>Open</T> {title} in new tab</span>
           </a>
         </div>
       </div>

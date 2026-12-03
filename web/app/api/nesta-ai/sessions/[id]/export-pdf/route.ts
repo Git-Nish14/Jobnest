@@ -18,7 +18,7 @@ export async function GET(
 
     // Fetch session + messages — RLS ensures user only sees their own
     const { data: session, error: sessionError } = await supabase
-      .from("nesta_ai_sessions")
+      .from("chat_sessions")
       .select("id, title, created_at")
       .eq("id", sessionId)
       .eq("user_id", user.id)
@@ -27,9 +27,10 @@ export async function GET(
     if (sessionError || !session) throw ApiError.notFound("Session not found.");
 
     const { data: messages, error: msgError } = await supabase
-      .from("nesta_ai_messages")
+      .from("chat_messages")
       .select("role, content, created_at")
       .eq("session_id", sessionId)
+      .eq("user_id", user.id)
       .order("created_at", { ascending: true })
       .limit(200);
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useEffect, useRef, useState } from "react";
 import { BriefcaseBusiness, CheckCircle2, ChevronDown, Copy, ExternalLink, FileText, FolderOpen, HelpCircle, Link2, Loader2, MessageSquare, RefreshCw, Search, Settings2, ShieldCheck, Unplug } from "lucide-react";
 import { toast } from "sonner";
@@ -223,7 +224,7 @@ export function ChatGptIntegration() {
             </Button>
             {loaded && credential && (
               <Button type="button" size="sm" variant="ghost" className="text-muted-foreground" disabled={loading || busy} onClick={() => setConfirmDisconnect(true)}>
-                {busy ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Unplug aria-hidden="true" />} Disconnect
+                {busy ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Unplug aria-hidden="true" />} <T>Disconnect</T>
               </Button>
             )}
           </div>
@@ -235,7 +236,7 @@ export function ChatGptIntegration() {
                 <p className="text-sm leading-relaxed text-muted-foreground">ChatGPT will lose permission to check and save jobs. Applications already in Jobnest will stay here.</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button type="button" size="sm" variant="destructive" disabled={busy} onClick={() => void disconnect()}>Disconnect</Button>
+                <Button type="button" size="sm" variant="destructive" disabled={busy} onClick={() => void disconnect()}><T>Disconnect</T></Button>
                 <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => setConfirmDisconnect(false)}>Keep connected</Button>
               </div>
             </div>
@@ -276,7 +277,7 @@ export function ChatGptIntegration() {
               <div className="min-w-0 space-y-3">
                 <div className="space-y-1.5">
                   <h5 className="text-sm font-semibold">Add the Jobnest plugin</h5>
-                  <p className="text-sm leading-relaxed text-muted-foreground">Open <strong className="font-medium text-foreground">Plugins</strong>, choose add (+), name it <strong className="font-medium text-foreground">Jobnest</strong>, paste the URL below, and select <strong className="font-medium text-foreground">OAuth</strong> with automatic discovery.</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground"><T>Open</T> <strong className="font-medium text-foreground">Plugins</strong>, choose add (+), name it <strong className="font-medium text-foreground">Jobnest</strong>, paste the URL below, and select <strong className="font-medium text-foreground">OAuth</strong> with automatic discovery.</p>
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="chatgpt-mcp-url" className="text-xs font-medium text-muted-foreground">MCP server URL</label>
@@ -302,7 +303,7 @@ export function ChatGptIntegration() {
                     <code className="mt-1 block break-all text-[11px] text-muted-foreground">check_existing_application</code>
                   </div>
                   <div className="rounded-lg border bg-muted/20 p-3">
-                    <p className="flex items-center gap-2 text-xs font-semibold"><CheckCircle2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> Save application</p>
+                    <p className="flex items-center gap-2 text-xs font-semibold"><CheckCircle2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> <T>Save application</T></p>
                     <code className="mt-1 block break-all text-[11px] text-muted-foreground">save_job_application</code>
                   </div>
                 </div>

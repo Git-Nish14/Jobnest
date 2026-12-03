@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { Bell, Clock, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
@@ -74,14 +75,14 @@ export function PendingReminders({ reminders }: PendingRemindersProps) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Bell className="h-5 w-5 text-primary" />
-          Reminders
+          <T>Reminders</T>
         </CardTitle>
         <CardDescription>Upcoming tasks and follow-ups</CardDescription>
       </CardHeader>
       <CardContent>
         {reminders.length === 0 ? (
           <p className="text-sm text-muted-foreground text-center py-4">
-            No pending reminders
+            <T>No pending reminders</T>
           </p>
         ) : (
           <div className="space-y-3">

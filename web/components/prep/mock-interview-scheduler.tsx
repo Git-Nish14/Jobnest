@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useTransition } from "react";
 import { Plus, Star, Trash2, CheckCircle2, XCircle, Calendar } from "lucide-react";
 import type { MockInterview, MockInterviewType, MockInterviewStatus } from "@/types/prep";
@@ -128,11 +129,11 @@ export function MockInterviewScheduler({ mockInterviews, onChange, onActivity }:
       <div className="grid grid-cols-3 gap-3">
         <div className="db-content-card text-center py-4">
           <p className="text-2xl font-bold db-headline text-[#1a1c1b]">{upcoming.length}</p>
-          <p className="text-xs uppercase tracking-wider text-[#55433d] opacity-50 font-semibold">Upcoming</p>
+          <p className="text-xs uppercase tracking-wider text-[#55433d] opacity-50 font-semibold"><T>Upcoming</T></p>
         </div>
         <div className="db-content-card text-center py-4">
           <p className="text-2xl font-bold db-headline text-[#006d34]">{completed}</p>
-          <p className="text-xs uppercase tracking-wider text-[#55433d] opacity-50 font-semibold">Completed</p>
+          <p className="text-xs uppercase tracking-wider text-[#55433d] opacity-50 font-semibold"><T>Completed</T></p>
         </div>
         <div className="db-content-card text-center py-4">
           <p className="text-2xl font-bold db-headline text-[#d97757]">{avgScore ?? "—"}</p>
@@ -162,19 +163,19 @@ export function MockInterviewScheduler({ mockInterviews, onChange, onActivity }:
           {error && <p className="text-sm text-[#ba1a1a] bg-[#ba1a1a]/8 rounded-lg px-3 py-2">{error}</p>}
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Date & Time *</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Date & Time *</T></label>
               <input type="datetime-local" value={form.scheduled_at} onChange={e => setForm(f => ({...f, scheduled_at: e.target.value}))}
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b]" />
             </div>
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Type</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5"><T>Type</T></label>
               <select value={form.type} onChange={e => setForm(f => ({...f, type: e.target.value as MockInterviewType}))}
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b]">
                 {(["DSA", "Behavioral", "System Design", "Mixed"] as const).map(t => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Partner Name <span className="normal-case font-normal opacity-60">(optional)</span></label>
+              <label className="text-xs font-bold uppercase tracking-wider text-[#55433d] opacity-60 block mb-1.5">Partner Name <span className="normal-case font-normal opacity-60"><T>(optional)</T></span></label>
               <input value={form.partner_name} onChange={e => setForm(f => ({...f, partner_name: e.target.value}))}
                 placeholder="Peer name or 'Solo'"
                 className="w-full bg-[#f4f3f1] border-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#99462a]/30 text-[#1a1c1b] placeholder:text-[#55433d]/50" />
@@ -182,7 +183,7 @@ export function MockInterviewScheduler({ mockInterviews, onChange, onActivity }:
           </div>
           <div className="flex gap-3">
             <button onClick={handleAdd} disabled={isPending} className="db-btn-page-primary">{isPending ? "Scheduling…" : "Schedule"}</button>
-            <button onClick={() => { setShowAdd(false); setError(null); setForm(defaultForm); }} className="db-btn-page-secondary">Cancel</button>
+            <button onClick={() => { setShowAdd(false); setError(null); setForm(defaultForm); }} className="db-btn-page-secondary"><T>Cancel</T></button>
           </div>
         </div>
       )}
@@ -253,7 +254,7 @@ export function MockInterviewScheduler({ mockInterviews, onChange, onActivity }:
                         onClick={() => handleStatusChange(m.id, "Cancelled")}
                         className="text-xs text-[#55433d] opacity-50 hover:opacity-80"
                       >
-                        Cancel
+                        <T>Cancel</T>
                       </button>
                     )}
                     <button onClick={() => handleDelete(m.id)} className="text-[#ba1a1a] opacity-30 hover:opacity-70 transition-opacity">

@@ -9,11 +9,12 @@ test("saved templates, equity grants and calendar downloads persist through the 
   const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY,
     { auth: { persistSession: false, autoRefreshToken: false } });
   const applicationId = randomUUID(), interviewId = randomUUID();
+  const company = `E2E Vesting ${randomUUID()}`;
   const templateName = `E2E draft ${randomUUID()}`;
   let templateId: string | undefined;
   const equity = { total_shares: 101, current_price: 1.25, cliff_months: 12, vest_months: 48, grant_date: "2026-10-15" };
   try {
-    expect((await admin.from("job_applications").insert({ id: applicationId, user_id: userId, company: "E2E Vesting", position: "Engineer" })).error).toBeNull();
+    expect((await admin.from("job_applications").insert({ id: applicationId, user_id: userId, company, position: "Engineer" })).error).toBeNull();
     expect((await admin.from("interviews").insert({ id: interviewId, application_id: applicationId, user_id: userId, type: "Technical", scheduled_at: "2026-11-01T01:30:00-04:00", duration_minutes: 60, timezone: "America/New_York", location: "E2E office", meeting_url: "https://example.com/interview" })).error).toBeNull();
     await loginFeatureAccount(page);
     const origin = new URL(page.url()).origin;
@@ -48,7 +49,7 @@ test("saved templates, equity grants and calendar downloads persist through the 
     const salary = await admin.from("salary_details").select("base_salary, bonus, currency, equity_details").eq("application_id", applicationId).single();
     expect(salary.data).toMatchObject({ base_salary: 100000, bonus: 5000, currency: "CAD", equity_details: { total_shares: 202 } });
     await page.goto("/salary");
-    const row = page.getByRole("row").filter({ has: page.getByRole("link", { name: "E2E Vesting", exact: true }) });
+    const row = page.getByRole("row").filter({ has: page.getByRole("link", { name: company, exact: true }) });
     await row.getByRole("button", { name: "Edit equity vesting" }).click();
     await expect(page.getByRole("dialog").getByLabel("Total shares", { exact: true })).toHaveValue("202");
     await page.getByRole("dialog").getByRole("button", { name: "Close", exact: true }).click();

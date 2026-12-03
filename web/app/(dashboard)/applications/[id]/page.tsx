@@ -1,3 +1,4 @@
+import { T } from "@/components/locale-provider";
 import { EquityVestingEditor } from "@/components/salary/EquityVestingEditor";
 import { getSalaryDetails } from "@/services/salary";
 import { notFound } from "next/navigation";
@@ -154,15 +155,15 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
           className="inline-flex items-center gap-2 text-sm text-[#55433d] hover:text-[#99462a] transition-colors font-medium"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span className="hidden sm:inline">Back to Applications</span>
-          <span className="sm:hidden">Back</span>
+          <span className="hidden sm:inline"><T>Back to Applications</T></span>
+          <span className="sm:hidden"><T>Back</T></span>
         </Link>
         <div className="flex items-center gap-2">
           <DeleteApplicationButton applicationId={id} />
           <Link href={`/applications/${id}/edit`} className="inline-flex db-btn-page-primary">
             <Pencil className="h-4 w-4" />
             <span className="hidden sm:inline">Edit Application</span>
-            <span className="sm:hidden">Edit</span>
+            <span className="sm:hidden"><T>Edit</T></span>
           </Link>
         </div>
       </div>
@@ -258,7 +259,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
             <dl className="grid gap-5 sm:grid-cols-2">
               <div>
                 <dt className="text-xs font-bold uppercase tracking-widest text-[#55433d]/60 mb-1.5 flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" /> Applied Date
+                  <Calendar className="h-3.5 w-3.5" /> <T>Applied Date</T>
                 </dt>
                 <dd className="text-[#1a1c1b] font-medium">{formattedDate}</dd>
               </div>
@@ -266,7 +267,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
               {application.location && (
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-widest text-[#55433d]/60 mb-1.5 flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5" /> Location
+                    <MapPin className="h-3.5 w-3.5" /> <T>Location</T>
                   </dt>
                   <dd className="text-[#1a1c1b] font-medium">{application.location}</dd>
                 </div>
@@ -275,7 +276,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
               {application.salary_range && (
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-widest text-[#55433d]/60 mb-1.5 flex items-center gap-1.5">
-                    <DollarSign className="h-3.5 w-3.5" /> Salary Range
+                    <DollarSign className="h-3.5 w-3.5" /> <T>Salary Range</T>
                   </dt>
                   <dd className="text-[#1a1c1b] font-medium">{application.salary_range}</dd>
                 </div>
@@ -284,7 +285,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
               {application.job_id && (
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-widest text-[#55433d]/60 mb-1.5 flex items-center gap-1.5">
-                    <Hash className="h-3.5 w-3.5" /> Job ID
+                    <Hash className="h-3.5 w-3.5" /> <T>Job ID</T>
                   </dt>
                   <dd className="text-[#1a1c1b] font-mono text-sm break-all">{application.job_id}</dd>
                 </div>
@@ -332,7 +333,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
           {/* Notes */}
           {application.notes && (
             <section className="db-content-card">
-              <h2 className="db-headline text-xl font-semibold text-[#1a1c1b] mb-4">Notes</h2>
+              <h2 className="db-headline text-xl font-semibold text-[#1a1c1b] mb-4"><T>Notes</T></h2>
               <p className="text-[#55433d] leading-relaxed whitespace-pre-wrap italic wrap-break-word">
                 &ldquo;{application.notes}&rdquo;
               </p>
@@ -342,7 +343,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
           {/* Job Description */}
           {application.job_description && (
             <section className="db-content-card">
-              <h2 className="db-headline text-xl font-semibold text-[#1a1c1b] mb-4">Job Description</h2>
+              <h2 className="db-headline text-xl font-semibold text-[#1a1c1b] mb-4"><T>Job Description</T></h2>
               <div className="text-[#55433d] leading-relaxed whitespace-pre-wrap text-sm wrap-break-word">
                 {application.job_description}
               </div>
@@ -360,7 +361,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
         <div className="order-2 lg:order-0 space-y-6 min-w-0">
 
           <section className="db-content-card space-y-3">
-            <h2 className="db-headline text-xl font-semibold">Equity vesting</h2>
+            <h2 className="db-headline text-xl font-semibold"><T>Equity vesting</T></h2>
             <p className="text-sm text-muted-foreground">Add your share grant to include annual vesting in salary comparisons.</p>
             <EquityVestingEditor applicationId={id} existing={salaryDetails?.equity_details ?? null} currency={salaryDetails?.currency ?? "USD"} />
           </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState } from "react";
 import { FileDown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui";
@@ -53,7 +54,7 @@ export function SalaryPageClient({ offerIds }: SalaryPageClientProps) {
         ? <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         : <FileDown className="mr-2 h-4 w-4" />
       }
-      Export PDF
+      <T>Export PDF</T>
     </Button>
   );
 }

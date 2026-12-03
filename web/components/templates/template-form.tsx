@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useWatch, useForm } from "react-hook-form";
@@ -150,7 +151,7 @@ export function TemplateForm({ template, onSuccess }: TemplateFormProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="category">Category</Label>
+              <Label htmlFor="category"><T>Category</T></Label>
               <Select
                 value={currentCategory}
                 onValueChange={(value) => setValue("category", value as TemplateFormData["category"])}
@@ -201,7 +202,7 @@ export function TemplateForm({ template, onSuccess }: TemplateFormProps) {
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
