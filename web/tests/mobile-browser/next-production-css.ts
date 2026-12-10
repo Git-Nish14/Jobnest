@@ -1,9 +1,61 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
+import ts from "typescript";
 
-interface ClientManifest {
-  entryCSSFiles: Record<string, Array<{ path: string }>>;
+/** Read only static CSS data, including Next 16.5's shared string/array tables. */
+export function readProductionCssPaths(source: string, route: string): string[] {
+  const ast = ts.createSourceFile("manifest.js", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  const bindings = new Map<string, ts.Expression>();
+  let cssEntries: ts.ObjectLiteralExpression | undefined;
+  function visit(node: ts.Node) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+      bindings.set(node.name.text, node.initializer);
+    }
+    if (ts.isPropertyAssignment(node) && node.name.getText(ast).replaceAll('"', "") === "entryCSSFiles"
+      && ts.isObjectLiteralExpression(node.initializer)) cssEntries = node.initializer;
+    ts.forEachChild(node, visit);
+  }
+  visit(ast);
+
+  const resolving = new Set<string>();
+  function read(node: ts.Expression): unknown {
+    if (ts.isStringLiteral(node) || ts.isNumericLiteral(node)) return ts.isNumericLiteral(node) ? Number(node.text) : node.text;
+    if (ts.isIdentifier(node)) {
+      const value = bindings.get(node.text);
+      if (value && !resolving.has(node.text)) {
+        resolving.add(node.text);
+        try { return read(value); } finally { resolving.delete(node.text); }
+      }
+    }
+    if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression)) {
+      const table = bindings.get(node.expression.text);
+      const index = read(node.argumentExpression);
+      // Resolve only the requested table entry; other entries may contain calls.
+      if (table && ts.isArrayLiteralExpression(table) && typeof index === "number" && table.elements[index]) {
+        return read(table.elements[index] as ts.Expression);
+      }
+    }
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      const left = read(node.left), right = read(node.right);
+      if (typeof left === "string" && typeof right === "string") return left + right;
+    }
+    if (ts.isArrayLiteralExpression(node)) return node.elements.map(element => read(element as ts.Expression));
+    if (ts.isObjectLiteralExpression(node)) {
+      const file = node.properties.find(property => ts.isPropertyAssignment(property) && property.name.getText(ast).replaceAll('"', "") === "path");
+      if (file && ts.isPropertyAssignment(file)) return read(file.initializer);
+    }
+    throw new Error("Unsupported static CSS data in Next client manifest");
+  }
+
+  const entry = cssEntries?.properties.find(property => ts.isPropertyAssignment(property)
+    && ts.isStringLiteral(property.name) && property.name.text.endsWith(`/app/${route}/page`));
+  if (!entry || !ts.isPropertyAssignment(entry)) throw new Error(`Missing production CSS entry for ${route}`);
+  const files = read(entry.initializer);
+  if (!Array.isArray(files) || !files.length || !files.every(file => typeof file === "string" && /^static\/[^\\]*\.css$/.test(file) && !file.split("/").includes(".."))) {
+    throw new Error(`Invalid production CSS paths for ${route}`);
+  }
+  return files;
 }
 
 /** Serve Next's emitted CSS verbatim: do not run it through Vite or PostCSS. */
@@ -17,14 +69,8 @@ export function nextProductionCss(webRoot: string): Plugin {
     let source: string;
     try { source = readFileSync(filename, "utf8"); }
     catch { throw new Error("Production CSS tests require a current Next build. Run npm run build first."); }
-    // Parse the JSON assignment; never execute generated application JavaScript.
-    const assignment = source.indexOf(" = ", source.indexOf("\n"));
-    if (assignment < 0) throw new Error(`Unrecognized Next client manifest: ${filename}`);
-    const manifest = JSON.parse(source.slice(assignment + 3).trim().replace(/;$/, "")) as ClientManifest;
-    const entry = Object.entries(manifest.entryCSSFiles).find(([key]) => key.endsWith(`/app/${route}/page`));
-    if (!entry) throw new Error(`Missing production CSS entry for ${route}`);
-    for (const file of entry[1]) {
-      if (!files.has(file.path)) files.set(file.path, readFileSync(path.join(buildRoot, file.path), "utf8"));
+    for (const file of readProductionCssPaths(source, route)) {
+      if (!files.has(file)) files.set(file, readFileSync(path.join(buildRoot, file), "utf8"));
     }
   }
 
