@@ -106,16 +106,6 @@ Add these settings to `.env.local` when enabling the corresponding features.
 
 Apply the SQL files in [supabase/migrations](supabase/migrations) in filename order, starting with `20240101000000_initial_schema.sql`. The migrations define the application tables, access policies, storage setup, and supporting functions.
 
-Apply migration `20240101000057_restrict_privileged_rpcs.sql` before the new features, followed by `20240101000058_contact_message_history.sql`, `20240101000059_weekly_digest_deliveries.sql`, and `20240101000060_growth_attribution_rewards.sql`. These add owned message logs, durable digest delivery claims, pricing attribution, billing customer mappings, and referral reward records. The embedded database tests exercise the new constraints, RLS, function permissions, and deduplication without changing the hosted database.
-
-Include `20240101000055_notification_bell_realtime.sql` for notification publication and replica identity. Configure Supabase Auth site and redirect URLs for the local application, and enable any social sign-in providers you intend to use.
-
-Public skill endorsements require `20240101000056_portfolio_skill_endorsements.sql`. The API exposes aggregate counts only for published portfolios; database access to endorsement identities and write functions is restricted to the service role. Votes are limited per browser and network, with a persistent cap of 20 new endorsements per network in 24 hours. Shared networks can therefore share an endorsement limit. Network addresses and random browser identifiers are stored as keyed hashes; the visitor cookie lasts 180 days.
-
-On Vercel, endorsement network identity uses the platform's `x-vercel-forwarded-for` header. Other production deployments must use a reverse proxy that overwrites `x-real-ip`, prevents direct origin access, and set `ENDORSEMENTS_TRUST_PROXY=1`. Without a trusted network identity, endorsement requests fail closed. Configure a strong, stable `CSRF_SECRET`; rotating it resets endorsement identity matching. Optional Upstash Redis settings also make the short-term request limiter consistent across server instances.
-
-The index panel shows the latest embedding row update, not proof that every source has been reindexed. A refresh is marked due after two hours. Calendar downloads preserve the scheduled instant using UTC and include the recorded timezone, location, and valid meeting link; importing a file into a calendar is a manual action. Interview preparation and feedback notes are excluded.
-
 ### 4. Run the application
 
 ```bash
@@ -219,12 +209,6 @@ The December 3, 2026 review covers keyboard navigation, dialog focus, text contr
 
 These checks use WCAG 2.1 A/AA axe rules and browser keyboard assertions. They record the tested scope; they do not establish conformance for every route or replace a full assistive-technology review.
 
-### Pricing measurement and referral credits
-
-Pricing uses a signed, first-party assignment cookie after **Accept all** consent. Essential-only visitors see the control CTA without experiment measurement. `pricing_experiment_events` records deduplicated impressions, checkout starts, and the first paid conversion for each attributed subscription; its variant and event columns support aggregate comparisons. Client-supplied variant values cannot override the signed checkout attribution.
-
-Referral links persist first-touch attribution for 30 days. New email signups are attributed by a database trigger; the OAuth callback handles newly created OAuth accounts. Self-referrals and duplicate signup attribution are rejected by the database. A successful, nonzero Pro invoice prepares one credit for each person, using the configured monthly Pro price and currency. Credits apply to future Stripe invoices, including annual plans. Free trial invoices do not qualify. Durable reward rows, processing claims, Stripe idempotency keys, and credit-ledger reconciliation protect retries, including retries after Stripe's idempotency-key retention period.
-
 ## Repository layout
 
 ```text
@@ -244,13 +228,6 @@ supabase/
 
 For Vercel, import the repository, select `web` as the root directory, use Node.js 26, and configure production environment variables. Apply the database migrations to the connected Supabase project and configure production Auth redirect URLs.
 
-For billing, configure Stripe's webhook endpoint at `/api/stripe/webhook` for `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`, and `invoice.payment_succeeded`. Keep `STRIPE_PRO_PRICE_ID` set to the monthly Pro price; referral credits use its amount and currency. Apply migrations 058–060 before deploying the new handlers, and verify the reward flow with Stripe test-mode payments before enabling it for live customers. Configure GitHub OAuth separately if portfolio repository synchronization is enabled.
-
-Scheduled jobs are defined in [web/vercel.json](web/vercel.json) and authenticate with `CRON_SECRET`. Every expression is compatible with Vercel Hobby's once-per-day frequency limit. The weekly digest targets **Monday at 10:00 AM America/New_York**, automatically following EST/EDT. Two separate once-weekly jobs run at 14:00 and 15:00 UTC; their shared handler sends only during New York's 10 AM hour. Hobby may invoke a job anywhere within its scheduled hour, so expect delivery between **10:00 and 10:59 AM Eastern** rather than an exact minute. See [Vercel's cron limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing).
-
-The recap covers the **complete previous Monday-Sunday week** in each user's saved IANA timezone (UTC if missing). Application dates use inclusive Monday and exclusive next-Monday boundaries; interview timestamps use corresponding local-midnight UTC boundaries, including DST. The email displays the reporting dates, applications and noncancelled interviews from that week, current active pipeline and overdue reminders, and upcoming interviews for the next seven days. Counts come from Supabase's `count` field, not `data`; failed queries or missing counts stop that user's email instead of presenting fabricated zeros.
-
-The delivery table allows one email attempt per user and completed reporting week, including concurrent runs. Data is loaded successfully before claiming the email attempt. Failed or interrupted provider sends retain their claim because the provider cannot prove whether an uncertain request delivered a message; they are not automatically resent that week. Tests cover year boundaries, both DST transitions, fractional offsets, every runtime IANA timezone, and Hobby scheduling jitter.
 
 The [CI workflow](.github/workflows/ci.yml) runs type, lint, unit, coverage, isolated browser/accessibility, and build checks on Node.js 26. The build requires all of those gates. Its general E2E job runs only when the repository variable `PLAYWRIGHT_BASE_URL` is set; the authenticated feature suite is a separate command requiring dedicated credentials. The secret-scan workflow also runs its policy tests and TruffleHog.
 
