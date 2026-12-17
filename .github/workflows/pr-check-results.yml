@@ -1,0 +1,28 @@
+name: PR check results
+
+on:
+  workflow_call:
+    inputs:
+      workflow:
+        required: true
+        type: string
+    outputs:
+      passed:
+        value: ${{ jobs.lookup.outputs.passed }}
+
+jobs:
+  lookup:
+    name: Find passed PR checks
+    runs-on: ubuntu-latest
+    outputs:
+      passed: ${{ steps.results.outputs.passed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify the tested merge and job results
+        id: results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_WORKFLOW: ${{ inputs.workflow }}
+        run: python3 .github/scripts/pr_check_results.py

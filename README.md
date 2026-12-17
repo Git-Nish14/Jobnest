@@ -229,7 +229,7 @@ supabase/
 For Vercel, import the repository, select `web` as the root directory, use Node.js 26, and configure production environment variables. Apply the database migrations to the connected Supabase project and configure production Auth redirect URLs.
 
 
-The [CI workflow](.github/workflows/ci.yml) runs type, lint, unit, coverage, isolated browser/accessibility, and build checks on Node.js 26. The build requires all of those gates. Its general E2E job runs only when the repository variable `PLAYWRIGHT_BASE_URL` is set; the authenticated feature suite is a separate command requiring dedicated credentials. The secret-scan workflow also runs its policy tests and TruffleHog.
+The [CI workflow](.github/workflows/ci.yml) runs type, lint, unit, coverage, and build checks on Node.js 26. Playwright E2E runs when the repository variable `PLAYWRIGHT_BASE_URL` is set. The secret-scan workflow runs its policy tests and TruffleHog. PRs targeting `main` and direct pushes to `main` or `dev` run the configured checks. On a PR merge to `main`, jobs that passed before the merge are reused when GitHub can verify the tested changes match the merged commit. The remaining jobs run on `main`.
 
 ## Security and contributions
 

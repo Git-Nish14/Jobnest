@@ -1,8 +1,10 @@
 name: CI
+run-name: >-
+  ${{ github.event_name == 'pull_request' && format('PR #{0} test merge {1}', github.event.pull_request.number, github.sha) || format('Push to {0}', github.ref_name) }}
 
 on:
   push:
-    branches: [dev]
+    branches: [main, dev]
   pull_request:
     branches: [main]
 
@@ -11,9 +13,21 @@ defaults:
     working-directory: web
 
 jobs:
+  pr_results:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.deleted && !github.event.forced
+    uses: ./.github/workflows/pr-check-results.yml
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    with:
+      workflow: ci.yml
+
   # ── Type-check ─────────────────────────────────────────────────────────────
   typecheck:
     name: TypeScript
+    needs: pr_results
+    if: ${{ !cancelled() && !contains(fromJSON(needs.pr_results.outputs.passed || '[]'), 'TypeScript') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,6 +42,8 @@ jobs:
   # ── Lint ───────────────────────────────────────────────────────────────────
   lint:
     name: ESLint
+    needs: pr_results
+    if: ${{ !cancelled() && !contains(fromJSON(needs.pr_results.outputs.passed || '[]'), 'ESLint') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -42,6 +58,8 @@ jobs:
   # ── Unit + Integration tests (Vitest) ─────────────────────────────────────
   test:
     name: Vitest (unit + flows)
+    needs: pr_results
+    if: ${{ !cancelled() && !contains(fromJSON(needs.pr_results.outputs.passed || '[]'), 'Vitest (unit + flows)') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -57,6 +75,8 @@ jobs:
   # ── Coverage gate (configured thresholds) ─────────────────────────────────────────
   coverage:
     name: Coverage Gate
+    needs: pr_results
+    if: ${{ !cancelled() && !contains(fromJSON(needs.pr_results.outputs.passed || '[]'), 'Coverage Gate') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -82,8 +102,8 @@ jobs:
   e2e:
     name: Playwright E2E
     runs-on: ubuntu-latest
-    # Only run E2E when a staging URL is available — skip on forks
-    if: ${{ vars.PLAYWRIGHT_BASE_URL != '' }}
+    needs: pr_results
+    if: ${{ !cancelled() && vars.PLAYWRIGHT_BASE_URL != '' && !contains(fromJSON(needs.pr_results.outputs.passed || '[]'), 'Playwright E2E') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -109,7 +129,12 @@ jobs:
   build:
     name: Next.js Build
     runs-on: ubuntu-latest
-    needs: [typecheck, lint, test, coverage]
+    needs: [pr_results, typecheck, lint, test, coverage]
+    if: >-
+      ${{ !cancelled() && !contains(fromJSON(needs.pr_results.outputs.passed || '[]'), 'Next.js Build') &&
+      !contains(needs.*.result, 'cancelled') &&
+      needs.typecheck.result != 'failure' && needs.lint.result != 'failure' &&
+      needs.test.result != 'failure' && needs.coverage.result != 'failure' }}
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
