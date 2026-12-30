@@ -46,7 +46,7 @@
     "lucide-react": "^1.96.0",
     "mammoth": "^1.13.1",
     "next": "^16.5.3",
-    "nodemailer": "^10.6.7",
+    "nodemailer": "^11.2.0",
     "papaparse": "^5.7.2",
     "pdf-parse": "^2.4.5",
     "pdfjs-dist": "^6.5.438",
