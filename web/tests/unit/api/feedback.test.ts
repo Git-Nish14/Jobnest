@@ -19,11 +19,10 @@ import { NextRequest } from "next/server";
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
 vi.mock("@/lib/security/rate-limit", () => ({ checkRateLimit: vi.fn() }));
 vi.mock("@/lib/security/csrf",       () => ({ verifyOrigin: vi.fn() }));
+const sendMail = vi.hoisted(() => vi.fn().mockResolvedValue({ messageId: "test-id" }));
 vi.mock("nodemailer", () => ({
   default: {
-    createTransport: vi.fn(() => ({
-      sendMail: vi.fn().mockResolvedValue({ messageId: "test-id" }),
-    })),
+    createTransport: vi.fn(() => ({ sendMail })),
   },
 }));
 
@@ -80,6 +79,27 @@ describe("POST /api/feedback — gates", () => {
     mockRL.mockReturnValue({ allowed: false, remaining: 0, resetTime: Date.now() + 86400_000 });
     const res = await POST(makeRequest({ score: 8 }));
     expect(res.status).toBe(429);
+  });
+});
+
+describe("POST /api/feedback — email replies", () => {
+  it("uses the account email for replies", async () => {
+    const email = "user@example.com";
+    mockCreate.mockResolvedValue(makeClient({ id: USER_ID, email }) as never);
+    await POST(makeRequest({ score: 8 }));
+    expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({
+      replyTo: email,
+      html: expect.stringContaining(`mailto:${email}`),
+    }));
+  });
+
+  it("falls back to the sender without offering a direct reply for accounts without email", async () => {
+    await POST(makeRequest({ score: 8 }));
+    expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({
+      replyTo: process.env.SES_FROM_EMAIL,
+      html: expect.not.stringContaining("mailto:"),
+      text: expect.stringContaining("No reply address available."),
+    }));
   });
 });
 

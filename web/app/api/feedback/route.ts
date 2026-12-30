@@ -42,7 +42,8 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) throw ApiError.badRequest("Invalid feedback data.");
 
     const { score, comment } = parsed.data;
-    const userEmail = user.email ?? "unknown";
+    const replyTo = user.email?.trim() || undefined;
+    const userEmail = replyTo ?? "unknown";
 
     // ── 1. Persist to DB ────────────────────────────────────────────────────
     const { error: insertError } = await supabase.from("user_feedback").insert({
@@ -66,7 +67,7 @@ export async function POST(request: NextRequest) {
         await sendEmail({
           fromName: "Jobnest Feedback",
           to:      contactEmail,
-          replyTo: userEmail,          // reply goes straight to the user's inbox
+          replyTo,
           subject: `[Jobnest Feedback] Score ${score}/10 (${band}) — ${userEmail}`,
 
           text: [
@@ -76,7 +77,7 @@ export async function POST(request: NextRequest) {
             `Score:   ${score}/10 (${band})`,
             `Comment: ${comment || "—"}`,
             ``,
-            `Reply to this email to respond directly to the user.`,
+            replyTo ? "Reply to this email to respond directly to the user." : "No reply address available.",
           ].join("\n"),
 
           html: `<!DOCTYPE html>
@@ -104,16 +105,16 @@ export async function POST(request: NextRequest) {
     <!-- User info -->
     <div style="background:white;border-radius:8px;border:1px solid #e5e7eb;padding:18px 20px;margin-bottom:16px;">
       <p style="margin:0 0 10px;font-size:13px;"><strong style="color:#6b7280;display:block;margin-bottom:3px;">From</strong>
-        <a href="mailto:${safeEmail}" style="color:#99462a;font-weight:600;">${safeEmail}</a>
+        ${replyTo ? `<a href="mailto:${safeEmail}" style="color:#99462a;font-weight:600;">${safeEmail}</a>` : "No email provided"}
       </p>
       ${safeComment ? `<p style="margin:0;font-size:13px;"><strong style="color:#6b7280;display:block;margin-bottom:6px;">Comment</strong>
         <span style="background:#f3f4f6;display:block;padding:12px;border-radius:6px;white-space:pre-wrap;font-size:13px;">${safeComment}</span>
       </p>` : `<p style="margin:0;font-size:13px;color:#9ca3af;font-style:italic;">No comment provided.</p>`}
     </div>
 
-    <p style="margin:0;font-size:13px;color:#6b7280;background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:12px 14px;">
+    ${replyTo ? `<p style="margin:0;font-size:13px;color:#6b7280;background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:12px 14px;">
       💬 <strong>Reply to this email</strong> to respond directly to <a href="mailto:${safeEmail}" style="color:#99462a;">${safeEmail}</a>.
-    </p>
+    </p>` : ""}
 
     <p style="margin:20px 0 0;font-size:11px;color:#9ca3af;text-align:center;">
       Jobnest Feedback System · <a href="https://jobnest.nishpatel.dev" style="color:#99462a;">jobnest.nishpatel.dev</a>
